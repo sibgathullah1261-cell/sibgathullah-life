@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project (fork) (fork) (fork)</title><meta name="title" content="Untitled Project (fork) (fork) (fork)"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muhammad Sibgathullah — Portfolio &amp; Admin">
+  <title>Muhammad Sibgathullah | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ===================== SHARED / PORTFOLIO ===================== */
+    :root {
+      --bg: #050505;
+      --bg-elevated: #0e0e0e;
+      --bg-muted: #141414;
+      --text: #f5f5f5;
+      --text-secondary: #a3a3a3;
+      --text-muted: #737373;
+      --navy: #fafafa;
+      --gold: #d4af37;
+      --border: #222222;
+      --shadow: 0 4px 24px rgba(0,0,0,0.5);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.65);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+    [data-theme="light"] {
+      --bg: #fafbfc;
+      --bg-elevated: #ffffff;
+      --bg-muted: #f1f4f8;
+      --text: #0a0a0a;
+      --text-secondary: #404040;
+      --text-muted: #737373;
+      --navy: #0a0a0a;
+      --gold: #b8962e;
+      --border: #e5e5e5;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* Typography */
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--navy); }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; }
+    h3 { font-size: 1.25rem; }
+    .section-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1rem 0; transition: var(--transition); background: transparent;
+    }
+    .navbar.scrolled {
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(12px); box-shadow: var(--shadow); padding: 0.7rem 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .logo { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--navy); }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .theme-toggle {
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--bg-muted); color: var(--text-secondary); transition: var(--transition);
+    }
+    .theme-toggle:hover { background: var(--gold); color: #fff; }
+    .menu-btn { display: none; width: 40px; height: 40px; border-radius: 8px; background: var(--bg-muted); color: var(--text); font-size: 1.25rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 600;
+      border-radius: 999px; transition: var(--transition);
+    }
+    .btn-primary { background: var(--gold); color: #0a0a0a; }
+    .btn-primary:hover { background: #e0c04a; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,175,55,0.35); }
+    [data-theme="light"] .btn-primary { background: #0a0a0a; color: #fafafa; }
+    [data-theme="light"] .btn-primary:hover { background: var(--gold); color: #0a0a0a; }
+    .btn-outline { border: 1.5px solid var(--border); color: var(--navy); background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0b1d36; }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: grid; place-items: center; padding: 7rem 0 4rem; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 45% at 75% 15%, color-mix(in srgb, var(--gold) 10%, transparent), transparent),
+                  radial-gradient(ellipse 50% 40% at 15% 85%, rgba(255,255,255,0.03), transparent);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; position: relative; }
+    .hero-content { max-width: 540px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem;
+      background: var(--bg-muted); border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+      color: var(--text-secondary); margin-bottom: 1.25rem;
+    }
+    .hero-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .hero h1 { margin-bottom: 0.75rem; }
+    .hero-tagline { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500; }
+    .hero-sub { color: var(--text-muted); margin-bottom: 2rem; max-width: 420px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3rem; }
+    .hero-photo-wrap { position: relative; justify-self: end; }
+    .hero-photo {
+      width: min(380px, 100%); aspect-ratio: 4/5; object-fit: cover;
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); background: var(--bg-muted);
+    }
+    .hero-photo-frame {
+      position: absolute; inset: -12px; border: 1.5px solid var(--gold);
+      border-radius: calc(var(--radius-lg) + 8px); opacity: 0.5; pointer-events: none;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; padding: 1.5rem;
+      background: var(--bg-elevated); border-radius: var(--radius-lg); box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .stat-item { text-align: center; }
+    .stat-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--navy); line-height: 1.2; }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* Sections */
+    section { padding: 5.5rem 0; }
+    .section-header { text-align: center; max-width: 560px; margin: 0 auto 3rem; }
+    .section-header p { color: var(--text-secondary); margin-top: 0.75rem; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem; box-shadow: var(--shadow); transition: var(--transition);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--gold) 40%, var(--border)); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .about-block h3 { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .about-block h3::before { content: ""; width: 4px; height: 1.1em; background: var(--gold); border-radius: 2px; }
+    .about-block p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Timeline */
+    .timeline { position: relative; max-width: 720px; margin: 0 auto; padding-left: 2rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--border));
+    }
+    .timeline-item { position: relative; padding-bottom: 2.5rem; padding-left: 1.75rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -2rem; top: 0.35rem; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--gold); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--gold); transform: translateX(-5px);
+    }
+    .timeline-year { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+    .timeline-item h3 { margin-bottom: 0.4rem; }
+    .timeline-item p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Education / grids */
+    .edu-card { display: grid; gap: 0.5rem; }
+    .edu-card .period { font-size: 0.85rem; color: var(--gold); font-weight: 500; }
+    .edu-card .institution { font-size: 1.15rem; font-weight: 600; color: var(--navy); }
+    .edu-card .dept { color: var(--text-secondary); font-size: 0.95rem; }
+    .edu-card .details { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+    .ach-card .category { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .ach-card h3 { margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .ach-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+    .research-card { display: flex; flex-direction: column; gap: 0.6rem; }
+    .research-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
+    .research-card .abstract { color: var(--text-secondary); font-size: 0.9rem; flex: 1; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .skill-cat h3 { font-size: 0.95rem; margin-bottom: 0.85rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .skill-cat ul { display: flex; flex-direction: column; gap: 0.45rem; }
+    .skill-cat li { font-size: 0.9rem; color: var(--text-secondary); padding-left: 1rem; position: relative; }
+    .skill-cat li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; top: 0.15rem; }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .lang-card { text-align: center; padding: 1.5rem 1rem; }
+    .lang-card .name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+    .lang-card .level { font-size: 0.8rem; color: var(--text-muted); }
+
+    .vision-box {
+      max-width: 720px; margin: 0 auto; text-align: center; padding: 3rem 2.5rem;
+      background: linear-gradient(145deg, #111 0%, #0a0a0a 50%, #161616 100%);
+      border: 1px solid #2a2a2a; border-radius: var(--radius-lg); color: #f5f5f5;
+      position: relative; overflow: hidden; box-shadow: 0 0 0 1px rgba(212,175,55,0.08), var(--shadow-lg);
+    }
+    [data-theme="light"] .vision-box { background: linear-gradient(135deg, #0a0a0a 0%, #171717 100%); border: none; color: #fff; }
+    .vision-box::before {
+      content: ""; position: absolute; top: -40%; right: -20%; width: 50%; height: 120%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .vision-box h2 { color: #fafafa; margin-bottom: 1.25rem; }
+    .vision-box p { color: rgba(245,245,245,0.82); margin-bottom: 1rem; font-size: 1rem; position: relative; }
+    .vision-box p:last-child { margin-bottom: 0; }
+
+    .gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    .filter-btn {
+      padding: 0.45rem 1rem; font-size: 0.8rem; font-weight: 500; border-radius: 999px;
+      background: var(--bg-muted); color: var(--text-secondary); transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--navy); color: #fff; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .gallery-item {
+      position: relative; aspect-ratio: 4/3; border-radius: var(--radius);
+      overflow: hidden; background: var(--bg-muted); cursor: pointer;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 55%);
+      display: flex; align-items: flex-end; padding: 1rem; opacity: 0; transition: opacity var(--transition);
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .gallery-item .caption { color: #fff; font-size: 0.85rem; font-weight: 500; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
+    .contact-info h3 { margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+    .contact-links a { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; color: var(--text-secondary); transition: color var(--transition); }
+    .contact-links a:hover { color: var(--gold); }
+    .contact-form { display: grid; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+    .form-group input, .form-group textarea {
+      padding: 0.85rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg-elevated); color: var(--text); font-family: inherit; font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-status { font-size: 0.85rem; color: var(--gold); min-height: 1.2em; }
+
+    .footer { padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center; }
+    .footer p { font-size: 0.85rem; color: var(--text-muted); }
+    .footer a { color: var(--gold); }
+
+    /* Mobile portfolio */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { max-width: 100%; margin: 0 auto; }
+      .hero-sub { margin-inline: auto; }
+      .hero-ctas { justify-content: center; }
+      .hero-photo-wrap { justify-self: center; order: -1; }
+      .hero-photo { width: min(280px, 70vw); }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .grid-3, .grid-2, .contact-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .menu-btn { display: grid; place-items: center; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--bg-elevated); padding: 1.5rem; gap: 1rem;
+        box-shadow: var(--shadow-lg); border-bottom: 1px solid var(--border);
+      }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 0; }
+      .stats-row { gap: 0.75rem; padding: 1rem; }
+      .stat-value { font-size: 1.4rem; }
+      .vision-box { padding: 2rem 1.25rem; }
+    }
+
+    .hidden { display: none !important; }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===================== ADMIN STYLES ===================== */
+    #siteView { display: block; }
+    #adminView { display: none; }
+
+    .login-wrap {
+      min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+    }
+    .login-card {
+      width: min(400px, 100%); background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; box-shadow: var(--shadow);
+    }
+    .login-card h1 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+    .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .login-card label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .login-card input {
+      width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font: inherit; margin-bottom: 1rem;
+    }
+    .login-card input:focus { outline: none; border-color: var(--gold); }
+    .error { color: var(--danger); font-size: 0.85rem; margin-top: -0.5rem; margin-bottom: 1rem; }
+    .success { color: var(--success); font-size: 0.85rem; }
+
+    .dashboard { display: none; }
+    .dashboard.active { display: block; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 1.1rem; }
+    .topbar-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 56px); }
+    .sidebar { background: var(--bg-elevated); border-right: 1px solid var(--border); padding: 1.25rem 0; }
+    .sidebar button {
+      display: block; width: 100%; text-align: left; padding: 0.7rem 1.25rem;
+      border: none; background: none; font: inherit; font-size: 0.9rem; color: var(--text-muted); cursor: pointer;
+    }
+    .sidebar button:hover, .sidebar button.active {
+      background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); font-weight: 600;
+    }
+    .main { padding: 1.75rem; overflow-x: auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel h2 { font-size: 1.25rem; margin-bottom: 0.35rem; }
+    .panel .desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .admin-card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.75rem; flex-wrap: wrap;
+    }
+    .field { margin-bottom: 0.85rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font: inherit;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .grid-2-admin { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .msg-list { list-style: none; }
+    .msg-list li {
+      padding: 1rem; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 0.75rem; background: var(--bg);
+    }
+    .msg-list .meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.5rem;
+      }
+      .sidebar button { white-space: nowrap; width: auto; border-radius: 8px; }
+      .grid-2-admin { grid-template-columns: 1fr; }
+    }
+  </style>
+
+
+  <!-- ===================== SITE VIEW ===================== -->
+  <div id="siteView">
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="logo">Sibgathullah<span>.</span></a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#journey">Journey</a>
+          <a href="#education">Education</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#research">Research</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#skills">Skills</a>
+          <a href="#vision">Vision</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+            <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">Aqidah &amp; Philosophy · DHIU</div>
+            <h1 id="heroName">Muhammad Sibgathullah</h1>
+            <p class="hero-tagline" id="heroTagline">Student of Aqidah &amp; Philosophy · Aspiring Technology Leader</p>
+            <p class="hero-sub" id="heroSub">From Bihar to Kerala — building knowledge, character, and impact</p>
+            <div class="hero-ctas">
+              <a href="#journey" class="btn btn-primary">Explore My Journey</a>
+              <a href="#achievements" class="btn btn-outline">View Achievements</a>
+              <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+            <div class="stats-row" id="statsRow"></div>
+          </div>
+          <div class="hero-photo-wrap">
+            <div class="hero-photo-frame"></div>
+            <img id="heroPhoto" class="hero-photo" src="assets/profile-placeholder.jpg" alt="Muhammad Sibgathullah" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22%3E%3Crect fill=%22%23141414%22 width=%22400%22 height=%22500%22/%3E%3Ctext x=%2250%25%22 y=%2248%25%22 text-anchor=%22middle%22 fill=%22%23a3a3a3%22 font-family=%22system-ui%22 font-size=%2218%22%3EYour Photo%3C/text%3E%3C/svg%3E'">
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">About Me</span>
+            <h2>My Story</h2>
+            <p>A journey of learning, character, and purpose — from Bihar to Darul Huda Islamic University.</p>
+          </div>
+          <div class="about-grid" id="aboutGrid"></div>
+        </div>
+      </section>
+
+      <section id="journey" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Timeline</span>
+            <h2>My Journey</h2>
+            <p>Key milestones in education, leadership, and personal growth.</p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Education</span>
+            <h2>Academic Background</h2>
+            <p>Formal studies and continuing learning.</p>
+          </div>
+          <div class="grid-2" id="educationGrid"></div>
+          <div style="margin-top: 2.5rem">
+            <h3 style="margin-bottom: 1rem; text-align: center; color: var(--navy)">Additional Courses &amp; Certifications</h3>
+            <div class="grid-2" id="coursesGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="achievements" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Recognition</span>
+            <h2>Achievements</h2>
+            <p>Leadership roles, campus contributions, and academic engagement.</p>
+          </div>
+          <div class="grid-3" id="achievementsGrid"></div>
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Scholarship</span>
+            <h2>Research &amp; Publications</h2>
+            <p>Papers, abstracts, and conference presentations.</p>
+          </div>
+          <div class="grid-2" id="researchGrid"></div>
+        </div>
+      </section>
+
+      <section id="leadership" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Experience</span>
+            <h2>Leadership &amp; Experiences</h2>
+            <p>Roles that shaped responsibility, collaboration, and organisational skill.</p>
+          </div>
+          <div class="grid-2" id="experiencesGrid"></div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Capabilities</span>
+            <h2>Skills &amp; Expertise</h2>
+            <p>Design, technology, communication, and productivity tools.</p>
+          </div>
+          <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+      </section>
+
+      <section id="languages" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Communication</span>
+            <h2>Languages</h2>
+          </div>
+          <div class="lang-grid" id="languagesGrid"></div>
+        </div>
+      </section>
+
+      <section id="vision">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Looking Ahead</span>
+            <h2>My Vision</h2>
+          </div>
+          <div class="vision-box fade-in" id="visionBox"></div>
+        </div>
+      </section>
+
+      <section id="gallery" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Moments</span>
+            <h2>Gallery</h2>
+            <p>Academic life, campus memories, events, and personal photography.</p>
+          </div>
+          <div class="gallery-filters" id="galleryFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Academic Life">Academic Life</button>
+            <button class="filter-btn" data-filter="Campus Memories">Campus Memories</button>
+            <button class="filter-btn" data-filter="Conferences">Conferences</button>
+            <button class="filter-btn" data-filter="Events">Events</button>
+            <button class="filter-btn" data-filter="Travel">Travel</button>
+            <button class="filter-btn" data-filter="Personal Photography">Personal Photography</button>
+          </div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Get in Touch</span>
+            <h2>Contact</h2>
+            <p>Open to academic collaboration, professional conversations, and meaningful connections.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info fade-in">
+              <h3>Let’s connect</h3>
+              <p>Whether you would like to discuss research, leadership, technology, or simply exchange ideas — I would be glad to hear from you.</p>
+              <div class="contact-links" id="contactLinks"></div>
+            </div>
+            <form class="contact-form card fade-in" id="contactForm">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required="" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required="" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What is this about?">
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required="" placeholder="Write your message…"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="justify-self: start">Send Message</button>
+              <p class="form-status" id="formStatus"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© <span id="year"></span> Muhammad Sibgathullah. All rights reserved. · <a href="#" id="goAdmin">Admin</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================== ADMIN VIEW ===================== -->
+  <div id="adminView">
+    <!-- Login -->
+    <div class="login-wrap" id="loginWrap">
+      <div class="login-card">
+        <h1>Admin Dashboard</h1>
+        <p>Manage content for Muhammad Sibgathullah’s portfolio.<br>Default password: <strong>admin123</strong></p>
+        <form id="loginForm">
+          <label for="password">Password</label>
+          <input type="password" id="password" required="" autocomplete="current-password">
+          <p class="error" id="loginError" hidden="">Incorrect password.</p>
+          <button type="submit" class="btn btn-primary" style="width:100%">Sign in</button>
+        </form>
+        <p style="margin-top:1.25rem;text-align:center">
+          <a href="#" id="backToSite" style="color:var(--gold);font-size:0.9rem">← Back to website</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+      <header class="topbar">
+        <h1>Content Manager</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline" id="viewSite">View site</button>
+          <button class="btn btn-sm btn-gold" id="saveAll">Save all changes</button>
+          <button class="btn btn-sm btn-outline" id="exportData">Export JSON</button>
+          <button class="btn btn-sm btn-outline" id="logout">Log out</button>
+        </div>
+      </header>
+      <div class="layout">
+        <aside class="sidebar" id="sidebar">
+          <button data-panel="personal" class="active">Personal</button>
+          <button data-panel="about">About</button>
+          <button data-panel="journey">Journey</button>
+          <button data-panel="education">Education</button>
+          <button data-panel="achievements">Achievements</button>
+          <button data-panel="research">Research</button>
+          <button data-panel="experiences">Leadership</button>
+          <button data-panel="skills">Skills</button>
+          <button data-panel="languages">Languages</button>
+          <button data-panel="vision">Vision</button>
+          <button data-panel="gallery">Gallery</button>
+          <button data-panel="social">Social links</button>
+          <button data-panel="messages">Messages</button>
+          <button data-panel="password">Password</button>
+        </aside>
+        <main class="main">
+          <p class="success" id="saveStatus" style="margin-bottom:1rem" hidden="">Saved successfully. Refresh the site to see changes.</p>
+
+          <!-- PERSONAL -->
+          <div class="panel active" id="panel-personal">
+            <h2>Personal information</h2>
+            <p class="desc">Name, tagline, photo path, and basic details.</p>
+            <div class="admin-card">
+              <div class="grid-2-admin">
+                <div class="field"><label>Full name</label><input id="p-fullName"></div>
+                <div class="field"><label>Short name</label><input id="p-shortName"></div>
+              </div>
+              <div class="field"><label>Tagline</label><input id="p-tagline"></div>
+              <div class="field"><label>Subtitle</label><input id="p-subtitle"></div>
+              <div class="field"><label>Photo path (e.g. assets/me.jpg)</label><input id="p-photo"></div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Email</label><input id="p-email" type="email"></div>
+                <div class="field"><label>Hometown</label><input id="p-hometown"></div>
+              </div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Institution</label><input id="p-institution"></div>
+                <div class="field"><label>Department</label><input id="p-department"></div>
+              </div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Degree / status</label><input id="p-degree"></div>
+                <div class="field"><label>Joined year</label><input id="p-joinedYear"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABOUT -->
+          <div class="panel" id="panel-about">
+            <h2>About sections</h2>
+            <p class="desc">Biography paragraphs shown on the About page.</p>
+            <div class="admin-card">
+              <div class="field"><label>Introduction</label><textarea id="a-intro"></textarea></div>
+              <div class="field"><label>Childhood / early life</label><textarea id="a-childhood"></textarea></div>
+              <div class="field"><label>Journey to DHIU</label><textarea id="a-journey"></textarea></div>
+              <div class="field"><label>Academic interests</label><textarea id="a-interests"></textarea></div>
+              <div class="field"><label>Personal philosophy</label><textarea id="a-philosophy"></textarea></div>
+              <div class="field"><label>Vision (short)</label><textarea id="a-vision"></textarea></div>
+            </div>
+          </div>
+
+          <!-- JOURNEY -->
+          <div class="panel" id="panel-journey">
+            <h2>Journey timeline</h2>
+            <p class="desc">Add or edit milestones. Order is top to bottom.</p>
+            <div id="journeyList"></div>
+            <button class="btn btn-sm" id="addJourney">+ Add milestone</button>
+          </div>
+
+          <!-- EDUCATION -->
+          <div class="panel" id="panel-education">
+            <h2>Education</h2>
+            <p class="desc">Institutions and additional courses.</p>
+            <div id="eduList"></div>
+            <button class="btn btn-sm" id="addEdu">+ Add education entry</button>
+            <h3 style="margin:1.5rem 0 0.75rem">Additional courses</h3>
+            <div id="courseList"></div>
+            <button class="btn btn-sm" id="addCourse">+ Add course</button>
+          </div>
+
+          <!-- ACHIEVEMENTS -->
+          <div class="panel" id="panel-achievements">
+            <h2>Achievements</h2>
+            <p class="desc">Leadership, academic, and campus achievements.</p>
+            <div id="achList"></div>
+            <button class="btn btn-sm" id="addAch">+ Add achievement</button>
+          </div>
+
+          <!-- RESEARCH -->
+          <div class="panel" id="panel-research">
+            <h2>Research &amp; publications</h2>
+            <p class="desc">Papers, abstracts, and conference items. Leave PDF blank if none.</p>
+            <div id="researchList"></div>
+            <button class="btn btn-sm" id="addResearch">+ Add research item</button>
+          </div>
+
+          <!-- EXPERIENCES -->
+          <div class="panel" id="panel-experiences">
+            <h2>Leadership &amp; experiences</h2>
+            <div id="expList"></div>
+            <button class="btn btn-sm" id="addExp">+ Add experience</button>
+          </div>
+
+          <!-- SKILLS -->
+          <div class="panel" id="panel-skills">
+            <h2>Skills</h2>
+            <p class="desc">Category name and comma-separated skills.</p>
+            <div id="skillList"></div>
+            <button class="btn btn-sm" id="addSkill">+ Add category</button>
+          </div>
+
+          <!-- LANGUAGES -->
+          <div class="panel" id="panel-languages">
+            <h2>Languages</h2>
+            <div id="langList"></div>
+            <button class="btn btn-sm" id="addLang">+ Add language</button>
+          </div>
+
+          <!-- VISION -->
+          <div class="panel" id="panel-vision">
+            <h2>Vision</h2>
+            <div class="admin-card">
+              <div class="field"><label>Headline</label><input id="v-headline"></div>
+              <div class="field"><label>Paragraphs (one per line)</label><textarea id="v-paragraphs" style="min-height:160px"></textarea></div>
+            </div>
+          </div>
+
+          <!-- GALLERY -->
+          <div class="panel" id="panel-gallery">
+            <h2>Gallery</h2>
+            <p class="desc">Category, caption, and image path.</p>
+            <div id="galleryList"></div>
+            <button class="btn btn-sm" id="addGallery">+ Add photo</button>
+          </div>
+
+          <!-- SOCIAL -->
+          <div class="panel" id="panel-social">
+            <h2>Social links</h2>
+            <div class="admin-card">
+              <div class="field"><label>LinkedIn URL</label><input id="s-linkedin"></div>
+              <div class="field"><label>𝕏 / Twitter URL</label><input id="s-twitter"></div>
+              <div class="field"><label>GitHub URL</label><input id="s-github"></div>
+              <div class="field"><label>Email link (mailto:…)</label><input id="s-email"></div>
+            </div>
+          </div>
+
+          <!-- MESSAGES -->
+          <div class="panel" id="panel-messages">
+            <h2>Contact form messages</h2>
+            <p class="desc">Messages submitted via the site contact form (stored in this browser).</p>
+            <ul class="msg-list" id="msgList"></ul>
+            <button class="btn btn-sm btn-outline" id="clearMsgs">Clear all messages</button>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="panel" id="panel-password">
+            <h2>Change password</h2>
+            <div class="admin-card">
+              <div class="field"><label>New password</label><input type="password" id="newPass"></div>
+              <div class="field"><label>Confirm</label><input type="password" id="newPass2"></div>
+              <button class="btn btn-primary" id="setPass">Update password</button>
+              <p class="error" id="passError" hidden=""></p>
+              <p class="success" id="passOk" hidden="">Password updated.</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // DEFAULT DATA
+    // ============================================================
+    const SITE_DATA = {
+      personal: {
+        fullName: "Muhammad Sibgathullah",
+        shortName: "Sibgathullah",
+        tagline: "Student of Aqidah & Philosophy · Aspiring Technology Leader",
+        subtitle: "From Bihar to Kerala — building knowledge, character, and impact",
+        photo: "assets/profile-placeholder.jpg",
+        email: "sibgathullah@example.com",
+        location: "Darul Huda Islamic University, Kerala, India",
+        hometown: "Bihar, India",
+        institution: "Darul Huda Islamic University",
+        department: "Aqidah and Philosophy",
+        degree: "Undergraduate Student",
+        joinedYear: "2019"
+      },
+      social: {
+        linkedin: "https://linkedin.com/in/your-profile",
+        twitter: "https://x.com/your-handle",
+        github: "https://github.com/your-username",
+        email: "mailto:sibgathullah@example.com"
+      },
+      stats: [
+        { value: 2019, label: "Joined DHIU", suffix: "" },
+        { value: 5, label: "Leadership Roles", suffix: "+" },
+        { value: 4, label: "Languages", suffix: "" },
+        { value: 8, label: "Skill Domains", suffix: "+" }
+      ],
+      about: {
+        intro: `I am Muhammad Sibgathullah, an undergraduate student in the Department of Aqidah and Philosophy at Darul Huda Islamic University, Kerala. Born and raised in Bihar, India, my journey from my hometown to one of the region’s distinguished Islamic institutions has shaped both my intellectual outlook and personal character.`,
+        childhood: `Growing up in Bihar, I developed a deep respect for knowledge, discipline, and community. These early years instilled in me the values of perseverance and continuous learning that continue to guide my academic and personal life.`,
+        journey: `In 2019 I joined Darul Huda Islamic University. The move to Kerala marked a significant transition — academically rigorous, culturally enriching, and personally transformative. At DHIU I found an environment that encouraged both traditional scholarship and contemporary engagement.`,
+        interests: `My academic interests centre on Aqidah (Islamic creed) and Philosophy, with a growing curiosity about how classical thought intersects with modern questions of technology, ethics, and leadership. Outside the classroom I am drawn to design, digital tools, and organisational work.`,
+        philosophy: `I believe education is not merely the acquisition of information but the formation of character and the capacity to serve. Clarity of thought, integrity in action, and a commitment to continuous improvement form the core of my personal philosophy.`,
+        vision: `Looking ahead, I aspire to become a technology-oriented business leader — someone who combines intellectual depth with practical skill, and who can build organisations that create lasting value in education, technology, and community development.`
+      },
+      journey: [
+        { year: "Early Years", title: "Life in Bihar", description: "Grew up in Bihar, India, where foundational values of learning, discipline, and community were formed." },
+        { year: "Pre-2019", title: "Beginning the Educational Journey", description: "Completed foundational education and prepared for higher studies, developing an early interest in knowledge and personal growth." },
+        { year: "2019", title: "Joined Darul Huda Islamic University", description: "Moved to Kerala and enrolled at DHIU in the Department of Aqidah and Philosophy — a pivotal step in academic and personal development." },
+        { year: "2019–Present", title: "Academic Development", description: "Engaged in rigorous study of Aqidah and Philosophy while expanding skills in design, technology, languages, and organisational leadership." },
+        { year: "Campus Years", title: "Leadership & Responsibilities", description: "Served in multiple student roles including Class Secretary, Housing Manager, IT Club Convener, and SIBAQ Leader." },
+        { year: "Ongoing", title: "Research & Conferences", description: "Participated in academic activities, paper presentations, and campus intellectual life." },
+        { year: "Future", title: "Aspirations", description: "Aiming to grow into a technology business leader who bridges scholarship, innovation, and meaningful impact." }
+      ],
+      education: [
+        {
+          institution: "Darul Huda Islamic University",
+          location: "Kerala, India",
+          department: "Department of Aqidah and Philosophy",
+          degree: "Undergraduate Programme",
+          period: "2019 – Present",
+          details: "Core studies in Islamic creed (Aqidah), philosophy, and related classical and contemporary disciplines."
+        }
+      ],
+      additionalCourses: [
+        { title: "Placeholder – Additional Course / Certification", issuer: "To be updated", year: "—" }
+      ],
+      achievements: [
+        { category: "Leadership", title: "Class Secretary & Core Committee Member", description: "Served as Class Secretary and active core committee member." },
+        { category: "Campus Roles", title: "Housing Manager", description: "Managed housing-related responsibilities." },
+        { category: "Technology", title: "IT Club Convener", description: "Convened the IT Club, promoting digital skills." },
+        { category: "Leadership", title: "SIBAQ Leader", description: "Took on leadership responsibilities in SIBAQ." },
+        { category: "Campus Life", title: "Student Events & Organisational Contributor", description: "Actively involved in planning and executing student events." },
+        { category: "Academic", title: "Research & Conference Participation", description: "Engaged in research activities and conference participation." }
+      ],
+      research: [
+        {
+          title: "Placeholder – Research Paper / Abstract Title",
+          category: "Conference Presentation",
+          conference: "To be updated",
+          date: "—",
+          abstract: "Abstract and details will appear here once available.",
+          pdf: null
+        }
+      ],
+      experiences: [
+        { role: "Class Secretary & Core Committee Member", period: "Campus years", description: "Represented classmates and contributed to core committee decisions." },
+        { role: "Housing Manager", period: "Campus years", description: "Oversaw housing-related coordination." },
+        { role: "IT Club Convener", period: "Campus years", description: "Led the IT Club and organised digital activities." },
+        { role: "SIBAQ Leader", period: "Campus years", description: "Provided leadership within SIBAQ." },
+        { role: "Student Event & Organisational Contributor", period: "Ongoing", description: "Supported planning and execution of campus events." }
+      ],
+      skills: [
+        { category: "Design", items: ["Graphic Design", "Poster Design", "Visual Communication"] },
+        { category: "Media", items: ["Video Editing", "Content Creation"] },
+        { category: "Technology", items: ["AI Tools & Artificial Intelligence", "HTML, CSS & JavaScript", "Digital Productivity"] },
+        { category: "Office & Data", items: ["MS Office", "Excel", "Data Entry"] },
+        { category: "Communication", items: ["Content Writing", "Arabic–English Translation"] }
+      ],
+      languages: [
+        { name: "Urdu", level: "Native / Fluent" },
+        { name: "Hindi", level: "Fluent" },
+        { name: "English", level: "Proficient" },
+        { name: "Arabic", level: "Academic / Working knowledge" }
+      ],
+      vision: {
+        headline: "Becoming a Technology Business Leader",
+        paragraphs: [
+          "My long-term vision is to grow into a technology-oriented business leader who combines scholarly depth with practical capability.",
+          "I am committed to continuous learning — in classical disciplines, contemporary technology, design, and leadership.",
+          "Whether through research, entrepreneurship, educational initiatives, or technology ventures, I want my work to reflect integrity, clarity, and service."
+        ]
+      },
+      gallery: [
+        { category: "Academic Life", caption: "Campus academic moments", src: "assets/gallery-placeholder-1.jpg" },
+        { category: "Campus Memories", caption: "Life at DHIU", src: "assets/gallery-placeholder-2.jpg" },
+        { category: "Conferences", caption: "Academic gatherings", src: "assets/gallery-placeholder-3.jpg" },
+        { category: "Events", caption: "Student events", src: "assets/gallery-placeholder-4.jpg" },
+        { category: "Travel", caption: "Journeys and places", src: "assets/gallery-placeholder-5.jpg" },
+        { category: "Personal Photography", caption: "Personal frames", src: "assets/gallery-placeholder-6.jpg" }
+      ]
+    };
+
+    // ============================================================
+    // SHARED HELPERS
+    // ============================================================
+    const AUTH_KEY = "sibgathullah_admin_auth";
+    const PASS_KEY = "sibgathullah_admin_pass";
+    const DATA_KEY = "sibgathullah_site_data";
+    const DEFAULT_PASS = "admin123";
+
+    function getPass() { return localStorage.getItem(PASS_KEY) || DEFAULT_PASS; }
+    function getData() {
+      try {
+        const s = localStorage.getItem(DATA_KEY);
+        if (s) return JSON.parse(s);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SITE_DATA));
+    }
+    function saveData(data) { localStorage.setItem(DATA_KEY, JSON.stringify(data)); }
+
+    let data = getData();
+
+    // ============================================================
+    // VIEW SWITCHING
+    // ============================================================
+    const siteView = document.getElementById("siteView");
+    const adminView = document.getElementById("adminView");
+
+    function showSite() {
+      siteView.style.display = "block";
+      adminView.style.display = "none";
+      window.scrollTo(0, 0);
+      // re-render site with latest data
+      data = getData();
+      renderAllSite();
+    }
+    function showAdmin() {
+      siteView.style.display = "none";
+      adminView.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("goAdmin")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      showAdmin();
+    });
+    document.getElementById("backToSite")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      showSite();
+    });
+    document.getElementById("viewSite")?.addEventListener("click", showSite);
+
+    // ============================================================
+    // THEME (shared)
+    // ============================================================
+    const html = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const iconSun = document.getElementById("iconSun");
+    const iconMoon = document.getElementById("iconMoon");
+
+    function applyTheme(theme) {
+      html.setAttribute("data-theme", theme);
+      localStorage.setItem("sibgathullah_theme", theme);
+      if (theme === "dark") {
+        iconSun?.classList.add("hidden");
+        iconMoon?.classList.remove("hidden");
+      } else {
+        iconMoon?.classList.add("hidden");
+        iconSun?.classList.remove("hidden");
+      }
+    }
+    applyTheme(localStorage.getItem("sibgathullah_theme") || "dark");
+    themeToggle?.addEventListener("click", () => {
+      applyTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // ============================================================
+    // SITE RENDERING
+    // ============================================================
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === "className") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k === "html") node.innerHTML = v;
+        else node.setAttribute(k, v);
+      });
+      children.forEach(c => {
+        if (typeof c === "string") node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+      return node;
+    }
+
+    function renderHero() {
+      const p = data.personal || {};
+      const nameEl = document.getElementById("heroName");
+      const tagEl = document.getElementById("heroTagline");
+      const subEl = document.getElementById("heroSub");
+      const photoEl = document.getElementById("heroPhoto");
+      if (nameEl) nameEl.textContent = p.fullName || "Muhammad Sibgathullah";
+      if (tagEl) tagEl.textContent = p.tagline || "";
+      if (subEl) subEl.textContent = p.subtitle || "";
+      if (photoEl && p.photo) photoEl.src = p.photo;
+
+      const statsRow = document.getElementById("statsRow");
+      if (statsRow && data.stats) {
+        statsRow.innerHTML = "";
+        data.stats.forEach(s => {
+          const item = el("div", { className: "stat-item" }, [
+            el("div", { className: "stat-value", "data-target": String(s.value) }, ["0"]),
+            el("div", { className: "stat-label", text: s.label })
+          ]);
+          item.querySelector(".stat-value").dataset.suffix = s.suffix || "";
+          statsRow.appendChild(item);
+        });
+        animateStats();
+      }
+    }
+
+    function animateStats() {
+      const counters = document.querySelectorAll(".stat-value[data-target]");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          function tick(now) {
+            const progress = Math.min((now - start) / 1400, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+            else el.textContent = target + suffix;
+          }
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach(c => observer.observe(c));
+    }
+
+    function renderAbout() {
+      const grid = document.getElementById("aboutGrid");
+      if (!grid || !data.about) return;
+      const blocks = [
+        { title: "Background", text: data.about.intro },
+        { title: "Early Life", text: data.about.childhood },
+        { title: "Journey to DHIU", text: data.about.journey },
+        { title: "Interests & Philosophy", text: (data.about.interests || "") + " " + (data.about.philosophy || "") },
+        { title: "Vision", text: data.about.vision }
+      ];
+      grid.innerHTML = "";
+      blocks.forEach(b => {
+        if (!b.text) return;
+        grid.appendChild(el("div", { className: "card about-block fade-in" }, [
+          el("h3", { text: b.title }),
+          el("p", { text: b.text })
+        ]));
+      });
+    }
+
+    function renderJourney() {
+      const timeline = document.getElementById("timeline");
+      if (!timeline || !data.journey) return;
+      timeline.innerHTML = "";
+      data.journey.forEach(item => {
+        timeline.appendChild(el("div", { className: "timeline-item fade-in" }, [
+          el("div", { className: "timeline-year", text: item.year }),
+          el("h3", { text: item.title }),
+          el("p", { text: item.description })
+        ]));
+      });
+    }
+
+    function renderEducation() {
+      const grid = document.getElementById("educationGrid");
+      if (grid && data.education) {
+        grid.innerHTML = "";
+        data.education.forEach(edu => {
+          grid.appendChild(el("div", { className: "card edu-card fade-in" }, [
+            el("div", { className: "period", text: edu.period }),
+            el("div", { className: "institution", text: edu.institution }),
+            el("div", { className: "dept", text: edu.department + (edu.location ? " · " + edu.location : "") }),
+            el("div", { className: "details", text: edu.details || edu.degree })
+          ]));
+        });
+      }
+      const courses = document.getElementById("coursesGrid");
+      if (courses && data.additionalCourses) {
+        courses.innerHTML = "";
+        data.additionalCourses.forEach(c => {
+          courses.appendChild(el("div", { className: "card fade-in" }, [
+            el("h3", { text: c.title, style: "font-size:1rem;margin-bottom:0.35rem" }),
+            el("p", { text: c.issuer + (c.year ? " · " + c.year : ""), style: "color:var(--text-muted);font-size:0.85rem" })
+          ]));
+        });
+      }
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById("achievementsGrid");
+      if (!grid || !data.achievements) return;
+      grid.innerHTML = "";
+      data.achievements.forEach(a => {
+        grid.appendChild(el("div", { className: "card ach-card fade-in" }, [
+          el("div", { className: "category", text: a.category }),
+          el("h3", { text: a.title }),
+          el("p", { text: a.description })
+        ]));
+      });
+    }
+
+    function renderResearch() {
+      const grid = document.getElementById("researchGrid");
+      if (!grid || !data.research) return;
+      grid.innerHTML = "";
+      data.research.forEach(r => {
+        const children = [
+          el("h3", { text: r.title, style: "font-size:1.05rem" }),
+          el("div", { className: "research-meta" }, [
+            el("span", { text: r.category || "" }),
+            el("span", { text: r.conference || "" }),
+            el("span", { text: r.date || "" })
+          ]),
+          el("p", { className: "abstract", text: r.abstract || "" })
+        ];
+        if (r.pdf) {
+          children.push(el("a", { href: r.pdf, className: "btn btn-outline", style: "align-self:start;margin-top:0.5rem;padding:0.5rem 1rem;font-size:0.8rem", target: "_blank", rel: "noopener" }, ["Download PDF"]));
+        }
+        grid.appendChild(el("div", { className: "card research-card fade-in" }, children));
+      });
+    }
+
+    function renderExperiences() {
+      const grid = document.getElementById("experiencesGrid");
+      if (!grid || !data.experiences) return;
+      grid.innerHTML = "";
+      data.experiences.forEach(e => {
+        grid.appendChild(el("div", { className: "card fade-in" }, [
+          el("div", { className: "period", text: e.period, style: "font-size:0.8rem;color:var(--gold);font-weight:500;margin-bottom:0.35rem" }),
+          el("h3", { text: e.role, style: "margin-bottom:0.5rem;font-size:1.05rem" }),
+          el("p", { text: e.description, style: "color:var(--text-secondary);font-size:0.9rem" })
+        ]));
+      });
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skillsGrid");
+      if (!grid || !data.skills) return;
+      grid.innerHTML = "";
+      data.skills.forEach(s => {
+        const list = el("ul");
+        (s.items || []).forEach(item => list.appendChild(el("li", { text: item })));
+        grid.appendChild(el("div", { className: "card skill-cat fade-in" }, [
+          el("h3", { text: s.category }),
+          list
+        ]));
+      });
+    }
+
+    function renderLanguages() {
+      const grid = document.getElementById("languagesGrid");
+      if (!grid || !data.languages) return;
+      grid.innerHTML = "";
+      data.languages.forEach(l => {
+        grid.appendChild(el("div", { className: "card lang-card fade-in" }, [
+          el("div", { className: "name", text: l.name }),
+          el("div", { className: "level", text: l.level })
+        ]));
+      });
+    }
+
+    function renderVision() {
+      const box = document.getElementById("visionBox");
+      if (!box || !data.vision) return;
+      box.innerHTML = "";
+      box.appendChild(el("h2", { text: data.vision.headline || "My Vision" }));
+      (data.vision.paragraphs || []).forEach(p => box.appendChild(el("p", { text: p })));
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      if (!grid || !data.gallery) return;
+      grid.innerHTML = "";
+      data.gallery.forEach(g => {
+        const placeholder = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='450'%3E%3Crect fill='%23141414' width='600' height='450'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%23a3a3a3' font-family='system-ui' font-size='16'%3E${encodeURIComponent(g.category)}%3C/text%3E%3C/svg%3E`;
+        const img = el("img", { src: g.src || placeholder, alt: g.caption || g.category, loading: "lazy" });
+        img.onerror = function() { this.src = placeholder; };
+        grid.appendChild(el("div", { className: "gallery-item fade-in", "data-category": g.category }, [
+          img,
+          el("div", { className: "overlay" }, [el("span", { className: "caption", text: g.caption || g.category })])
+        ]));
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          grid.querySelectorAll(".gallery-item").forEach(item => {
+            item.style.display = (filter === "all" || item.dataset.category === filter) ? "" : "none";
+          });
+        };
+      });
+    }
+
+    function renderContact() {
+      const links = document.getElementById("contactLinks");
+      if (!links) return;
+      const s = data.social || {};
+      const p = data.personal || {};
+      const items = [
+        { label: p.email || "Email", href: s.email || ("mailto:" + (p.email || "")), icon: "✉" },
+        { label: "LinkedIn", href: s.linkedin || "#", icon: "in" },
+        { label: "𝕏 / Twitter", href: s.twitter || "#", icon: "𝕏" },
+        { label: "GitHub", href: s.github || "#", icon: "⌥" }
+      ];
+      links.innerHTML = "";
+      items.forEach(i => {
+        if (!i.href || i.href === "#") return;
+        links.appendChild(el("a", { href: i.href, target: i.href.startsWith("mailto") ? undefined : "_blank", rel: "noopener" }, [i.icon + "  " + i.label]));
+      });
+    }
+
+    function setupFadeIn() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+    }
+
+    function renderAllSite() {
+      renderHero();
+      renderAbout();
+      renderJourney();
+      renderEducation();
+      renderAchievements();
+      renderResearch();
+      renderExperiences();
+      renderSkills();
+      renderLanguages();
+      renderVision();
+      renderGallery();
+      renderContact();
+      setupFadeIn();
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Navbar behaviour
+    const navbar = document.getElementById("navbar");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    window.addEventListener("scroll", () => navbar?.classList.toggle("scrolled", window.scrollY > 40));
+    menuBtn?.addEventListener("click", () => navLinks?.classList.toggle("open"));
+    navLinks?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // Contact form
+    document.getElementById("contactForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const form = e.target;
+      const status = document.getElementById("formStatus");
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim(),
+        date: new Date().toISOString()
+      };
+      try {
+        const existing = JSON.parse(localStorage.getItem("sibgathullah_messages") || "[]");
+        existing.push(payload);
+        localStorage.setItem("sibgathullah_messages", JSON.stringify(existing));
+      } catch (err) {}
+      if (status) status.textContent = "Thank you. Your message has been recorded.";
+      form.reset();
+    });
+
+    // ============================================================
+    // ADMIN LOGIC
+    // ============================================================
+    const loginWrap = document.getElementById("loginWrap");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    function showDashboard() {
+      loginWrap.style.display = "none";
+      dashboard.classList.add("active");
+      populateAll();
+    }
+
+    if (sessionStorage.getItem(AUTH_KEY) === "1") showDashboard();
+
+    loginForm?.addEventListener("submit", e => {
+      e.preventDefault();
+      if (document.getElementById("password").value === getPass()) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        loginError.hidden = true;
+        showDashboard();
+      } else {
+        loginError.hidden = false;
+      }
+    });
+
+    document.getElementById("logout")?.addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      location.reload();
+    });
+
+    // Sidebar panels
+    document.querySelectorAll(".sidebar button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.panel)?.classList.add("active");
+      });
+    });
+
+    function field(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.value = value ?? "";
+    }
+    function val(id) {
+      return document.getElementById(id)?.value?.trim() ?? "";
+    }
+
+    function listEditor(containerId, items, fields, onChange) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = "";
+      items.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "admin-card";
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.innerHTML = `<strong>Item ${index + 1}</strong>`;
+        const del = document.createElement("button");
+        del.className = "btn btn-sm btn-danger";
+        del.textContent = "Remove";
+        del.onclick = () => { items.splice(index, 1); onChange(); };
+        header.appendChild(del);
+        card.appendChild(header);
+
+        fields.forEach(f => {
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          const label = document.createElement("label");
+          label.textContent = f.label;
+          wrap.appendChild(label);
+          let input = f.type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+          if (f.type !== "textarea") input.type = f.type || "text";
+          input.value = item[f.key] ?? "";
+          input.addEventListener("input", () => { items[index][f.key] = input.value; });
+          wrap.appendChild(input);
+          card.appendChild(wrap);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function populateAll() {
+      const p = data.personal || {};
+      field("p-fullName", p.fullName);
+      field("p-shortName", p.shortName);
+      field("p-tagline", p.tagline);
+      field("p-subtitle", p.subtitle);
+      field("p-photo", p.photo);
+      field("p-email", p.email);
+      field("p-hometown", p.hometown);
+      field("p-institution", p.institution);
+      field("p-department", p.department);
+      field("p-degree", p.degree);
+      field("p-joinedYear", p.joinedYear);
+
+      const a = data.about || {};
+      field("a-intro", a.intro);
+      field("a-childhood", a.childhood);
+      field("a-journey", a.journey);
+      field("a-interests", a.interests);
+      field("a-philosophy", a.philosophy);
+      field("a-vision", a.vision);
+
+      const v = data.vision || {};
+      field("v-headline", v.headline);
+      field("v-paragraphs", (v.paragraphs || []).join("\n"));
+
+      const s = data.social || {};
+      field("s-linkedin", s.linkedin);
+      field("s-twitter", s.twitter);
+      field("s-github", s.github);
+      field("s-email", s.email);
+
+      renderJourneyAdmin();
+      renderEdu();
+      renderCourses();
+      renderAch();
+      renderResearchAdmin();
+      renderExp();
+      renderSkillsAdmin();
+      renderLangs();
+      renderGalleryAdmin();
+      renderMessages();
+    }
+
+    function renderJourneyAdmin() {
+      if (!data.journey) data.journey = [];
+      listEditor("journeyList", data.journey, [
+        { key: "year", label: "Year / period" },
+        { key: "title", label: "Title" },
+        { key: "description", label: "Description", type: "textarea" }
+      ], renderJourneyAdmin);
+    }
+    document.getElementById("addJourney")?.addEventListener("click", () => {
+      data.journey = data.journey || [];
+      data.journey.push({ year: "", title: "", description: "" });
+      renderJourneyAdmin();
+    });
+
+    function renderEdu() {
+      if (!data.education) data.education = [];
+      listEditor("eduList", data.education, [
+        { key: "institution", label: "Institution" },
+        { key: "location", label: "Location" },
+        { key: "department", label: "Department" },
+        { key: "degree", label: "Degree / programme" },
+        { key: "period", label: "Period" },
+        { key: "details", label: "Details", type: "textarea" }
+      ], renderEdu);
+    }
+    document.getElementById("addEdu")?.addEventListener("click", () => {
+      data.education = data.education || [];
+      data.education.push({ institution: "", location: "", department: "", degree: "", period: "", details: "" });
+      renderEdu();
+    });
+
+    function renderCourses() {
+      if (!data.additionalCourses) data.additionalCourses = [];
+      listEditor("courseList", data.additionalCourses, [
+        { key: "title", label: "Title" },
+        { key: "issuer", label: "Issuer" },
+        { key: "year", label: "Year" }
+      ], renderCourses);
+    }
+    document.getElementById("addCourse")?.addEventListener("click", () => {
+      data.additionalCourses = data.additionalCourses || [];
+      data.additionalCourses.push({ title: "", issuer: "", year: "" });
+      renderCourses();
+    });
+
+    function renderAch() {
+      if (!data.achievements) data.achievements = [];
+      listEditor("achList", data.achievements, [
+        { key: "category", label: "Category" },
+        { key: "title", label: "Title" },
+        { key: "description", label: "Description", type: "textarea" }
+      ], renderAch);
+    }
+    document.getElementById("addAch")?.addEventListener("click", () => {
+      data.achievements = data.achievements || [];
+      data.achievements.push({ category: "", title: "", description: "" });
+      renderAch();
+    });
+
+    function renderResearchAdmin() {
+      if (!data.research) data.research = [];
+      listEditor("researchList", data.research, [
+        { key: "title", label: "Title" },
+        { key: "category", label: "Category" },
+        { key: "conference", label: "Conference / venue" },
+        { key: "date", label: "Date" },
+        { key: "abstract", label: "Abstract", type: "textarea" },
+        { key: "pdf", label: "PDF path or URL" }
+      ], renderResearchAdmin);
+    }
+    document.getElementById("addResearch")?.addEventListener("click", () => {
+      data.research = data.research || [];
+      data.research.push({ title: "", category: "", conference: "", date: "", abstract: "", pdf: null });
+      renderResearchAdmin();
+    });
+
+    function renderExp() {
+      if (!data.experiences) data.experiences = [];
+      listEditor("expList", data.experiences, [
+        { key: "role", label: "Role" },
+        { key: "period", label: "Period" },
+        { key: "description", label: "Description", type: "textarea" }
+      ], renderExp);
+    }
+    document.getElementById("addExp")?.addEventListener("click", () => {
+      data.experiences = data.experiences || [];
+      data.experiences.push({ role: "", period: "", description: "" });
+      renderExp();
+    });
+
+    function renderSkillsAdmin() {
+      const container = document.getElementById("skillList");
+      if (!container) return;
+      if (!data.skills) data.skills = [];
+      container.innerHTML = "";
+      data.skills.forEach((s, index) => {
+        const card = document.createElement("div");
+        card.className = "admin-card";
+        card.innerHTML = `<div class="card-header"><strong>Category ${index + 1}</strong></div>`;
+        const del = document.createElement("button");
+        del.className = "btn btn-sm btn-danger";
+        del.textContent = "Remove";
+        del.onclick = () => { data.skills.splice(index, 1); renderSkillsAdmin(); };
+        card.querySelector(".card-header").appendChild(del);
+
+        const catField = document.createElement("div");
+        catField.className = "field";
+        catField.innerHTML = "<label>Category name</label>";
+        const catInput = document.createElement("input");
+        catInput.value = s.category || "";
+        catInput.oninput = () => { data.skills[index].category = catInput.value; };
+        catField.appendChild(catInput);
+        card.appendChild(catField);
+
+        const itemsField = document.createElement("div");
+        itemsField.className = "field";
+        itemsField.innerHTML = "<label>Skills (comma-separated)</label>";
+        const itemsInput = document.createElement("input");
+        itemsInput.value = (s.items || []).join(", ");
+        itemsInput.oninput = () => {
+          data.skills[index].items = itemsInput.value.split(",").map(x => x.trim()).filter(Boolean);
+        };
+        itemsField.appendChild(itemsInput);
+        card.appendChild(itemsField);
+        container.appendChild(card);
+      });
+    }
+    document.getElementById("addSkill")?.addEventListener("click", () => {
+      data.skills = data.skills || [];
+      data.skills.push({ category: "", items: [] });
+      renderSkillsAdmin();
+    });
+
+    function renderLangs() {
+      if (!data.languages) data.languages = [];
+      listEditor("langList", data.languages, [
+        { key: "name", label: "Language" },
+        { key: "level", label: "Level" }
+      ], renderLangs);
+    }
+    document.getElementById("addLang")?.addEventListener("click", () => {
+      data.languages = data.languages || [];
+      data.languages.push({ name: "", level: "" });
+      renderLangs();
+    });
+
+    function renderGalleryAdmin() {
+      if (!data.gallery) data.gallery = [];
+      listEditor("galleryList", data.gallery, [
+        { key: "category", label: "Category" },
+        { key: "caption", label: "Caption" },
+        { key: "src", label: "Image path (e.g. assets/photo1.jpg)" }
+      ], renderGalleryAdmin);
+    }
+    document.getElementById("addGallery")?.addEventListener("click", () => {
+      data.gallery = data.gallery || [];
+      data.gallery.push({ category: "Academic Life", caption: "", src: "" });
+      renderGalleryAdmin();
+    });
+
+    function renderMessages() {
+      const list = document.getElementById("msgList");
+      if (!list) return;
+      let msgs = [];
+      try { msgs = JSON.parse(localStorage.getItem("sibgathullah_messages") || "[]"); } catch (e) {}
+      list.innerHTML = "";
+      if (!msgs.length) {
+        list.innerHTML = "<li class='meta'>No messages yet.</li>";
+        return;
+      }
+      msgs.slice().reverse().forEach(m => {
+        const li = document.createElement("li");
+        li.innerHTML = `<div class="meta">${m.date || ""} · ${m.email || ""}</div>
+          <strong>${m.name || ""}</strong> — ${m.subject || "(no subject)"}<br/>
+          <span style="color:var(--text-muted)">${m.message || ""}</span>`;
+        list.appendChild(li);
+      });
+    }
+    document.getElementById("clearMsgs")?.addEventListener("click", () => {
+      localStorage.removeItem("sibgathullah_messages");
+      renderMessages();
+    });
+
+    function collectFromForms() {
+      data.personal = {
+        fullName: val("p-fullName"),
+        shortName: val("p-shortName"),
+        tagline: val("p-tagline"),
+        subtitle: val("p-subtitle"),
+        photo: val("p-photo"),
+        email: val("p-email"),
+        hometown: val("p-hometown"),
+        institution: val("p-institution"),
+        department: val("p-department"),
+        degree: val("p-degree"),
+        joinedYear: val("p-joinedYear"),
+        location: (data.personal && data.personal.location) || ""
+      };
+      data.about = {
+        intro: val("a-intro"),
+        childhood: val("a-childhood"),
+        journey: val("a-journey"),
+        interests: val("a-interests"),
+        philosophy: val("a-philosophy"),
+        vision: val("a-vision")
+      };
+      data.vision = {
+        headline: val("v-headline"),
+        paragraphs: val("v-paragraphs").split("\n").map(x => x.trim()).filter(Boolean)
+      };
+      data.social = {
+        linkedin: val("s-linkedin"),
+        twitter: val("s-twitter"),
+        github: val("s-github"),
+        email: val("s-email")
+      };
+    }
+
+    document.getElementById("saveAll")?.addEventListener("click", () => {
+      collectFromForms();
+      saveData(data);
+      const status = document.getElementById("saveStatus");
+      if (status) {
+        status.hidden = false;
+        setTimeout(() => { status.hidden = true; }, 4000);
+      }
+    });
+
+    document.getElementById("exportData")?.addEventListener("click", () => {
+      collectFromForms();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sibgathullah-site-data.json";
+      a.click();
+    });
+
+    document.getElementById("setPass")?.addEventListener("click", () => {
+      const p1 = document.getElementById("newPass").value;
+      const p2 = document.getElementById("newPass2").value;
+      const err = document.getElementById("passError");
+      const ok = document.getElementById("passOk");
+      err.hidden = true;
+      ok.hidden = true;
+      if (!p1 || p1.length < 6) {
+        err.textContent = "Password must be at least 6 characters.";
+        err.hidden = false;
+        return;
+      }
+      if (p1 !== p2) {
+        err.textContent = "Passwords do not match.";
+        err.hidden = false;
+        return;
+      }
+      localStorage.setItem(PASS_KEY, p1);
+      ok.hidden = false;
+      document.getElementById("newPass").value = "";
+      document.getElementById("newPass2").value = "";
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    renderAllSite();
+  </script>
+
+<script></script></body></html>
