@@ -550,7 +550,8 @@
     }
 
     .hidden { display: none !important; }
-    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    /* Content must remain readable even if IntersectionObserver is unavailable. */
+    .fade-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
     /* ===================== ADMIN STYLES ===================== */
@@ -1330,10 +1331,14 @@ if (firebaseConfigured) {
       return JSON.parse(JSON.stringify(value));
     }
 
-    // Recursively fill missing object properties from defaults while preserving saved values.
-    // Arrays (including intentionally empty arrays) are preserved from Firestore.
+    // Recursively fill missing or accidentally blank Firestore values from the built-in
+    // portfolio defaults. This prevents a newly-created/empty Firestore document from
+    // making every public section disappear. Non-empty admin-edited values are preserved.
     function mergeWithDefaults(defaults, saved) {
-      if (Array.isArray(defaults)) return Array.isArray(saved) ? saved : cloneData(defaults);
+      if (Array.isArray(defaults)) {
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+        return cloneData(defaults);
+      }
       if (defaults && typeof defaults === "object") {
         const result = {};
         const source = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
@@ -1345,7 +1350,9 @@ if (firebaseConfigured) {
         }
         return result;
       }
-      return saved === undefined || saved === null ? defaults : saved;
+      if (saved === undefined || saved === null) return defaults;
+      if (typeof saved === "string" && saved.trim() === "" && typeof defaults === "string" && defaults.trim() !== "") return defaults;
+      return saved;
     }
 
     function showConnectionNotice(message) {
@@ -1387,33 +1394,45 @@ if (firebaseConfigured) {
       return parsed;
     }
 
-    async function loadSiteData() {
+    async function loadSiteData(options = {}) {
       const defaults = cloneData(SITE_DATA);
-      if (!SITE_DOC) return defaults;
+      const strict = options.strict === true;
+      if (!SITE_DOC) {
+        if (strict) throw new Error("Firebase is not initialized. Check the Firebase configuration in index.html.");
+        return defaults;
+      }
       try {
-        const snap = await SITE_DOC.get();
+        // Always request the server copy so a refreshed public page does not rely on an old cache.
+        const snap = await SITE_DOC.get({ source: "server" });
         if (snap.exists) {
           const merged = mergeWithDefaults(defaults, snap.data());
           const normalized = normalizeVideoData(merged);
-          // Do not expose a legacy YouTube API key in public Firestore data.
+          // Never expose a YouTube API key in the public portfolio document.
           if (normalized.video) normalized.video.apiKey = "";
           return normalized;
         }
-        // Do not automatically write defaults from a public visitor's browser.
         return defaults;
       } catch (e) {
-        console.warn("Firestore load failed; showing safe defaults:", e.message);
-        showConnectionNotice("Could not load saved website content from Firebase. Showing the built-in preview. Check Firebase configuration and Firestore read rules.");
+        console.warn("Firestore load failed:", e);
+        if (strict) throw new Error("Could not read the saved portfolio from Firestore. Check Firestore Rules (public read must be allowed). Details: " + (e.message || e.code || "unknown error"));
+        showConnectionNotice("Could not load the latest saved content from Firebase. Showing the built-in preview. Check your Firestore read rules and internet connection.");
         return defaults;
       }
     }
 
     async function saveSiteData(payload) {
-      if (!SITE_DOC) throw new Error("Firebase is not configured. Add your Firebase Web App settings first.");
-      // Preserve unknown top-level fields and remove any legacy API key from the public document.
+      if (!SITE_DOC) throw new Error("Firebase is not initialized. Check the Firebase configuration in index.html.");
+      // This is the complete site document. Replace it atomically instead of merging stale fields.
       const safePayload = cloneData(payload);
-      if (safePayload.video) safePayload.video.apiKey = "";
-      await SITE_DOC.set({ ...safePayload, video: { ...(safePayload.video || {}), apiKey: firebase.firestore.FieldValue.delete() } }, { merge: true });
+      if (safePayload.video) delete safePayload.video.apiKey;
+      safePayload.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+      await SITE_DOC.set(safePayload); // full-document write
+      // Verify that Firestore has committed the saved version on the server.
+      const verify = await SITE_DOC.get({ source: "server" });
+      if (!verify.exists) throw new Error("The save request completed, but the portfolio document could not be verified on the server.");
+      const verifiedData = normalizeVideoData(mergeWithDefaults(cloneData(SITE_DATA), verify.data()));
+      if (verifiedData.video) verifiedData.video.apiKey = "";
+      return verifiedData;
     }
 
     let data = JSON.parse(JSON.stringify(SITE_DATA)); // temporary until async load finishes
@@ -2136,10 +2155,37 @@ if (firebaseConfigured) {
     const loginForm = document.getElementById("loginForm");
     const loginError = document.getElementById("loginError");
 
-    function showDashboard() {
-      loginWrap.style.display = "none";
-      dashboard.classList.add("active");
-      populateAll();
+    let adminDataLoaded = false;
+    let dashboardLoadPromise = null;
+    async function showDashboard() {
+      if (dashboardLoadPromise) return dashboardLoadPromise;
+      dashboardLoadPromise = (async () => {
+        loginWrap.style.display = "none";
+        dashboard.classList.add("active");
+        adminDataLoaded = false;
+        const saveButton = document.getElementById("saveAll");
+        if (saveButton) saveButton.disabled = true;
+        const status = document.getElementById("saveStatus");
+        try {
+          // Load the current cloud document before filling the editor. This prevents
+          // default/old data from overwriting a previously saved portfolio.
+          data = await loadSiteData({ strict: true });
+          populateAll();
+          adminDataLoaded = true;
+          if (saveButton) saveButton.disabled = false;
+          if (status) status.hidden = true;
+        } catch (error) {
+          console.error("Admin content load failed:", error);
+          if (status) {
+            status.hidden = false;
+            status.className = "error";
+            status.textContent = "Could not load saved content. Saving is disabled to protect your existing website data. " + error.message;
+          }
+          if (saveButton) saveButton.disabled = true;
+        }
+      })();
+      try { await dashboardLoadPromise; }
+      finally { dashboardLoadPromise = null; }
     }
 
     function showLogin() {
@@ -2149,8 +2195,8 @@ if (firebaseConfigured) {
 
     // Keep admin session via Firebase Auth
     if (auth) {
-      auth.onAuthStateChanged(user => {
-        if (isAdminUser(user)) showDashboard();
+      auth.onAuthStateChanged(async user => {
+        if (isAdminUser(user)) await showDashboard();
         else {
           if (user) auth.signOut().catch(console.error);
           if (adminView.style.display === "block") showLogin();
@@ -2170,7 +2216,7 @@ if (firebaseConfigured) {
           await auth.signOut();
           throw new Error("This account is not on the website admin allowlist. Check ADMIN_EMAILS in index.html.");
         }
-        showDashboard();
+        await showDashboard();
       } catch (err) {
         loginError.textContent = err.code === "auth/invalid-credential" || err.code === "auth/wrong-password"
           ? "Incorrect email or password."
@@ -2689,10 +2735,13 @@ if (firebaseConfigured) {
       }
       try {
         if (!auth || !isAdminUser(auth.currentUser)) throw new Error("You must sign in with the configured admin account to save.");
-        await saveSiteData(data);
+        if (!adminDataLoaded) throw new Error("The latest saved content has not loaded yet. Refresh the dashboard and try again; saving is blocked to protect your existing content.");
+        data = await saveSiteData(data);
+        adminDataLoaded = true;
         if (status) {
-          status.textContent = "Saved successfully. Changes are live on all devices.";
-          setTimeout(() => { status.hidden = true; }, 4000);
+          status.className = "success";
+          status.textContent = "Saved and verified in Firebase. Refresh the public website to see the latest content.";
+          setTimeout(() => { status.hidden = true; }, 6000);
         }
       } catch (e) {
         console.error(e);
@@ -2747,13 +2796,17 @@ if (firebaseConfigured) {
     // ============================================================
     // INIT — load permanent content from Firestore
     // ============================================================
+    // Render the built-in portfolio immediately; Firestore content replaces it when ready.
+    // Visitors therefore never see a blank page while the network/database is loading.
+    renderAllSite();
     (async function init() {
       try {
         data = await loadSiteData();
         renderAllSite();
       } catch (error) {
         console.error("Website initialization error:", error);
-        showConnectionNotice("The page could not finish initializing. Open browser Developer Tools → Console to see the error.");
+        showConnectionNotice("Some saved content could not be loaded. Showing the built-in portfolio content instead.");
+        data = cloneData(SITE_DATA);
         renderAllSite();
       }
     })();
