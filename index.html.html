@@ -3,58 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Muhammad Sibgathullah — Portfolio & Personal Productivity System">
-  <title>Muhammad Sibgathullah | Portfolio & Productivity</title>
+  <meta name="description" content="Muhammad Sibgathullah — Portfolio & Admin">
+  <title>Muhammad Sibgathullah | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
+    /* ===================== SHARED / PORTFOLIO ===================== */
     :root {
-      --bg: #050505; --bg-elevated: #0e0e0e; --bg-muted: #141414;
-      --text: #f5f5f5; --text-secondary: #a3a3a3; --text-muted: #737373;
-      --navy: #fafafa; --gold: #d4af37; --border: #222222;
-      --shadow: 0 4px 24px rgba(0,0,0,0.5); --shadow-lg: 0 16px 48px rgba(0,0,0,0.65);
-      --radius: 12px; --radius-lg: 20px;
+      --bg: #050505;
+      --bg-elevated: #0e0e0e;
+      --bg-muted: #141414;
+      --text: #f5f5f5;
+      --text-secondary: #a3a3a3;
+      --text-muted: #737373;
+      --navy: #fafafa;
+      --gold: #d4af37;
+      --border: #222222;
+      --shadow: 0 4px 24px rgba(0,0,0,0.5);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.65);
+      --radius: 12px;
+      --radius-lg: 20px;
       --font-sans: "Inter", system-ui, sans-serif;
       --font-display: "Playfair Display", Georgia, serif;
       --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      --danger: #ef4444; --success: #22c55e;
+      --danger: #ef4444;
+      --success: #22c55e;
     }
     [data-theme="light"] {
-      --bg: #fafbfc; --bg-elevated: #ffffff; --bg-muted: #f1f4f8;
-      --text: #0a0a0a; --text-secondary: #404040; --text-muted: #737373;
-      --navy: #0a0a0a; --gold: #b8962e; --border: #e5e5e5;
-      --shadow: 0 4px 24px rgba(0,0,0,0.06); --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+      --bg: #fafbfc;
+      --bg-elevated: #ffffff;
+      --bg-muted: #f1f4f8;
+      --text: #0a0a0a;
+      --text-secondary: #404040;
+      --text-muted: #737373;
+      --navy: #0a0a0a;
+      --gold: #b8962e;
+      --border: #e5e5e5;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
     ul { list-style: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
     .container { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* Typography */
     h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--navy); }
     h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.02em; }
     h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; }
     h3 { font-size: 1.25rem; }
-    .section-label { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .section-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+    }
 
-    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 0; transition: var(--transition); background: transparent; }
-    .navbar.scrolled { background: color-mix(in srgb, var(--bg-elevated) 92%, transparent); backdrop-filter: blur(12px); box-shadow: var(--shadow); padding: 0.7rem 0; }
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1rem 0; transition: var(--transition); background: transparent;
+    }
+    .navbar.scrolled {
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(12px); box-shadow: var(--shadow); padding: 0.7rem 0;
+    }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
     .logo { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--navy); }
     .logo span { color: var(--gold); }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; }
     .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); }
     .nav-links a:hover, .nav-links a.active { color: var(--gold); }
     .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
-    .theme-toggle { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-muted); color: var(--text-secondary); transition: var(--transition); }
+    .theme-toggle {
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--bg-muted); color: var(--text-secondary); transition: var(--transition);
+    }
     .theme-toggle:hover { background: var(--gold); color: #fff; }
     .menu-btn { display: none; width: 40px; height: 40px; border-radius: 8px; background: var(--bg-muted); color: var(--text); font-size: 1.25rem; }
 
-    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 600; border-radius: 999px; transition: var(--transition); }
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 600;
+      border-radius: 999px; transition: var(--transition);
+    }
     .btn-primary { background: var(--gold); color: #0a0a0a; }
     .btn-primary:hover { background: #e0c04a; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,175,55,0.35); }
     [data-theme="light"] .btn-primary { background: #0a0a0a; color: #fafafa; }
@@ -65,102 +109,531 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-gold { background: var(--gold); color: #0b1d36; }
 
+    /* Hero */
     .hero { min-height: 100vh; display: grid; place-items: center; padding: 7rem 0 4rem; position: relative; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 75% 15%, color-mix(in srgb, var(--gold) 10%, transparent), transparent), radial-gradient(ellipse 50% 40% at 15% 85%, rgba(255,255,255,0.03), transparent); pointer-events: none; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 45% at 75% 15%, color-mix(in srgb, var(--gold) 10%, transparent), transparent),
+                  radial-gradient(ellipse 50% 40% at 15% 85%, rgba(255,255,255,0.03), transparent);
+      pointer-events: none;
+    }
     .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; position: relative; }
     .hero-content { max-width: 540px; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem; background: var(--bg-muted); border-radius: 999px; font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 1.25rem; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem;
+      background: var(--bg-muted); border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+      color: var(--text-secondary); margin-bottom: 1.25rem;
+    }
     .hero-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
     .hero h1 { margin-bottom: 0.75rem; }
     .hero-tagline { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500; }
     .hero-sub { color: var(--text-muted); margin-bottom: 2rem; max-width: 420px; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3rem; }
     .hero-photo-wrap { position: relative; justify-self: end; }
-    .hero-photo { width: min(380px, 100%); aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); background: var(--bg-muted); }
-    .hero-photo-frame { position: absolute; inset: -12px; border: 1.5px solid var(--gold); border-radius: calc(var(--radius-lg) + 8px); opacity: 0.5; pointer-events: none; }
+    .hero-photo {
+      width: min(380px, 100%); aspect-ratio: 4/5; object-fit: cover;
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); background: var(--bg-muted);
+    }
+    .hero-photo-frame {
+      position: absolute; inset: -12px; border: 1.5px solid var(--gold);
+      border-radius: calc(var(--radius-lg) + 8px); opacity: 0.5; pointer-events: none;
+    }
 
-    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; padding: 1.5rem; background: var(--bg-elevated); border-radius: var(--radius-lg); box-shadow: var(--shadow); border: 1px solid var(--border); }
+    /* Stats */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; padding: 1.5rem;
+      background: var(--bg-elevated); border-radius: var(--radius-lg); box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
     .stat-item { text-align: center; }
     .stat-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--navy); line-height: 1.2; }
     .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
 
+    /* Sections */
     section { padding: 5.5rem 0; }
     .section-header { text-align: center; max-width: 560px; margin: 0 auto 3rem; }
     .section-header p { color: var(--text-secondary); margin-top: 0.75rem; }
 
-    .card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); transition: var(--transition); }
+    /* Cards */
+    .card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.75rem; box-shadow: var(--shadow); transition: var(--transition);
+    }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--gold) 40%, var(--border)); }
 
-    .prod-section { padding: 5.5rem 0; }
-    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
-    .prod-stat-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; text-align: center; }
-    .prod-stat-value { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; color: var(--navy); }
-    .prod-stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
-    .progress-bar { height: 8px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; }
-    .progress-bar > div { height: 100%; background: var(--gold); border-radius: 999px; transition: width 0.4s ease; }
-    .status-pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
-    .status-not_started { background: var(--bg-muted); color: var(--text-muted); }
-    .status-in_progress { background: rgba(59,130,246,0.15); color: #3b82f6; }
-    .status-completed { background: rgba(34,197,94,0.15); color: var(--success); }
-    .status-partial { background: rgba(234,179,8,0.15); color: #eab308; }
-    .status-active { background: rgba(34,197,94,0.15); color: var(--success); }
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .about-block h3 { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .about-block h3::before { content: ""; width: 4px; height: 1.1em; background: var(--gold); border-radius: 2px; }
+    .about-block p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Timeline */
+    .timeline { position: relative; max-width: 720px; margin: 0 auto; padding-left: 2rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--border));
+    }
+    .timeline-item { position: relative; padding-bottom: 2.5rem; padding-left: 1.75rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -2rem; top: 0.35rem; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--gold); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--gold); transform: translateX(-5px);
+    }
+    .timeline-year { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+    .timeline-item h3 { margin-bottom: 0.4rem; }
+    .timeline-item p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Education / grids */
+    .edu-card { display: grid; gap: 0.5rem; }
+    .edu-card .period { font-size: 0.85rem; color: var(--gold); font-weight: 500; }
+    .edu-card .institution { font-size: 1.15rem; font-weight: 600; color: var(--navy); }
+    .edu-card .dept { color: var(--text-secondary); font-size: 0.95rem; }
+    .edu-card .details { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+    .ach-card .category { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .ach-card h3 { margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .ach-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+    .research-card { display: flex; flex-direction: column; gap: 0.6rem; }
+    .research-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
+    .research-card .abstract { color: var(--text-secondary); font-size: 0.9rem; flex: 1; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .skill-cat h3 { font-size: 0.95rem; margin-bottom: 0.85rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .skill-cat ul { display: flex; flex-direction: column; gap: 0.45rem; }
+    .skill-cat li { font-size: 0.9rem; color: var(--text-secondary); padding-left: 1rem; position: relative; }
+    .skill-cat li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; top: 0.15rem; }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .lang-card { text-align: center; padding: 1.5rem 1rem; }
+    .lang-card .name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+    .lang-card .level { font-size: 0.8rem; color: var(--text-muted); }
+
+    .vision-box {
+      max-width: 720px; margin: 0 auto; text-align: center; padding: 3rem 2.5rem;
+      background: linear-gradient(145deg, #111 0%, #0a0a0a 50%, #161616 100%);
+      border: 1px solid #2a2a2a; border-radius: var(--radius-lg); color: #f5f5f5;
+      position: relative; overflow: hidden; box-shadow: 0 0 0 1px rgba(212,175,55,0.08), var(--shadow-lg);
+    }
+    [data-theme="light"] .vision-box { background: linear-gradient(135deg, #0a0a0a 0%, #171717 100%); border: none; color: #fff; }
+    .vision-box::before {
+      content: ""; position: absolute; top: -40%; right: -20%; width: 50%; height: 120%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .vision-box h2 { color: #fafafa; margin-bottom: 1.25rem; }
+    .vision-box p { color: rgba(245,245,245,0.82); margin-bottom: 1rem; font-size: 1rem; position: relative; }
+    .vision-box p:last-child { margin-bottom: 0; }
+
+    .gallery-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    .filter-btn {
+      padding: 0.45rem 1rem; font-size: 0.8rem; font-weight: 500; border-radius: 999px;
+      background: var(--bg-muted); color: var(--text-secondary); transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--navy); color: #fff; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .gallery-item {
+      position: relative; aspect-ratio: 4/3; border-radius: var(--radius);
+      overflow: hidden; background: var(--bg-muted); cursor: pointer;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 55%);
+      display: flex; align-items: flex-end; padding: 1rem; opacity: 0; transition: opacity var(--transition);
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .gallery-item .caption { color: #fff; font-size: 0.85rem; font-weight: 500; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
+    .contact-info h3 { margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+    .contact-links a { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; color: var(--text-secondary); transition: color var(--transition); }
+    .contact-links a:hover { color: var(--gold); }
+    .contact-form { display: grid; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+    .form-group input, .form-group textarea {
+      padding: 0.85rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg-elevated); color: var(--text); font-family: inherit; font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-status { font-size: 0.85rem; color: var(--gold); min-height: 1.2em; }
+    .contact-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+    .message-actions { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.85rem; }
+    .message-badge { display:inline-block; border-radius:999px; padding:0.15rem 0.55rem; font-size:0.72rem; font-weight:600; margin-left:0.35rem; background:var(--bg-muted); color:var(--text-secondary); }
+    .message-badge.unread { background:rgba(212,175,55,.16); color:var(--gold); }
+    .message-body { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text-secondary); margin-top:0.5rem; }
 
     .footer { padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center; }
     .footer p { font-size: 0.85rem; color: var(--text-muted); }
     .footer a { color: var(--gold); }
 
-    /* Admin */
+    /* ===================== YOUTUBE VIDEOS SECTION ===================== */
+    .story-section {
+      padding: 5.5rem 0;
+    }
+    .story-intro {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Toolbar: search + count */
+    .videos-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .videos-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+    .videos-search-wrap input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.6rem;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+    }
+    .videos-search-wrap input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .videos-search-wrap svg {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .videos-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .videos-meta strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .video-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+    }
+    .video-card.featured {
+      border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
+    }
+    .video-card.featured::after {
+      content: "Featured";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+    .video-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-player.playing {
+      cursor: default;
+    }
+    .video-thumbnail {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .video-player:not(.playing):hover .video-thumbnail {
+      transform: scale(1.05);
+    }
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.25) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+    .play-button {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .play-button svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+      fill: #0a0a0a;
+    }
+    .video-player:not(.playing):hover .play-button {
+      transform: scale(1.12);
+      background: #e0c04a;
+      box-shadow: 0 12px 36px rgba(212, 175, 55, 0.55);
+    }
+    .video-duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      z-index: 2;
+      font-variant-numeric: tabular-nums;
+    }
+    .video-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-card-body {
+      padding: 1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .video-card-body h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .video-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .video-card-body .btn {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+      margin-top: auto;
+      align-self: flex-start;
+    }
+    .videos-empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 3rem 1rem;
+      font-size: 0.95rem;
+      grid-column: 1 / -1;
+    }
+    .videos-load-more {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.25rem;
+    }
+    .videos-load-more .btn {
+      min-width: 160px;
+    }
+    .videos-loading {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      grid-column: 1 / -1;
+    }
+    .videos-loading::after {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      margin-left: 0.6rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (max-width: 600px) {
+      .play-button { width: 54px; height: 54px; }
+      .play-button svg { width: 22px; height: 22px; }
+      .videos-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .videos-toolbar { flex-direction: column; align-items: stretch; }
+      .videos-search-wrap { max-width: none; }
+    }
+
+    /* Mobile portfolio */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { max-width: 100%; margin: 0 auto; }
+      .hero-sub { margin-inline: auto; }
+      .hero-ctas { justify-content: center; }
+      .hero-photo-wrap { justify-self: center; order: -1; }
+      .hero-photo { width: min(280px, 70vw); }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .grid-3, .grid-2, .contact-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .menu-btn { display: grid; place-items: center; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--bg-elevated); padding: 1.5rem; gap: 1rem;
+        box-shadow: var(--shadow-lg); border-bottom: 1px solid var(--border);
+      }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 0; }
+      .stats-row { gap: 0.75rem; padding: 1rem; }
+      .stat-value { font-size: 1.4rem; }
+      .vision-box { padding: 2rem 1.25rem; }
+      .play-button { width: 64px; height: 64px; }
+      .play-button svg { width: 26px; height: 26px; }
+      .story-intro { font-size: 0.98rem; }
+    }
+
+    .hidden { display: none !important; }
+    /* Content must remain readable even if IntersectionObserver is unavailable. */
+    .fade-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===================== ADMIN STYLES ===================== */
     #siteView { display: block; }
     #adminView { display: none; }
-    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
-    .login-card { width: min(400px, 100%); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: var(--shadow); }
+
+    .login-wrap {
+      min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+    }
+    .login-card {
+      width: min(400px, 100%); background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; box-shadow: var(--shadow);
+    }
     .login-card h1 { font-size: 1.35rem; margin-bottom: 0.35rem; }
     .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
     .login-card label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.35rem; }
-    .login-card input { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; margin-bottom: 1rem; }
+    .login-card input {
+      width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font: inherit; margin-bottom: 1rem;
+    }
     .login-card input:focus { outline: none; border-color: var(--gold); }
-    .error { color: var(--danger); font-size: 0.85rem; }
+    .error { color: var(--danger); font-size: 0.85rem; margin-top: -0.5rem; margin-bottom: 1rem; }
     .success { color: var(--success); font-size: 0.85rem; }
+
     .dashboard { display: none; }
     .dashboard.active { display: block; }
-    .topbar { position: sticky; top: 0; z-index: 50; background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
     .topbar h1 { font-size: 1.1rem; }
     .topbar-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 56px); }
-    .sidebar { background: var(--bg-elevated); border-right: 1px solid var(--border); padding: 1.25rem 0; overflow-y: auto; }
-    .sidebar button { display: block; width: 100%; text-align: left; padding: 0.7rem 1.25rem; border: none; background: none; font: inherit; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; }
-    .sidebar button:hover, .sidebar button.active { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); font-weight: 600; }
+    .sidebar { background: var(--bg-elevated); border-right: 1px solid var(--border); padding: 1.25rem 0; }
+    .sidebar button {
+      display: block; width: 100%; text-align: left; padding: 0.7rem 1.25rem;
+      border: none; background: none; font: inherit; font-size: 0.9rem; color: var(--text-muted); cursor: pointer;
+    }
+    .sidebar button:hover, .sidebar button.active {
+      background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); font-weight: 600;
+    }
     .main { padding: 1.75rem; overflow-x: auto; }
     .panel { display: none; }
     .panel.active { display: block; }
     .panel h2 { font-size: 1.25rem; margin-bottom: 0.35rem; }
     .panel .desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-    .admin-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .admin-card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.75rem; flex-wrap: wrap;
+    }
     .field { margin-bottom: 0.85rem; }
     .field label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.35rem; }
-    .field input, .field textarea, .field select { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; }
-    .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--gold); }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font: inherit;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
     .field textarea { min-height: 100px; resize: vertical; }
     .grid-2-admin { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .prod-admin-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-    .prod-sidebar-group { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
-    .prod-sidebar-group-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding: 0.5rem 1.25rem 0.35rem; }
-
-    .hidden { display: none !important; }
-    .fade-in { opacity: 1; }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-photo-wrap { justify-self: center; order: -1; }
-      .hero-photo { width: min(280px, 70vw); }
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-      .menu-btn { display: grid; place-items: center; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-elevated); padding: 1.5rem; gap: 1rem; box-shadow: var(--shadow-lg); }
+    .msg-list { list-style: none; }
+    .msg-list li {
+      padding: 1rem; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 0.75rem; background: var(--bg);
+    }
+    .msg-list .meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; }
-      .sidebar { display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.5rem; }
-      .sidebar button { white-space: nowrap; width: auto; }
+      .sidebar {
+        display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 0.5rem;
+      }
+      .sidebar button { white-space: nowrap; width: auto; border-radius: 8px; }
+      .grid-2-admin { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -174,18 +647,21 @@
         <nav class="nav-links" id="navLinks">
           <a href="#home">Home</a>
           <a href="#about">About</a>
+          <a href="#story">My Story</a>
           <a href="#journey">Journey</a>
           <a href="#education">Education</a>
           <a href="#achievements">Achievements</a>
+          <a href="#research">Research</a>
+          <a href="#leadership">Leadership</a>
           <a href="#skills">Skills</a>
           <a href="#vision">Vision</a>
-          <a href="#productivity">My Plans & Productivity</a>
+          <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </nav>
         <div class="nav-actions">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-            <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+            <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
           <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
         </div>
@@ -193,24 +669,19 @@
     </header>
 
     <main>
-      <!-- HERO -->
       <section class="hero" id="home">
         <div class="container hero-grid">
           <div class="hero-content">
-            <div class="hero-badge">Aqidah & Philosophy · DHIU</div>
+            <div class="hero-badge">Aqidah &amp; Philosophy · DHIU</div>
             <h1 id="heroName">Muhammad Sibgathullah</h1>
-            <p class="hero-tagline" id="heroTagline">Student of Aqidah & Philosophy · Aspiring Technology Leader</p>
+            <p class="hero-tagline" id="heroTagline">Student of Aqidah &amp; Philosophy · Aspiring Technology Leader</p>
             <p class="hero-sub" id="heroSub">From Bihar to Kerala — building knowledge, character, and impact</p>
             <div class="hero-ctas">
-              <a href="#productivity" class="btn btn-primary">View My Plans</a>
+              <a href="#story" class="btn btn-primary">Watch My Story</a>
+              <a href="#journey" class="btn btn-outline">Explore Journey</a>
               <a href="#contact" class="btn btn-outline">Contact Me</a>
             </div>
-            <div class="stats-row" id="statsRow">
-              <div class="stat-item"><div class="stat-value">2019</div><div class="stat-label">Joined DHIU</div></div>
-              <div class="stat-item"><div class="stat-value">5+</div><div class="stat-label">Leadership Roles</div></div>
-              <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">Languages</div></div>
-              <div class="stat-item"><div class="stat-value">8+</div><div class="stat-label">Skill Domains</div></div>
-            </div>
+            <div class="stats-row" id="statsRow"></div>
           </div>
           <div class="hero-photo-wrap">
             <div class="hero-photo-frame"></div>
@@ -219,45 +690,158 @@
         </div>
       </section>
 
-      <!-- PUBLIC PRODUCTIVITY SECTION -->
-      <section id="productivity" class="prod-section" style="background: var(--bg-muted)">
+      <section id="about">
         <div class="container">
           <div class="section-header fade-in">
-            <span class="section-label">Personal System</span>
-            <h2>My Plans & Productivity</h2>
-            <p>Real-time view of my goals, projects, tasks and daily progress.</p>
+            <span class="section-label">About Me</span>
+            <h2>My Story</h2>
+            <p>A journey of learning, character, and purpose — from Bihar to Darul Huda Islamic University.</p>
+          </div>
+          <div class="about-grid" id="aboutGrid"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VIDEOS / MY STORY ===================== -->
+      <section id="story" class="story-section" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Content</span>
+            <h2 id="videosSectionTitle">My Story – Watch My Journey</h2>
+            <p id="videosSectionSubtitle">Videos, introductions, and moments from my journey.</p>
           </div>
 
-          <div class="prod-grid fade-in" style="margin-bottom: 2.5rem" id="publicOverview">
-            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-projects">—</div><div class="prod-stat-label">Active Projects</div></div>
-            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-tasks">—</div><div class="prod-stat-label">Open Tasks</div></div>
-            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-today">—</div><div class="prod-stat-label">Today’s Completion</div></div>
-            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-goals">—</div><div class="prod-stat-label">Yearly Goals</div></div>
+          <p class="story-intro fade-in" id="videosSectionIntro">
+            From Bihar to Darul Huda Islamic University, my journey has been shaped by a deep commitment to knowledge, character, and purposeful growth. Explore my videos below.
+          </p>
+
+          <div class="videos-toolbar fade-in" id="videosToolbar" style="display:none">
+            <div class="videos-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="videosSearch" placeholder="Search videos by title…" autocomplete="off">
+            </div>
+            <div class="videos-meta" id="videosMeta"></div>
           </div>
 
-          <div class="fade-in" style="margin-bottom: 3rem">
-            <h3 style="margin-bottom: 1.25rem; text-align: center">Active Projects</h3>
-            <div class="prod-grid" id="publicProjectsList"><p style="color:var(--text-muted);grid-column:1/-1;text-align:center">Loading…</p></div>
+          <div class="videos-grid fade-in" id="videosGrid">
+            <!-- Videos rendered by JavaScript -->
           </div>
 
-          <div class="fade-in" style="margin-bottom: 3rem">
-            <h3 style="margin-bottom: 1.25rem; text-align: center">Yearly Goals</h3>
-            <div id="publicGoalsList"><p style="color:var(--text-muted);text-align:center">Loading…</p></div>
-          </div>
-
-          <div class="fade-in" style="margin-bottom: 3rem">
-            <h3 style="margin-bottom: 1.25rem; text-align: center">Current Tasks</h3>
-            <div id="publicTasksList"><p style="color:var(--text-muted);text-align:center">Loading…</p></div>
-          </div>
-
-          <div class="fade-in">
-            <h3 style="margin-bottom: 1.25rem; text-align: center">Today’s Plan</h3>
-            <div id="publicDailyList"><p style="color:var(--text-muted);text-align:center">Loading…</p></div>
+          <div class="videos-load-more" id="videosLoadMoreWrap" style="display:none">
+            <button class="btn btn-outline" id="videosLoadMore">Load more videos</button>
           </div>
         </div>
       </section>
 
-      <!-- CONTACT -->
+      <section id="journey" style="background: var(--bg)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Timeline</span>
+            <h2>My Journey</h2>
+            <p>Key milestones in education, leadership, and personal growth.</p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Education</span>
+            <h2>Academic Background</h2>
+            <p>Formal studies and continuing learning.</p>
+          </div>
+          <div class="grid-2" id="educationGrid"></div>
+          <div style="margin-top: 2.5rem">
+            <h3 style="margin-bottom: 1rem; text-align: center; color: var(--navy)">Additional Courses &amp; Certifications</h3>
+            <div class="grid-2" id="coursesGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="achievements" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Recognition</span>
+            <h2>Achievements</h2>
+            <p>Leadership roles, campus contributions, and academic engagement.</p>
+          </div>
+          <div class="grid-3" id="achievementsGrid"></div>
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Scholarship</span>
+            <h2>Research &amp; Publications</h2>
+            <p>Papers, abstracts, and conference presentations.</p>
+          </div>
+          <div class="grid-2" id="researchGrid"></div>
+        </div>
+      </section>
+
+      <section id="leadership" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Experience</span>
+            <h2>Leadership &amp; Experiences</h2>
+            <p>Roles that shaped responsibility, collaboration, and organisational skill.</p>
+          </div>
+          <div class="grid-2" id="experiencesGrid"></div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Capabilities</span>
+            <h2>Skills &amp; Expertise</h2>
+            <p>Design, technology, communication, and productivity tools.</p>
+          </div>
+          <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+      </section>
+
+      <section id="languages" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Communication</span>
+            <h2>Languages</h2>
+          </div>
+          <div class="lang-grid" id="languagesGrid"></div>
+        </div>
+      </section>
+
+      <section id="vision">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Looking Ahead</span>
+            <h2>My Vision</h2>
+          </div>
+          <div class="vision-box fade-in" id="visionBox"></div>
+        </div>
+      </section>
+
+      <section id="gallery" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Moments</span>
+            <h2>Gallery</h2>
+            <p>Academic life, campus memories, events, and personal photography.</p>
+          </div>
+          <div class="gallery-filters" id="galleryFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Academic Life">Academic Life</button>
+            <button class="filter-btn" data-filter="Campus Memories">Campus Memories</button>
+            <button class="filter-btn" data-filter="Conferences">Conferences</button>
+            <button class="filter-btn" data-filter="Events">Events</button>
+            <button class="filter-btn" data-filter="Travel">Travel</button>
+            <button class="filter-btn" data-filter="Personal Photography">Personal Photography</button>
+          </div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+
       <section id="contact">
         <div class="container">
           <div class="section-header fade-in">
@@ -265,14 +849,36 @@
             <h2>Contact</h2>
             <p>Open to academic collaboration, professional conversations, and meaningful connections.</p>
           </div>
-          <div class="card" style="max-width:560px;margin:0 auto">
-            <form id="contactForm">
-              <div class="field"><label>Name</label><input type="text" id="name" required placeholder="Your name"></div>
-              <div class="field"><label>Email</label><input type="email" id="email" required placeholder="you@example.com"></div>
-              <div class="field"><label>Subject</label><input type="text" id="subject" placeholder="What is this about?"></div>
-              <div class="field"><label>Message</label><textarea id="message" required placeholder="Write your message…"></textarea></div>
-              <button type="submit" class="btn btn-primary">Send Message</button>
-              <p class="form-status" id="formStatus" style="margin-top:0.75rem"></p>
+          <div class="contact-grid">
+            <div class="contact-info fade-in">
+              <h3>Let’s connect</h3>
+              <p>Whether you would like to discuss research, leadership, technology, or simply exchange ideas — I would be glad to hear from you.</p>
+              <div class="contact-links" id="contactLinks"></div>
+            </div>
+            <form class="contact-form card fade-in" id="contactForm">
+              <!-- Spam trap: real visitors should leave this field empty. -->
+              <div class="contact-honeypot" aria-hidden="true">
+                <label for="contactWebsite">Leave this field empty</label>
+                <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required="" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required="" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What is this about?">
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required="" placeholder="Write your message…"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="justify-self: start">Send Message</button>
+              <p class="form-status" id="formStatus"></p>
             </form>
           </div>
         </div>
@@ -288,208 +894,273 @@
 
   <!-- ===================== ADMIN VIEW ===================== -->
   <div id="adminView">
+    <!-- Login -->
     <div class="login-wrap" id="loginWrap">
       <div class="login-card">
         <h1>Admin Dashboard</h1>
-        <p>Manage portfolio content and productivity system.</p>
+        <p>Manage content for Muhammad Sibgathullah’s portfolio.<br>Sign in with your Firebase admin account.</p>
         <form id="loginForm">
           <label for="adminEmail">Email</label>
-          <input type="email" id="adminEmail" required autocomplete="username">
+          <input type="email" id="adminEmail" required="" autocomplete="username" placeholder="admin@example.com">
           <label for="password">Password</label>
-          <input type="password" id="password" required autocomplete="current-password">
-          <p class="error" id="loginError" hidden>Incorrect email or password.</p>
+          <input type="password" id="password" required="" autocomplete="current-password">
+          <p class="error" id="loginError" hidden="">Incorrect email or password.</p>
           <button type="submit" class="btn btn-primary" style="width:100%">Sign in</button>
         </form>
-        <p style="margin-top:1.25rem;text-align:center"><a href="#" id="backToSite" style="color:var(--gold)">← Back to website</a></p>
+        <p style="margin-top:1.25rem;text-align:center">
+          <a href="#" id="backToSite" style="color:var(--gold);font-size:0.9rem">← Back to website</a>
+        </p>
       </div>
     </div>
 
+    <!-- Dashboard -->
     <div class="dashboard" id="dashboard">
       <header class="topbar">
-        <h1>Content & Productivity Manager</h1>
+        <h1>Content Manager</h1>
         <div class="topbar-actions">
           <button class="btn btn-sm btn-outline" id="viewSite">View site</button>
+          <button class="btn btn-sm btn-gold" id="saveAll">Save all changes</button>
+          <button class="btn btn-sm btn-outline" id="exportData">Export JSON</button>
           <button class="btn btn-sm btn-outline" id="logout">Log out</button>
         </div>
       </header>
       <div class="layout">
         <aside class="sidebar" id="sidebar">
-          <button data-panel="prod-overview" class="active">Overview</button>
-          <button data-panel="prod-settings">Settings</button>
-          <button data-panel="prod-daily">Daily Planner</button>
-          <button data-panel="prod-weekly">Weekly Schedule</button>
-          <button data-panel="prod-monthly">Monthly Planner</button>
-          <button data-panel="prod-yearly">Yearly Goals</button>
-          <button data-panel="prod-projects">Projects</button>
-          <button data-panel="prod-tasks">Tasks</button>
-          <button data-panel="prod-progress">Progress Tracker</button>
-          <button data-panel="prod-reports">Reports</button>
-          <button data-panel="prod-notes">Notes (Private)</button>
-          <button data-panel="prod-archive">Archived</button>
+          <button data-panel="personal" class="active">Personal</button>
+          <button data-panel="video">Video</button>
+          <button data-panel="about">About</button>
+          <button data-panel="journey">Journey</button>
+          <button data-panel="education">Education</button>
+          <button data-panel="achievements">Achievements</button>
+          <button data-panel="research">Research</button>
+          <button data-panel="experiences">Leadership</button>
+          <button data-panel="skills">Skills</button>
+          <button data-panel="languages">Languages</button>
+          <button data-panel="vision">Vision</button>
+          <button data-panel="gallery">Gallery</button>
+          <button data-panel="social">Social links</button>
+          <button data-panel="messages">Messages</button>
+          <button data-panel="password">Password</button>
         </aside>
         <main class="main">
-          <!-- Overview -->
-          <div class="panel active" id="panel-prod-overview">
-            <h2>Productivity Overview</h2>
-            <p class="desc">High-level snapshot of your system.</p>
-            <div class="prod-grid">
-              <div class="prod-stat-card"><div class="prod-stat-value" id="statProjects">0</div><div class="prod-stat-label">Active Projects</div></div>
-              <div class="prod-stat-card"><div class="prod-stat-value" id="statTasks">0</div><div class="prod-stat-label">Open Tasks</div></div>
-              <div class="prod-stat-card"><div class="prod-stat-value" id="statToday">0%</div><div class="prod-stat-label">Today</div></div>
-              <div class="prod-stat-card"><div class="prod-stat-value" id="statGoals">0</div><div class="prod-stat-label">Yearly Goals</div></div>
-            </div>
-          </div>
+          <p class="success" id="saveStatus" style="margin-bottom:1rem" hidden="">Saved successfully. Changes are live on all devices.</p>
 
-          <!-- Settings -->
-          <div class="panel" id="panel-prod-settings">
-            <h2>Productivity Settings</h2>
+          <!-- PERSONAL -->
+          <div class="panel active" id="panel-personal">
+            <h2>Personal information</h2>
+            <p class="desc">Name, tagline, photo path, and basic details.</p>
             <div class="admin-card">
               <div class="grid-2-admin">
-                <div class="field"><label>Week starts on</label><select id="ps-weekStartsOn"><option value="monday">Monday</option><option value="sunday">Sunday</option></select></div>
-                <div class="field"><label>Default Priority</label><select id="ps-defaultPriority"><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option><option value="low">Low</option></select></div>
+                <div class="field"><label>Full name</label><input id="p-fullName"></div>
+                <div class="field"><label>Short name</label><input id="p-shortName"></div>
               </div>
-              <div class="field"><label>Default Categories (comma-separated)</label><input id="ps-categories" value="Study, Research, Project, Personal, IT Learning, Revision"></div>
-              <button class="btn btn-primary" id="saveProdSettings">Save Settings</button>
-              <p class="success" id="prodSettingsStatus" hidden style="margin-top:0.75rem"></p>
+              <div class="field"><label>Tagline</label><input id="p-tagline"></div>
+              <div class="field"><label>Subtitle</label><input id="p-subtitle"></div>
+              <div class="field"><label>Photo path (e.g. assets/me.jpg)</label><input id="p-photo"></div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Email</label><input id="p-email" type="email"></div>
+                <div class="field"><label>Hometown</label><input id="p-hometown"></div>
+              </div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Institution</label><input id="p-institution"></div>
+                <div class="field"><label>Department</label><input id="p-department"></div>
+              </div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Degree / status</label><input id="p-degree"></div>
+                <div class="field"><label>Joined year</label><input id="p-joinedYear"></div>
+              </div>
             </div>
           </div>
 
-          <!-- Daily -->
-          <div class="panel" id="panel-prod-daily">
-            <div class="prod-admin-header">
-              <div><h2>Daily Planner</h2><p class="desc" style="margin:0">Plan your day</p></div>
-              <div style="display:flex;gap:0.5rem;align-items:center">
-                <input type="date" id="dailyDatePicker" style="padding:0.4rem 0.6rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)">
-                <button class="btn btn-primary btn-sm" id="addDailyActivityBtn">+ Add Activity</button>
-              </div>
-            </div>
-            <div class="admin-card" style="margin-bottom:1rem">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <div><span style="font-size:0.85rem;color:var(--text-muted)">Daily Completion</span><div style="font-size:1.4rem;font-weight:600" id="dailyCompletionPct">0%</div></div>
-                <div style="width:180px"><div class="progress-bar" style="height:10px"><div id="dailyProgressBar" style="width:0%"></div></div></div>
-              </div>
-            </div>
-            <div id="dailyActivitiesList"></div>
-          </div>
+          <!-- VIDEO -->
+          <div class="panel" id="panel-video">
+            <h2>YouTube Channel Integration</h2>
+            <p class="desc">Connect your YouTube channel to automatically display all public videos. Uses the official YouTube Data API v3.</p>
 
-          <!-- Weekly -->
-          <div class="panel" id="panel-prod-weekly">
-            <div class="prod-admin-header">
-              <div><h2>Weekly Schedule</h2></div>
-              <div style="display:flex;gap:0.5rem;align-items:center">
-                <button class="btn btn-sm btn-outline" id="prevWeekBtn">← Prev</button>
-                <span id="currentWeekLabel" style="font-weight:600;min-width:130px;text-align:center"></span>
-                <button class="btn btn-sm btn-outline" id="nextWeekBtn">Next →</button>
-              </div>
-            </div>
-            <div id="weeklyScheduleContainer"></div>
-          </div>
-
-          <!-- Monthly -->
-          <div class="panel" id="panel-prod-monthly">
-            <div class="prod-admin-header">
-              <div><h2>Monthly Planner</h2></div>
-              <div style="display:flex;gap:0.5rem">
-                <input type="month" id="monthlyPicker" style="padding:0.4rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)">
-                <button class="btn btn-primary btn-sm" id="saveMonthlyBtn">Save</button>
-              </div>
-            </div>
             <div class="admin-card">
-              <div class="field"><label>Objectives (one per line)</label><textarea id="monthlyObjectives"></textarea></div>
-              <div class="field"><label>Academic Targets</label><textarea id="monthlyAcademic"></textarea></div>
-              <div class="field"><label>Research Targets</label><textarea id="monthlyResearch"></textarea></div>
-              <div class="field"><label>IT Learning Targets</label><textarea id="monthlyIT"></textarea></div>
-              <div class="field"><label>Deadlines & Events</label><textarea id="monthlyDeadlines"></textarea></div>
-              <div class="field"><label>Completion %</label><input type="number" id="monthlyPct" min="0" max="100" value="0"></div>
-            </div>
-          </div>
-
-          <!-- Yearly -->
-          <div class="panel" id="panel-prod-yearly">
-            <div class="prod-admin-header">
-              <div><h2>Yearly Goals</h2></div>
-              <div style="display:flex;gap:0.5rem">
-                <select id="yearlyYearSelect" style="padding:0.4rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)"></select>
-                <button class="btn btn-primary btn-sm" id="addYearlyGoalBtn">+ New Goal</button>
+              <div class="field">
+                <label>Section title</label>
+                <input id="vid-sectionTitle" placeholder="My Story – Watch My Journey">
+              </div>
+              <div class="field">
+                <label>Section introduction text</label>
+                <textarea id="vid-sectionIntro" style="min-height:90px" placeholder="Short text shown above your videos..."></textarea>
               </div>
             </div>
-            <div id="yearlyGoalsList"></div>
-          </div>
 
-          <!-- Projects -->
-          <div class="panel" id="panel-prod-projects">
-            <div class="prod-admin-header">
-              <div><h2>Projects</h2></div>
-              <button class="btn btn-primary btn-sm" id="addProjectBtn">+ New Project</button>
-            </div>
-            <div id="projectsList"></div>
-          </div>
-
-          <!-- Tasks -->
-          <div class="panel" id="panel-prod-tasks">
-            <div class="prod-admin-header">
-              <div><h2>Tasks</h2></div>
-              <button class="btn btn-primary btn-sm" id="addTaskBtn">+ New Task</button>
-            </div>
-            <div id="tasksList"></div>
-          </div>
-
-          <!-- Progress -->
-          <div class="panel" id="panel-prod-progress">
-            <h2>Progress Tracker</h2>
-            <div class="prod-grid" style="margin-bottom:1.5rem">
-              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-daily">0%</div><div class="prod-stat-label">Today</div></div>
-              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-weekly">0%</div><div class="prod-stat-label">This Week</div></div>
-              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-monthly">0%</div><div class="prod-stat-label">This Month</div></div>
-              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-yearly">0%</div><div class="prod-stat-label">Yearly Goals</div></div>
-            </div>
-            <div class="admin-card"><h3 style="font-size:1rem;margin-bottom:1rem">Task Summary</h3>
-              <div class="prod-grid">
-                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-totalTasks">0</div><div class="prod-stat-label">Total</div></div>
-                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-completedTasks">0</div><div class="prod-stat-label">Completed</div></div>
-                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-pendingTasks">0</div><div class="prod-stat-label">Pending</div></div>
-                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-overdueTasks">0</div><div class="prod-stat-label">Overdue</div></div>
+            <div class="admin-card" style="margin-top:1rem">
+              <h3 style="font-size:1rem;margin-bottom:0.75rem">Channel Connection</h3>
+              <div class="field">
+                <label>YouTube Channel ID</label>
+                <input id="vid-channelId" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx">
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem">Find it in YouTube Studio → Settings → Channel → Advanced settings</p>
               </div>
+              <div class="field">
+                <label>YouTube Data API Key</label>
+                <input id="vid-apiKey" type="password" placeholder="AIzaSy…">
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem">
+                  Create a key at <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="color:var(--gold)">Google Cloud Console</a>.
+                  Restrict it by HTTP referrer for better security. <strong style="color:var(--danger)">Never share this key publicly.</strong>
+                </p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-top:0.5rem">
+                <button class="btn btn-sm btn-gold" id="ytSyncNow">Sync Now</button>
+                <button class="btn btn-sm btn-outline" id="ytDisconnect">Disconnect</button>
+                <span id="ytSyncStatus" style="font-size:0.85rem;color:var(--text-muted)"></span>
+              </div>
+              <p id="ytVideoCount" style="font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem"></p>
+            </div>
+
+            <h3 style="margin:1.5rem 0 0.75rem;font-size:1.05rem">Fetched Videos</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">Toggle visibility or mark as featured. Changes are saved with “Save all changes”.</p>
+            <div id="videoList"></div>
+
+            <details style="margin-top:1.5rem">
+              <summary style="cursor:pointer;font-size:0.9rem;color:var(--gold);font-weight:500">Manual fallback (add individual videos)</summary>
+              <div style="margin-top:0.75rem">
+                <div id="manualVideoList"></div>
+                <button class="btn btn-sm" id="addVideo" style="margin-top:0.5rem">+ Add Manual Video</button>
+              </div>
+            </details>
+          </div>
+
+          <!-- ABOUT -->
+          <div class="panel" id="panel-about">
+            <h2>About sections</h2>
+            <p class="desc">Biography paragraphs shown on the About page.</p>
+            <div class="admin-card">
+              <div class="field"><label>Introduction</label><textarea id="a-intro"></textarea></div>
+              <div class="field"><label>Childhood / early life</label><textarea id="a-childhood"></textarea></div>
+              <div class="field"><label>Journey to DHIU</label><textarea id="a-journey"></textarea></div>
+              <div class="field"><label>Academic interests</label><textarea id="a-interests"></textarea></div>
+              <div class="field"><label>Personal philosophy</label><textarea id="a-philosophy"></textarea></div>
+              <div class="field"><label>Vision (short)</label><textarea id="a-vision"></textarea></div>
             </div>
           </div>
 
-          <!-- Reports -->
-          <div class="panel" id="panel-prod-reports">
-            <h2>Reports & Analytics</h2>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
-              <button class="btn btn-sm btn-outline" id="reportDailyBtn">Daily Report</button>
-              <button class="btn btn-sm btn-outline" id="reportWeeklyBtn">Weekly Report</button>
-              <button class="btn btn-sm btn-primary" id="exportCsvBtn">Export CSV</button>
-            </div>
-            <div class="admin-card" id="reportOutput"><p style="color:var(--text-muted)">Select a report type.</p></div>
+          <!-- JOURNEY -->
+          <div class="panel" id="panel-journey">
+            <h2>Journey timeline</h2>
+            <p class="desc">Add or edit milestones. Order is top to bottom.</p>
+            <div id="journeyList"></div>
+            <button class="btn btn-sm" id="addJourney">+ Add milestone</button>
           </div>
 
-          <!-- Notes (Private) -->
-          <div class="panel" id="panel-prod-notes">
-            <div class="prod-admin-header">
-              <div><h2>Notes & Reflections</h2><p class="desc" style="margin:0">Private – only you can see this.</p></div>
-              <button class="btn btn-primary btn-sm" id="addNoteBtn">+ New Entry</button>
-            </div>
-            <div id="notesList"></div>
+          <!-- EDUCATION -->
+          <div class="panel" id="panel-education">
+            <h2>Education</h2>
+            <p class="desc">Institutions and additional courses.</p>
+            <div id="eduList"></div>
+            <button class="btn btn-sm" id="addEdu">+ Add education entry</button>
+            <h3 style="margin:1.5rem 0 0.75rem">Additional courses</h3>
+            <div id="courseList"></div>
+            <button class="btn btn-sm" id="addCourse">+ Add course</button>
           </div>
 
-          <!-- Archive -->
-          <div class="panel" id="panel-prod-archive">
-            <h2>Archived Projects</h2>
-            <div id="archivedProjectsList"></div>
+          <!-- ACHIEVEMENTS -->
+          <div class="panel" id="panel-achievements">
+            <h2>Achievements</h2>
+            <p class="desc">Leadership, academic, and campus achievements.</p>
+            <div id="achList"></div>
+            <button class="btn btn-sm" id="addAch">+ Add achievement</button>
+          </div>
+
+          <!-- RESEARCH -->
+          <div class="panel" id="panel-research">
+            <h2>Research &amp; publications</h2>
+            <p class="desc">Papers, abstracts, and conference items. Leave PDF blank if none.</p>
+            <div id="researchList"></div>
+            <button class="btn btn-sm" id="addResearch">+ Add research item</button>
+          </div>
+
+          <!-- EXPERIENCES -->
+          <div class="panel" id="panel-experiences">
+            <h2>Leadership &amp; experiences</h2>
+            <div id="expList"></div>
+            <button class="btn btn-sm" id="addExp">+ Add experience</button>
+          </div>
+
+          <!-- SKILLS -->
+          <div class="panel" id="panel-skills">
+            <h2>Skills</h2>
+            <p class="desc">Category name and comma-separated skills.</p>
+            <div id="skillList"></div>
+            <button class="btn btn-sm" id="addSkill">+ Add category</button>
+          </div>
+
+          <!-- LANGUAGES -->
+          <div class="panel" id="panel-languages">
+            <h2>Languages</h2>
+            <div id="langList"></div>
+            <button class="btn btn-sm" id="addLang">+ Add language</button>
+          </div>
+
+          <!-- VISION -->
+          <div class="panel" id="panel-vision">
+            <h2>Vision</h2>
+            <div class="admin-card">
+              <div class="field"><label>Headline</label><input id="v-headline"></div>
+              <div class="field"><label>Paragraphs (one per line)</label><textarea id="v-paragraphs" style="min-height:160px"></textarea></div>
+            </div>
+          </div>
+
+          <!-- GALLERY -->
+          <div class="panel" id="panel-gallery">
+            <h2>Gallery</h2>
+            <p class="desc">Category, caption, and image path.</p>
+            <div id="galleryList"></div>
+            <button class="btn btn-sm" id="addGallery">+ Add photo</button>
+          </div>
+
+          <!-- SOCIAL -->
+          <div class="panel" id="panel-social">
+            <h2>Social links</h2>
+            <div class="admin-card">
+              <div class="field"><label>LinkedIn URL</label><input id="s-linkedin"></div>
+              <div class="field"><label>𝕏 / Twitter URL</label><input id="s-twitter"></div>
+              <div class="field"><label>GitHub URL</label><input id="s-github"></div>
+              <div class="field"><label>Email link (mailto:…)</label><input id="s-email"></div>
+            </div>
+          </div>
+
+          <!-- MESSAGES -->
+          <div class="panel" id="panel-messages">
+            <h2>Contact form messages</h2>
+            <p class="desc">Messages submitted through your contact form. Messages are stored in Firebase; email delivery status is shown below.</p>
+            <ul class="msg-list" id="msgList"></ul>
+            <button class="btn btn-sm btn-outline" id="clearMsgs">Clear all messages</button>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="panel" id="panel-password">
+            <h2>Change password</h2>
+            <div class="admin-card">
+              <div class="field"><label>New password</label><input type="password" id="newPass"></div>
+              <div class="field"><label>Confirm</label><input type="password" id="newPass2"></div>
+              <button class="btn btn-primary" id="setPass">Update password</button>
+              <p class="error" id="passError" hidden=""></p>
+              <p class="success" id="passOk" hidden="">Password updated.</p>
+            </div>
           </div>
         </main>
       </div>
     </div>
   </div>
 
-  <!-- Firebase -->
+  <!-- Firebase compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <!-- EmailJS browser SDK: public key is intended for client-side use. -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <script>
-    // ========== FIREBASE CONFIG (your original) ==========
+    // ============================================================
+    // FIREBASE CONFIG — replace with your project values
+    // Firebase Console → Project settings → Your apps → Web app
+    // ============================================================
+    // Paste the Web App configuration from Firebase Console > Project settings > Your apps.
+    // These are public Firebase Web App identifiers. Never put service-account private keys here.
     const firebaseConfig = {
       apiKey: "AIzaSyD1R3iXN9Ex0IT5GRAJKxDC-BAEdneKhUM",
       authDomain: "sibgathullah-life.firebaseapp.com",
@@ -499,77 +1170,1142 @@
       appId: "1:1018379506530:web:4b3d445d87763a6084523b",
       measurementId: "G-DCBHNHEMFV"
     };
-    const ADMIN_EMAILS = ["sibgathullah1261@gmail.com"];
 
-    let auth = null, db = null;
+    // Add the exact email address of the Firebase Auth account that should administer this site.
+    // ALSO enforce admin-only access in Firestore Security Rules (instructions supplied separately).
+  const ADMIN_EMAILS = ["sibgathullah1261@gmail.com"];
+
+    // EmailJS configuration for contact-form notifications.
+    // The EmailJS public key is designed to be used in browser code.
+    const EMAILJS_CONFIG = {
+      serviceID: "service_76s7tc6",
+      templateID: "template_bs1i66g",
+      publicKey: "_9hYqrw0Soidp0JYL",
+      recipient: "1261muhammad@gmail.com"
+    };
+    let emailJsReady = false;
     try {
-      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-      auth = firebase.auth();
-      db = firebase.firestore();
-    } catch (e) { console.error(e); }
+      if (window.emailjs) {
+        emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        emailJsReady = true;
+      }
+    } catch (error) {
+      console.warn("EmailJS initialization failed:", error);
+    }
 
-    const isAdminUser = user => !!user && !!user.email && ADMIN_EMAILS.some(e => e.toLowerCase() === user.email.toLowerCase());
+const firebaseConfigured = !!(
+  window.firebase &&
+  firebaseConfig.apiKey &&
+  !firebaseConfig.apiKey.startsWith("PASTE_") &&
+  firebaseConfig.projectId &&
+  !firebaseConfig.projectId.startsWith("PASTE_") &&
+  firebaseConfig.appId &&
+  !firebaseConfig.appId.startsWith("PASTE_")
+);
 
-    // ========== THEME ==========
+let auth = null;
+let db = null;
+
+if (firebaseConfigured) {
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  } catch (error) {
+    console.error("Firebase initialization failed:", error);
+  }
+}
+    
+    const isAdminUser = user => !!user && !!user.email &&
+      ADMIN_EMAILS.some(email => email && !email.startsWith("PASTE_") && email.toLowerCase() === user.email.toLowerCase());
+
+    // ============================================================
+    // DEFAULT DATA
+    // ============================================================
+    const SITE_DATA = {
+      personal: {
+        fullName: "Muhammad Sibgathullah",
+        shortName: "Sibgathullah",
+        tagline: "Student of Aqidah & Philosophy · Aspiring Technology Leader",
+        subtitle: "From Bihar to Kerala — building knowledge, character, and impact",
+        photo: "assets/profile-placeholder.jpg",
+        email: "sibgathullah@example.com",
+        location: "Darul Huda Islamic University, Kerala, India",
+        hometown: "Bihar, India",
+        institution: "Darul Huda Islamic University",
+        department: "Aqidah and Philosophy",
+        degree: "Undergraduate Student",
+        joinedYear: "2019"
+      },
+      video: {
+        sectionTitle: "My Story – Watch My Journey",
+        sectionIntro: "From Bihar to Darul Huda Islamic University, my journey has been shaped by a deep commitment to knowledge, character, and purposeful growth. Explore my videos below.",
+        channelId: "",
+        apiKey: "",
+        lastSynced: null,
+        items: [],           // auto-fetched from YouTube
+        manualItems: [       // optional manual fallback
+          {
+            id: "",
+            title: "Personal Introduction",
+            description: "Add your own YouTube video ID in the admin dashboard."
+          }
+        ],
+        preferences: {}      // { videoId: { hidden: false, featured: false } }
+      },
+      social: {
+        linkedin: "https://linkedin.com/in/your-profile",
+        twitter: "https://x.com/your-handle",
+        github: "https://github.com/your-username",
+        email: "mailto:sibgathullah@example.com"
+      },
+      stats: [
+        { value: 2019, label: "Joined DHIU", suffix: "" },
+        { value: 5, label: "Leadership Roles", suffix: "+" },
+        { value: 4, label: "Languages", suffix: "" },
+        { value: 8, label: "Skill Domains", suffix: "+" }
+      ],
+      about: {
+        intro: `I am Muhammad Sibgathullah, an undergraduate student in the Department of Aqidah and Philosophy at Darul Huda Islamic University, Kerala. Born and raised in Bihar, India, my journey from my hometown to one of the region’s distinguished Islamic institutions has shaped both my intellectual outlook and personal character.`,
+        childhood: `Growing up in Bihar, I developed a deep respect for knowledge, discipline, and community. These early years instilled in me the values of perseverance and continuous learning that continue to guide my academic and personal life.`,
+        journey: `In 2019 I joined Darul Huda Islamic University. The move to Kerala marked a significant transition — academically rigorous, culturally enriching, and personally transformative. At DHIU I found an environment that encouraged both traditional scholarship and contemporary engagement.`,
+        interests: `My academic interests centre on Aqidah (Islamic creed) and Philosophy, with a growing curiosity about how classical thought intersects with modern questions of technology, ethics, and leadership. Outside the classroom I am drawn to design, digital tools, and organisational work.`,
+        philosophy: `I believe education is not merely the acquisition of information but the formation of character and the capacity to serve. Clarity of thought, integrity in action, and a commitment to continuous improvement form the core of my personal philosophy.`,
+        vision: `Looking ahead, I aspire to become a technology-oriented business leader — someone who combines intellectual depth with practical skill, and who can build organisations that create lasting value in education, technology, and community development.`
+      },
+      journey: [
+        { year: "Early Years", title: "Life in Bihar", description: "Grew up in Bihar, India, where foundational values of learning, discipline, and community were formed." },
+        { year: "Pre-2019", title: "Beginning the Educational Journey", description: "Completed foundational education and prepared for higher studies, developing an early interest in knowledge and personal growth." },
+        { year: "2019", title: "Joined Darul Huda Islamic University", description: "Moved to Kerala and enrolled at DHIU in the Department of Aqidah and Philosophy — a pivotal step in academic and personal development." },
+        { year: "2019–Present", title: "Academic Development", description: "Engaged in rigorous study of Aqidah and Philosophy while expanding skills in design, technology, languages, and organisational leadership." },
+        { year: "Campus Years", title: "Leadership & Responsibilities", description: "Served in multiple student roles including Class Secretary, Housing Manager, IT Club Convener, and SIBAQ Leader." },
+        { year: "Ongoing", title: "Research & Conferences", description: "Participated in academic activities, paper presentations, and campus intellectual life." },
+        { year: "Future", title: "Aspirations", description: "Aiming to grow into a technology business leader who bridges scholarship, innovation, and meaningful impact." }
+      ],
+      education: [
+        {
+          institution: "Darul Huda Islamic University",
+          location: "Kerala, India",
+          department: "Department of Aqidah and Philosophy",
+          degree: "Undergraduate Programme",
+          period: "2019 – Present",
+          details: "Core studies in Islamic creed (Aqidah), philosophy, and related classical and contemporary disciplines."
+        }
+      ],
+      additionalCourses: [
+        { title: "Placeholder – Additional Course / Certification", issuer: "To be updated", year: "—" }
+      ],
+      achievements: [
+        { category: "Leadership", title: "Class Secretary & Core Committee Member", description: "Served as Class Secretary and active core committee member." },
+        { category: "Campus Roles", title: "Housing Manager", description: "Managed housing-related responsibilities." },
+        { category: "Technology", title: "IT Club Convener", description: "Convened the IT Club, promoting digital skills." },
+        { category: "Leadership", title: "SIBAQ Leader", description: "Took on leadership responsibilities in SIBAQ." },
+        { category: "Campus Life", title: "Student Events & Organisational Contributor", description: "Actively involved in planning and executing student events." },
+        { category: "Academic", title: "Research & Conference Participation", description: "Engaged in research activities and conference participation." }
+      ],
+      research: [
+        {
+          title: "Placeholder – Research Paper / Abstract Title",
+          category: "Conference Presentation",
+          conference: "To be updated",
+          date: "—",
+          abstract: "Abstract and details will appear here once available.",
+          pdf: null
+        }
+      ],
+      experiences: [
+        { role: "Class Secretary & Core Committee Member", period: "Campus years", description: "Represented classmates and contributed to core committee decisions." },
+        { role: "Housing Manager", period: "Campus years", description: "Oversaw housing-related coordination." },
+        { role: "IT Club Convener", period: "Campus years", description: "Led the IT Club and organised digital activities." },
+        { role: "SIBAQ Leader", period: "Campus years", description: "Provided leadership within SIBAQ." },
+        { role: "Student Event & Organisational Contributor", period: "Ongoing", description: "Supported planning and execution of campus events." }
+      ],
+      skills: [
+        { category: "Design", items: ["Graphic Design", "Poster Design", "Visual Communication"] },
+        { category: "Media", items: ["Video Editing", "Content Creation"] },
+        { category: "Technology", items: ["AI Tools & Artificial Intelligence", "HTML, CSS & JavaScript", "Digital Productivity"] },
+        { category: "Office & Data", items: ["MS Office", "Excel", "Data Entry"] },
+        { category: "Communication", items: ["Content Writing", "Arabic–English Translation"] }
+      ],
+      languages: [
+        { name: "Urdu", level: "Native / Fluent" },
+        { name: "Hindi", level: "Fluent" },
+        { name: "English", level: "Proficient" },
+        { name: "Arabic", level: "Academic / Working knowledge" }
+      ],
+      vision: {
+        headline: "Becoming a Technology Business Leader",
+        paragraphs: [
+          "My long-term vision is to grow into a technology-oriented business leader who combines scholarly depth with practical capability.",
+          "I am committed to continuous learning — in classical disciplines, contemporary technology, design, and leadership.",
+          "Whether through research, entrepreneurship, educational initiatives, or technology ventures, I want my work to reflect integrity, clarity, and service."
+        ]
+      },
+      gallery: [
+        { category: "Academic Life", caption: "Campus academic moments", src: "assets/gallery-placeholder-1.jpg" },
+        { category: "Campus Memories", caption: "Life at DHIU", src: "assets/gallery-placeholder-2.jpg" },
+        { category: "Conferences", caption: "Academic gatherings", src: "assets/gallery-placeholder-3.jpg" },
+        { category: "Events", caption: "Student events", src: "assets/gallery-placeholder-4.jpg" },
+        { category: "Travel", caption: "Journeys and places", src: "assets/gallery-placeholder-5.jpg" },
+        { category: "Personal Photography", caption: "Personal frames", src: "assets/gallery-placeholder-6.jpg" }
+      ]
+    };
+
+    // ============================================================
+    // SHARED HELPERS — Firestore persistence
+    // ============================================================
+    const SITE_DOC = db ? db.collection("site").doc("content") : null;
+    const MESSAGES_COL = db ? db.collection("messages") : null;
+
+    function cloneData(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    // Recursively fill missing or accidentally blank Firestore values from the built-in
+    // portfolio defaults. This prevents a newly-created/empty Firestore document from
+    // making every public section disappear. Non-empty admin-edited values are preserved.
+    function mergeWithDefaults(defaults, saved) {
+      if (Array.isArray(defaults)) {
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+        return cloneData(defaults);
+      }
+      if (defaults && typeof defaults === "object") {
+        const result = {};
+        const source = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+        for (const key of Object.keys(defaults)) {
+          result[key] = key in source ? mergeWithDefaults(defaults[key], source[key]) : cloneData(defaults[key]);
+        }
+        for (const key of Object.keys(source)) {
+          if (!(key in result)) result[key] = source[key];
+        }
+        return result;
+      }
+      if (saved === undefined || saved === null) return defaults;
+      if (typeof saved === "string" && saved.trim() === "" && typeof defaults === "string" && defaults.trim() !== "") return defaults;
+      return saved;
+    }
+
+    function showConnectionNotice(message) {
+      let notice = document.getElementById("connectionNotice");
+      if (!notice) {
+        notice = document.createElement("div");
+        notice.id = "connectionNotice";
+        notice.style.cssText = "position:relative;z-index:1100;padding:10px 16px;text-align:center;background:#fff3cd;color:#664d03;font:500 13px/1.5 system-ui,sans-serif";
+        const site = document.getElementById("siteView");
+        site?.prepend(notice);
+      }
+      notice.textContent = message;
+    }
+    if (!firebaseConfigured || !auth || !db) {
+      showConnectionNotice("Website preview mode: Firebase is not configured yet. Public default content is shown; admin login and cloud saving are unavailable until setup is complete.");
+    }
+
+    function normalizeVideoData(parsed) {
+      if (!parsed || !parsed.video) return parsed;
+      const old = parsed.video;
+      if (!Array.isArray(old.items)) {
+        parsed.video = {
+          sectionTitle: old.headline || old.sectionTitle || "My Story – Watch My Journey",
+          sectionIntro: old.intro || old.sectionIntro || "",
+          channelId: old.channelId || "",
+          apiKey: old.apiKey || "",
+          lastSynced: old.lastSynced || null,
+          items: old.id ? [{ id: old.id, title: "Personal Introduction", description: "" }] : [],
+          manualItems: Array.isArray(old.manualItems) ? old.manualItems : [],
+          preferences: old.preferences || {}
+        };
+      } else {
+        if (!("channelId" in old)) old.channelId = "";
+        if (!("apiKey" in old)) old.apiKey = "";
+        if (!("lastSynced" in old)) old.lastSynced = null;
+        if (!Array.isArray(old.manualItems)) old.manualItems = [];
+        if (!old.preferences) old.preferences = {};
+      }
+      return parsed;
+    }
+
+    async function loadSiteData(options = {}) {
+      const defaults = cloneData(SITE_DATA);
+      const strict = options.strict === true;
+      if (!SITE_DOC) {
+        if (strict) throw new Error("Firebase is not initialized. Check the Firebase configuration in index.html.");
+        return defaults;
+      }
+      try {
+        // Always request the server copy so a refreshed public page does not rely on an old cache.
+        const snap = await SITE_DOC.get({ source: "server" });
+        if (snap.exists) {
+          const merged = mergeWithDefaults(defaults, snap.data());
+          const normalized = normalizeVideoData(merged);
+          // Never expose a YouTube API key in the public portfolio document.
+          if (normalized.video) normalized.video.apiKey = "";
+          return normalized;
+        }
+        return defaults;
+      } catch (e) {
+        console.warn("Firestore load failed:", e);
+        if (strict) throw new Error("Could not read the saved portfolio from Firestore. Check Firestore Rules (public read must be allowed). Details: " + (e.message || e.code || "unknown error"));
+        showConnectionNotice("Could not load the latest saved content from Firebase. Showing the built-in preview. Check your Firestore read rules and internet connection.");
+        return defaults;
+      }
+    }
+
+    async function saveSiteData(payload) {
+      if (!SITE_DOC) throw new Error("Firebase is not initialized. Check the Firebase configuration in index.html.");
+      // This is the complete site document. Replace it atomically instead of merging stale fields.
+      const safePayload = cloneData(payload);
+      if (safePayload.video) delete safePayload.video.apiKey;
+      safePayload.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+      await SITE_DOC.set(safePayload); // full-document write
+      // Verify that Firestore has committed the saved version on the server.
+      const verify = await SITE_DOC.get({ source: "server" });
+      if (!verify.exists) throw new Error("The save request completed, but the portfolio document could not be verified on the server.");
+      const verifiedData = normalizeVideoData(mergeWithDefaults(cloneData(SITE_DATA), verify.data()));
+      if (verifiedData.video) verifiedData.video.apiKey = "";
+      return verifiedData;
+    }
+
+    let data = JSON.parse(JSON.stringify(SITE_DATA)); // temporary until async load finishes
+
+    // ============================================================
+    // VIEW SWITCHING
+    // ============================================================
+    const siteView = document.getElementById("siteView");
+    const adminView = document.getElementById("adminView");
+
+    async function showSite() {
+      siteView.style.display = "block";
+      adminView.style.display = "none";
+      window.scrollTo(0, 0);
+      data = await loadSiteData();
+      renderAllSite();
+    }
+    function showAdmin() {
+      siteView.style.display = "none";
+      adminView.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("goAdmin")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      showAdmin();
+    });
+    document.getElementById("backToSite")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      showSite();
+    });
+    document.getElementById("viewSite")?.addEventListener("click", showSite);
+
+    // ============================================================
+    // THEME (shared)
+    // ============================================================
     const html = document.documentElement;
-    function applyTheme(t) {
-      html.setAttribute("data-theme", t);
-      localStorage.setItem("sibgathullah_theme", t);
-      document.getElementById("iconSun")?.classList.toggle("hidden", t === "dark");
-      document.getElementById("iconMoon")?.classList.toggle("hidden", t !== "dark");
+    const themeToggle = document.getElementById("themeToggle");
+    const iconSun = document.getElementById("iconSun");
+    const iconMoon = document.getElementById("iconMoon");
+
+    function applyTheme(theme) {
+      html.setAttribute("data-theme", theme);
+      localStorage.setItem("sibgathullah_theme", theme);
+      if (theme === "dark") {
+        iconSun?.classList.add("hidden");
+        iconMoon?.classList.remove("hidden");
+      } else {
+        iconMoon?.classList.add("hidden");
+        iconSun?.classList.remove("hidden");
+      }
     }
     applyTheme(localStorage.getItem("sibgathullah_theme") || "dark");
-    document.getElementById("themeToggle")?.addEventListener("click", () => {
+    themeToggle?.addEventListener("click", () => {
       applyTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // ========== VIEW SWITCHING ==========
-    const siteView = document.getElementById("siteView");
-    const adminView = document.getElementById("adminView");
-    function showSite() { siteView.style.display = "block"; adminView.style.display = "none"; window.scrollTo(0,0); }
-    function showAdmin() { siteView.style.display = "none"; adminView.style.display = "block"; window.scrollTo(0,0); }
-    document.getElementById("goAdmin")?.addEventListener("click", e => { e.preventDefault(); showAdmin(); });
-    document.getElementById("backToSite")?.addEventListener("click", e => { e.preventDefault(); showSite(); });
-    document.getElementById("viewSite")?.addEventListener("click", showSite);
+    // ============================================================
+    // SITE RENDERING
+    // ============================================================
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (k === "className") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k === "html") node.innerHTML = v;
+        else node.setAttribute(k, v);
+      });
+      children.forEach(c => {
+        if (typeof c === "string") node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+      return node;
+    }
 
-    // ========== NAV ==========
-    document.getElementById("menuBtn")?.addEventListener("click", () => document.getElementById("navLinks")?.classList.toggle("open"));
-    window.addEventListener("scroll", () => document.getElementById("navbar")?.classList.toggle("scrolled", window.scrollY > 40));
-    document.getElementById("year").textContent = new Date().getFullYear();
+    function renderHero() {
+      const p = data.personal || {};
+      const nameEl = document.getElementById("heroName");
+      const tagEl = document.getElementById("heroTagline");
+      const subEl = document.getElementById("heroSub");
+      const photoEl = document.getElementById("heroPhoto");
+      if (nameEl) nameEl.textContent = p.fullName || "Muhammad Sibgathullah";
+      if (tagEl) tagEl.textContent = p.tagline || "";
+      if (subEl) subEl.textContent = p.subtitle || "";
+      if (photoEl && p.photo) photoEl.src = p.photo;
 
-    // ========== AUTH ==========
+      const statsRow = document.getElementById("statsRow");
+      if (statsRow && data.stats) {
+        statsRow.innerHTML = "";
+        data.stats.forEach(s => {
+          const item = el("div", { className: "stat-item" }, [
+            el("div", { className: "stat-value", "data-target": String(s.value) }, ["0"]),
+            el("div", { className: "stat-label", text: s.label })
+          ]);
+          item.querySelector(".stat-value").dataset.suffix = s.suffix || "";
+          statsRow.appendChild(item);
+        });
+        animateStats();
+      }
+    }
+
+    function animateStats() {
+      const counters = document.querySelectorAll(".stat-value[data-target]");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          function tick(now) {
+            const progress = Math.min((now - start) / 1400, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+            else el.textContent = target + suffix;
+          }
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach(c => observer.observe(c));
+    }
+
+    function renderAbout() {
+      const grid = document.getElementById("aboutGrid");
+      if (!grid || !data.about) return;
+      const blocks = [
+        { title: "Background", text: data.about.intro },
+        { title: "Early Life", text: data.about.childhood },
+        { title: "Journey to DHIU", text: data.about.journey },
+        { title: "Interests & Philosophy", text: (data.about.interests || "") + " " + (data.about.philosophy || "") },
+        { title: "Vision", text: data.about.vision }
+      ];
+      grid.innerHTML = "";
+      blocks.forEach(b => {
+        if (!b.text) return;
+        grid.appendChild(el("div", { className: "card about-block fade-in" }, [
+          el("h3", { text: b.title }),
+          el("p", { text: b.text })
+        ]));
+      });
+    }
+
+    function renderJourney() {
+      const timeline = document.getElementById("timeline");
+      if (!timeline || !data.journey) return;
+      timeline.innerHTML = "";
+      data.journey.forEach(item => {
+        timeline.appendChild(el("div", { className: "timeline-item fade-in" }, [
+          el("div", { className: "timeline-year", text: item.year }),
+          el("h3", { text: item.title }),
+          el("p", { text: item.description })
+        ]));
+      });
+    }
+
+    function renderEducation() {
+      const grid = document.getElementById("educationGrid");
+      if (grid && data.education) {
+        grid.innerHTML = "";
+        data.education.forEach(edu => {
+          grid.appendChild(el("div", { className: "card edu-card fade-in" }, [
+            el("div", { className: "period", text: edu.period }),
+            el("div", { className: "institution", text: edu.institution }),
+            el("div", { className: "dept", text: edu.department + (edu.location ? " · " + edu.location : "") }),
+            el("div", { className: "details", text: edu.details || edu.degree })
+          ]));
+        });
+      }
+      const courses = document.getElementById("coursesGrid");
+      if (courses && data.additionalCourses) {
+        courses.innerHTML = "";
+        data.additionalCourses.forEach(c => {
+          courses.appendChild(el("div", { className: "card fade-in" }, [
+            el("h3", { text: c.title, style: "font-size:1rem;margin-bottom:0.35rem" }),
+            el("p", { text: c.issuer + (c.year ? " · " + c.year : ""), style: "color:var(--text-muted);font-size:0.85rem" })
+          ]));
+        });
+      }
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById("achievementsGrid");
+      if (!grid || !data.achievements) return;
+      grid.innerHTML = "";
+      data.achievements.forEach(a => {
+        grid.appendChild(el("div", { className: "card ach-card fade-in" }, [
+          el("div", { className: "category", text: a.category }),
+          el("h3", { text: a.title }),
+          el("p", { text: a.description })
+        ]));
+      });
+    }
+
+    function renderResearch() {
+      const grid = document.getElementById("researchGrid");
+      if (!grid || !data.research) return;
+      grid.innerHTML = "";
+      data.research.forEach(r => {
+        const children = [
+          el("h3", { text: r.title, style: "font-size:1.05rem" }),
+          el("div", { className: "research-meta" }, [
+            el("span", { text: r.category || "" }),
+            el("span", { text: r.conference || "" }),
+            el("span", { text: r.date || "" })
+          ]),
+          el("p", { className: "abstract", text: r.abstract || "" })
+        ];
+        if (r.pdf) {
+          children.push(el("a", { href: r.pdf, className: "btn btn-outline", style: "align-self:start;margin-top:0.5rem;padding:0.5rem 1rem;font-size:0.8rem", target: "_blank", rel: "noopener" }, ["Download PDF"]));
+        }
+        grid.appendChild(el("div", { className: "card research-card fade-in" }, children));
+      });
+    }
+
+    function renderExperiences() {
+      const grid = document.getElementById("experiencesGrid");
+      if (!grid || !data.experiences) return;
+      grid.innerHTML = "";
+      data.experiences.forEach(e => {
+        grid.appendChild(el("div", { className: "card fade-in" }, [
+          el("div", { className: "period", text: e.period, style: "font-size:0.8rem;color:var(--gold);font-weight:500;margin-bottom:0.35rem" }),
+          el("h3", { text: e.role, style: "margin-bottom:0.5rem;font-size:1.05rem" }),
+          el("p", { text: e.description, style: "color:var(--text-secondary);font-size:0.9rem" })
+        ]));
+      });
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skillsGrid");
+      if (!grid || !data.skills) return;
+      grid.innerHTML = "";
+      data.skills.forEach(s => {
+        const list = el("ul");
+        (s.items || []).forEach(item => list.appendChild(el("li", { text: item })));
+        grid.appendChild(el("div", { className: "card skill-cat fade-in" }, [
+          el("h3", { text: s.category }),
+          list
+        ]));
+      });
+    }
+
+    function renderLanguages() {
+      const grid = document.getElementById("languagesGrid");
+      if (!grid || !data.languages) return;
+      grid.innerHTML = "";
+      data.languages.forEach(l => {
+        grid.appendChild(el("div", { className: "card lang-card fade-in" }, [
+          el("div", { className: "name", text: l.name }),
+          el("div", { className: "level", text: l.level })
+        ]));
+      });
+    }
+
+    function renderVision() {
+      const box = document.getElementById("visionBox");
+      if (!box || !data.vision) return;
+      box.innerHTML = "";
+      box.appendChild(el("h2", { text: data.vision.headline || "My Vision" }));
+      (data.vision.paragraphs || []).forEach(p => box.appendChild(el("p", { text: p })));
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      if (!grid || !data.gallery) return;
+      grid.innerHTML = "";
+      data.gallery.forEach(g => {
+        const placeholder = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='450'%3E%3Crect fill='%23141414' width='600' height='450'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%23a3a3a3' font-family='system-ui' font-size='16'%3E${encodeURIComponent(g.category)}%3C/text%3E%3C/svg%3E`;
+        const img = el("img", { src: g.src || placeholder, alt: g.caption || g.category, loading: "lazy" });
+        img.onerror = function() { this.src = placeholder; };
+        grid.appendChild(el("div", { className: "gallery-item fade-in", "data-category": g.category }, [
+          img,
+          el("div", { className: "overlay" }, [el("span", { className: "caption", text: g.caption || g.category })])
+        ]));
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          grid.querySelectorAll(".gallery-item").forEach(item => {
+            item.style.display = (filter === "all" || item.dataset.category === filter) ? "" : "none";
+          });
+        };
+      });
+    }
+
+    function renderContact() {
+      const links = document.getElementById("contactLinks");
+      if (!links) return;
+      const s = data.social || {};
+      const p = data.personal || {};
+      const items = [
+        { label: p.email || "Email", href: s.email || ("mailto:" + (p.email || "")), icon: "✉" },
+        { label: "LinkedIn", href: s.linkedin || "#", icon: "in" },
+        { label: "𝕏 / Twitter", href: s.twitter || "#", icon: "𝕏" },
+        { label: "GitHub", href: s.github || "#", icon: "⌥" }
+      ];
+      links.innerHTML = "";
+      items.forEach(i => {
+        if (!i.href || i.href === "#") return;
+        links.appendChild(el("a", { href: i.href, target: i.href.startsWith("mailto") ? undefined : "_blank", rel: "noopener" }, [i.icon + "  " + i.label]));
+      });
+    }
+
+    function setupFadeIn() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+    }
+
+    // ============================================================
+    // ============================================================
+    // YOUTUBE CHANNEL INTEGRATION (Data API v3)
+    // ============================================================
+
+    const YT_PAGE_SIZE = 12; // videos shown per "page" on the site
+    let ytDisplayCount = YT_PAGE_SIZE;
+    let ytSearchQuery = "";
+
+    function extractYoutubeId(input) {
+      if (!input) return "";
+      const str = String(input).trim();
+      if (/^[a-zA-Z0-9_-]{10,12}$/.test(str)) return str;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{10,12})/,
+        /[?&]v=([a-zA-Z0-9_-]{10,12})/
+      ];
+      for (const re of patterns) {
+        const m = str.match(re);
+        if (m) return m[1];
+      }
+      return str;
+    }
+
+    function formatViewCount(n) {
+      n = Number(n) || 0;
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
+
+    function formatRelativeDate(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      const now = new Date();
+      const diff = (now - date) / 1000;
+      if (diff < 60) return "Just now";
+      if (diff < 3600) return Math.floor(diff / 60) + " minutes ago";
+      if (diff < 86400) return Math.floor(diff / 3600) + " hours ago";
+      if (diff < 604800) return Math.floor(diff / 86400) + " days ago";
+      if (diff < 2592000) return Math.floor(diff / 604800) + " weeks ago";
+      if (diff < 31536000) return Math.floor(diff / 2592000) + " months ago";
+      return Math.floor(diff / 31536000) + " years ago";
+    }
+
+    function formatDuration(iso8601) {
+      if (!iso8601) return "";
+      const m = iso8601.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      if (!m) return "";
+      const h = parseInt(m[1] || 0, 10);
+      const min = parseInt(m[2] || 0, 10);
+      const s = parseInt(m[3] || 0, 10);
+      if (h > 0) return h + ":" + String(min).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      return min + ":" + String(s).padStart(2, "0");
+    }
+
+    // ---- YouTube Data API helpers ----
+    async function ytFetch(url) {
+      const res = await fetch(url);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.error?.message || `YouTube API error ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function fetchChannelUploadsPlaylistId(channelId, apiKey) {
+      const url = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${encodeURIComponent(channelId)}&key=${encodeURIComponent(apiKey)}`;
+      const data = await ytFetch(url);
+      const playlistId = data.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+      if (!playlistId) throw new Error("Could not find uploads playlist for this channel. Check the Channel ID.");
+      return playlistId;
+    }
+
+    async function fetchAllPlaylistItems(playlistId, apiKey) {
+      const all = [];
+      let pageToken = "";
+      do {
+        const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId=${encodeURIComponent(playlistId)}&maxResults=50&key=${encodeURIComponent(apiKey)}${pageToken ? "&pageToken=" + pageToken : ""}`;
+        const data = await ytFetch(url);
+        (data.items || []).forEach(item => {
+          const id = item.contentDetails?.videoId || item.snippet?.resourceId?.videoId;
+          if (id) {
+            all.push({
+              id,
+              title: item.snippet?.title || "",
+              description: item.snippet?.description || "",
+              publishedAt: item.snippet?.publishedAt || item.contentDetails?.videoPublishedAt || "",
+              thumbnail: item.snippet?.thumbnails?.maxres?.url || item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url || `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+            });
+          }
+        });
+        pageToken = data.nextPageToken || "";
+      } while (pageToken);
+      return all;
+    }
+
+    async function fetchVideoDetails(videoIds, apiKey) {
+      // YouTube allows max 50 IDs per request
+      const details = {};
+      for (let i = 0; i < videoIds.length; i += 50) {
+        const batch = videoIds.slice(i, i + 50);
+        const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${batch.map(encodeURIComponent).join(",")}&key=${encodeURIComponent(apiKey)}`;
+        const data = await ytFetch(url);
+        (data.items || []).forEach(v => {
+          details[v.id] = {
+            viewCount: v.statistics?.viewCount || "0",
+            duration: v.contentDetails?.duration || "",
+            title: v.snippet?.title,
+            description: v.snippet?.description,
+            publishedAt: v.snippet?.publishedAt
+          };
+        });
+      }
+      return details;
+    }
+
+    async function syncYouTubeChannel(channelId, apiKey) {
+      if (!channelId || !apiKey) throw new Error("Channel ID and API Key are required.");
+      const playlistId = await fetchChannelUploadsPlaylistId(channelId, apiKey);
+      const items = await fetchAllPlaylistItems(playlistId, apiKey);
+      if (items.length === 0) return [];
+      const details = await fetchVideoDetails(items.map(i => i.id), apiKey);
+      return items.map(item => {
+        const d = details[item.id] || {};
+        return {
+          id: item.id,
+          title: d.title || item.title,
+          description: (d.description || item.description || "").slice(0, 300),
+          publishedAt: d.publishedAt || item.publishedAt,
+          thumbnail: item.thumbnail,
+          viewCount: d.viewCount || "0",
+          duration: d.duration || ""
+        };
+      });
+    }
+
+    // ---- Combined list of videos to display ----
+    function getDisplayableVideos() {
+      const vd = data.video || {};
+      const prefs = vd.preferences || {};
+      const fetched = Array.isArray(vd.items) ? vd.items : [];
+      const manual = Array.isArray(vd.manualItems) ? vd.manualItems : [];
+
+      // Prefer fetched videos; fall back to manual if none
+      let list = fetched.length > 0 ? fetched : manual.map(m => ({
+        id: extractYoutubeId(m.id || m.url || ""),
+        title: m.title || "",
+        description: m.description || "",
+        publishedAt: m.publishedAt || "",
+        thumbnail: m.thumbnail || "",
+        viewCount: m.viewCount || "0",
+        duration: m.duration || ""
+      }));
+
+      // Apply preferences: hide / feature
+      list = list
+        .filter(v => v.id && (prefs[v.id]?.hidden !== true))
+        .map(v => ({ ...v, featured: !!prefs[v.id]?.featured }));
+
+      // Featured first
+      list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (new Date(b.publishedAt) - new Date(a.publishedAt)));
+
+      // Search
+      if (ytSearchQuery) {
+        const q = ytSearchQuery.toLowerCase();
+        list = list.filter(v => (v.title || "").toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function createVideoCard(item) {
+      const id = item.id;
+      const card = document.createElement("div");
+      card.className = "video-card fade-in" + (item.featured ? " featured" : "");
+      card.style.position = "relative";
+
+      const player = document.createElement("div");
+      player.className = "video-player";
+      player.setAttribute("role", "button");
+      player.setAttribute("tabindex", "0");
+      player.setAttribute("aria-label", `Play video: ${item.title || "Video"}`);
+
+      const thumb = document.createElement("img");
+      thumb.className = "video-thumbnail";
+      thumb.alt = item.title || "Video thumbnail";
+      thumb.loading = "lazy";
+      thumb.src = item.thumbnail || `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+      thumb.onerror = function () {
+        this.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+      };
+
+      const overlay = document.createElement("div");
+      overlay.className = "video-overlay";
+      overlay.innerHTML = `
+        <div class="play-button" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      `;
+
+      player.appendChild(thumb);
+      player.appendChild(overlay);
+
+      if (item.duration) {
+        const dur = document.createElement("span");
+        dur.className = "video-duration";
+        dur.textContent = formatDuration(item.duration);
+        player.appendChild(dur);
+      }
+
+      const loadPlayer = () => {
+        if (player.classList.contains("playing")) return;
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        iframe.title = item.title || "YouTube video";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        player.innerHTML = "";
+        player.appendChild(iframe);
+        player.classList.add("playing");
+        player.removeAttribute("role");
+        player.removeAttribute("tabindex");
+        player.removeAttribute("aria-label");
+      };
+
+      player.addEventListener("click", loadPlayer);
+      player.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          loadPlayer();
+        }
+      });
+
+      const body = document.createElement("div");
+      body.className = "video-card-body";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title || "Untitled video";
+      body.appendChild(h3);
+
+      const meta = document.createElement("div");
+      meta.className = "video-meta";
+      if (item.viewCount !== undefined) {
+        meta.innerHTML += `<span>${formatViewCount(item.viewCount)} views</span>`;
+      }
+      if (item.publishedAt) {
+        meta.innerHTML += `<span>${formatRelativeDate(item.publishedAt)}</span>`;
+      }
+      body.appendChild(meta);
+
+      const link = document.createElement("a");
+      link.href = `https://www.youtube.com/watch?v=${id}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "btn btn-outline btn-sm";
+      link.textContent = "Watch on YouTube";
+      body.appendChild(link);
+
+      card.appendChild(player);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("videosGrid");
+      const storySection = document.getElementById("story");
+      const toolbar = document.getElementById("videosToolbar");
+      const loadMoreWrap = document.getElementById("videosLoadMoreWrap");
+      const metaEl = document.getElementById("videosMeta");
+      if (!grid) return;
+
+      const videoData = data.video || {};
+      const titleEl = document.getElementById("videosSectionTitle");
+      const introEl = document.getElementById("videosSectionIntro");
+      if (titleEl) titleEl.textContent = videoData.sectionTitle || "My Story – Watch My Journey";
+      if (introEl) introEl.textContent = videoData.sectionIntro || "";
+
+      const allVideos = getDisplayableVideos();
+
+      if (allVideos.length === 0) {
+        // Keep section visible only if we have manual items that were hidden or no data yet
+        const hasAny = (videoData.items?.length || 0) + (videoData.manualItems?.length || 0) > 0;
+        if (!hasAny && storySection) {
+          // still show the section with empty state so user knows it exists
+        }
+        if (toolbar) toolbar.style.display = "none";
+        if (loadMoreWrap) loadMoreWrap.style.display = "none";
+        grid.innerHTML = `<div class="videos-empty">No videos to display yet. Connect your YouTube channel in the Admin panel or add videos manually.</div>`;
+        return;
+      }
+
+      if (storySection) storySection.style.display = "";
+      if (toolbar) toolbar.style.display = "flex";
+
+      const visible = allVideos.slice(0, ytDisplayCount);
+      grid.innerHTML = "";
+      visible.forEach(item => grid.appendChild(createVideoCard(item)));
+
+      if (metaEl) {
+        metaEl.innerHTML = `<strong>${allVideos.length}</strong> video${allVideos.length !== 1 ? "s" : ""}${ytSearchQuery ? " found" : ""}`;
+      }
+
+      if (loadMoreWrap) {
+        if (ytDisplayCount < allVideos.length) {
+          loadMoreWrap.style.display = "flex";
+        } else {
+          loadMoreWrap.style.display = "none";
+        }
+      }
+
+      // Re-observe fade-in for new cards
+      setupFadeIn();
+    }
+
+    // Search & Load more listeners (attached once)
+    document.getElementById("videosSearch")?.addEventListener("input", (e) => {
+      ytSearchQuery = e.target.value.trim();
+      ytDisplayCount = YT_PAGE_SIZE;
+      renderVideos();
+    });
+    document.getElementById("videosLoadMore")?.addEventListener("click", () => {
+      ytDisplayCount += YT_PAGE_SIZE;
+      renderVideos();
+    });
+
+    function renderAllSite() {
+      renderHero();
+      renderAbout();
+      renderJourney();
+      renderEducation();
+      renderAchievements();
+      renderResearch();
+      renderExperiences();
+      renderSkills();
+      renderLanguages();
+      renderVision();
+      renderGallery();
+      renderContact();
+      renderVideos();
+      setupFadeIn();
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Navbar behaviour
+    const navbar = document.getElementById("navbar");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    window.addEventListener("scroll", () => navbar?.classList.toggle("scrolled", window.scrollY > 40));
+    menuBtn?.addEventListener("click", () => navLinks?.classList.toggle("open"));
+    navLinks?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // Contact form → save in Firestore, then send an EmailJS notification.
+    // The Firestore write happens first so the message is retained even if email delivery fails.
+    let contactSubmitting = false;
+    document.getElementById("contactForm")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (contactSubmitting) return;
+      const form = e.currentTarget;
+      const status = document.getElementById("formStatus");
+      const btn = form.querySelector('button[type="submit"]');
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const subject = form.elements.subject.value.trim() || "(no subject)";
+      const message = form.elements.message.value.trim();
+      const honeypot = form.elements.website?.value?.trim();
+
+      // Quietly ignore automated submissions caught by the honeypot.
+      if (honeypot) {
+        if (status) status.textContent = "Thank you. Your message has been received.";
+        form.reset();
+        return;
+      }
+      if (!name || !email || !message) {
+        if (status) status.textContent = "Please fill in your name, email, and message.";
+        return;
+      }
+      if (name.length > 120 || email.length > 254 || subject.length > 180 || message.length > 5000) {
+        if (status) status.textContent = "Please shorten your message and try again.";
+        return;
+      }
+
+      contactSubmitting = true;
+      if (btn) btn.disabled = true;
+      if (status) status.textContent = "Saving your message…";
+      let messageRef = null;
+      try {
+        if (!MESSAGES_COL) throw new Error("The contact service is not configured. Please try again later.");
+        const submittedAt = new Date();
+        messageRef = await MESSAGES_COL.add({
+          name,
+          email,
+          subject,
+          message,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          date: submittedAt.toISOString(),
+          emailed: false,
+          emailError: "",
+          read: false
+        });
+
+        if (status) status.textContent = "Message saved. Sending email notification…";
+        if (!emailJsReady || !window.emailjs) {
+          throw new Error("Email notification service is unavailable. Your message is safely saved.");
+        }
+
+        await emailjs.send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, {
+          name,
+          email,
+          subject,
+          message,
+          time: submittedAt.toLocaleString(),
+          to_email: EMAILJS_CONFIG.recipient
+        });
+
+        // This update changes only delivery metadata; Firestore rules below restrict this public update.
+        await messageRef.update({ emailed: true, emailError: "" }).catch(err => {
+          console.warn("Email was sent, but its status could not be updated in Firestore:", err);
+        });
+        if (status) status.textContent = "Thank you! Your message was sent and an email notification was delivered.";
+        form.reset();
+      } catch (err) {
+        console.error("Contact submission/email error:", err);
+        if (messageRef) {
+          await messageRef.update({ emailed: false, emailError: String(err.message || "Email delivery failed").slice(0, 300) }).catch(updateErr => {
+            console.warn("Could not save email delivery error status:", updateErr);
+          });
+          if (status) {
+            status.textContent = "Your message has been saved, but the email notification could not be sent. You can still find it in the Admin Inbox.";
+            form.reset();
+          }
+        } else if (status) {
+          status.textContent = err.message || "Your message could not be saved. Please try again later.";
+        }
+      } finally {
+        contactSubmitting = false;
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    // ============================================================
+    // ADMIN LOGIC
+    // ============================================================
     const loginWrap = document.getElementById("loginWrap");
     const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    let adminDataLoaded = false;
+    let dashboardLoadPromise = null;
+    async function showDashboard() {
+      if (dashboardLoadPromise) return dashboardLoadPromise;
+      dashboardLoadPromise = (async () => {
+        loginWrap.style.display = "none";
+        dashboard.classList.add("active");
+        adminDataLoaded = false;
+        const saveButton = document.getElementById("saveAll");
+        if (saveButton) saveButton.disabled = true;
+        const status = document.getElementById("saveStatus");
+        try {
+          // Load the current cloud document before filling the editor. This prevents
+          // default/old data from overwriting a previously saved portfolio.
+          data = await loadSiteData({ strict: true });
+          populateAll();
+          adminDataLoaded = true;
+          if (saveButton) saveButton.disabled = false;
+          if (status) status.hidden = true;
+        } catch (error) {
+          console.error("Admin content load failed:", error);
+          if (status) {
+            status.hidden = false;
+            status.className = "error";
+            status.textContent = "Could not load saved content. Saving is disabled to protect your existing website data. " + error.message;
+          }
+          if (saveButton) saveButton.disabled = true;
+        }
+      })();
+      try { await dashboardLoadPromise; }
+      finally { dashboardLoadPromise = null; }
+    }
+
+    function showLogin() {
+      loginWrap.style.display = "grid";
+      dashboard.classList.remove("active");
+    }
+
+    // Keep admin session via Firebase Auth
     if (auth) {
       auth.onAuthStateChanged(async user => {
-        if (isAdminUser(user)) {
-          loginWrap.style.display = "none";
-          dashboard.classList.add("active");
-          await initAllProductivity();
-        } else {
-          if (user) auth.signOut();
-          if (adminView.style.display === "block") {
-            loginWrap.style.display = "grid";
-            dashboard.classList.remove("active");
-          }
+        if (isAdminUser(user)) await showDashboard();
+        else {
+          if (user) auth.signOut().catch(console.error);
+          if (adminView.style.display === "block") showLogin();
         }
       });
     }
-    document.getElementById("loginForm")?.addEventListener("submit", async e => {
+
+    loginForm?.addEventListener("submit", async e => {
       e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
+      const email = document.getElementById("adminEmail")?.value?.trim();
       const password = document.getElementById("password").value;
-      const err = document.getElementById("loginError");
-      err.hidden = true;
+      loginError.hidden = true;
       try {
-        const cred = await auth.signInWithEmailAndPassword(email, password);
-        if (!isAdminUser(cred.user)) { await auth.signOut(); throw new Error("Not authorized"); }
-      } catch (ex) {
-        err.textContent = "Incorrect email or password.";
-        err.hidden = false;
+        if (!auth) throw new Error("Firebase is not configured. Add your Firebase Web App settings first.");
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        if (!isAdminUser(credential.user)) {
+          await auth.signOut();
+          throw new Error("This account is not on the website admin allowlist. Check ADMIN_EMAILS in index.html.");
+        }
+        await showDashboard();
+      } catch (err) {
+        loginError.textContent = err.code === "auth/invalid-credential" || err.code === "auth/wrong-password"
+          ? "Incorrect email or password."
+          : (err.message || "Sign in failed.");
+        loginError.hidden = false;
       }
     });
-    document.getElementById("logout")?.addEventListener("click", () => auth?.signOut());
+
+    document.getElementById("logout")?.addEventListener("click", async () => {
+      if (auth) await auth.signOut();
+      showLogin();
+    });
 
     // Sidebar panels
     document.querySelectorAll(".sidebar button").forEach(btn => {
@@ -581,249 +2317,637 @@
       });
     });
 
-    // ========== HELPERS ==========
-    function generateId(p = "id") { return p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-    function statusPill(s) {
-      const map = { not_started:"Not Started", in_progress:"In Progress", completed:"Completed", partial:"Partial", active:"Active", on_hold:"On Hold" };
-      return `<span class="status-pill status-${s||'not_started'}">${map[s]||s||"Not Started"}</span>`;
+    function field(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.value = value ?? "";
     }
-    function getMonday(d) { const date = new Date(d); const day = date.getDay(); const diff = date.getDate() - day + (day === 0 ? -6 : 1); return new Date(date.setDate(diff)); }
-    function formatDate(d) { return d.toISOString().slice(0,10); }
-    function addDays(date, days) { const d = new Date(date); d.setDate(d.getDate()+days); return d; }
+    function val(id) {
+      return document.getElementById(id)?.value?.trim() ?? "";
+    }
 
-    // ========== DATA ==========
-    let allProjects = [], allTasks = [], dailyActivities = [], yearlyGoalsData = null;
-    let currentDailyDate = formatDate(new Date());
-    let currentWeekStart = getMonday(new Date());
-    let currentMonth = formatDate(new Date()).slice(0,7);
-    let currentYear = new Date().getFullYear();
+    function listEditor(containerId, items, fields, onChange) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = "";
+      items.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "admin-card";
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.innerHTML = `<strong>Item ${index + 1}</strong>`;
+        const del = document.createElement("button");
+        del.className = "btn btn-sm btn-danger";
+        del.textContent = "Remove";
+        del.onclick = () => { items.splice(index, 1); onChange(); };
+        header.appendChild(del);
+        card.appendChild(header);
 
-    // ========== PUBLIC LOAD ==========
-    async function loadPublicProductivity() {
-      if (!db) return;
-      try {
-        const [projSnap, taskSnap, dailySnap, goalsDoc] = await Promise.all([
-          db.collection("projects").where("archived", "==", false).get().catch(() => ({docs:[]})),
-          db.collection("tasks").get().catch(() => ({docs:[]})),
-          db.collection("daily_activities").where("date", "==", currentDailyDate).get().catch(() => ({docs:[]})),
-          db.collection("yearly_goals").doc(String(currentYear)).get().catch(() => null)
-        ]);
-        const projects = projSnap.docs.map(d => ({id:d.id, ...d.data()}));
-        const tasks = taskSnap.docs.map(d => ({id:d.id, ...d.data()}));
-        const daily = dailySnap.docs.map(d => ({id:d.id, ...d.data()}));
-        const goals = goalsDoc?.exists ? (goalsDoc.data().goals || []) : [];
+        fields.forEach(f => {
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          const label = document.createElement("label");
+          label.textContent = f.label;
+          wrap.appendChild(label);
+          let input = f.type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+          if (f.type !== "textarea") input.type = f.type || "text";
+          input.value = item[f.key] ?? "";
+          input.addEventListener("input", () => { items[index][f.key] = input.value; });
+          wrap.appendChild(input);
+          card.appendChild(wrap);
+        });
+        container.appendChild(card);
+      });
+    }
 
-        document.getElementById("pub-projects").textContent = projects.filter(p => p.status !== "completed").length;
-        document.getElementById("pub-tasks").textContent = tasks.filter(t => t.status !== "completed" && !t.completed).length;
-        const todayDone = daily.filter(a => a.status === "completed" || a.completed).length;
-        document.getElementById("pub-today").textContent = (daily.length ? Math.round(todayDone/daily.length*100) : 0) + "%";
-        document.getElementById("pub-goals").textContent = goals.length;
+    function populateAll() {
+      const p = data.personal || {};
+      field("p-fullName", p.fullName);
+      field("p-shortName", p.shortName);
+      field("p-tagline", p.tagline);
+      field("p-subtitle", p.subtitle);
+      field("p-photo", p.photo);
+      field("p-email", p.email);
+      field("p-hometown", p.hometown);
+      field("p-institution", p.institution);
+      field("p-department", p.department);
+      field("p-degree", p.degree);
+      field("p-joinedYear", p.joinedYear);
 
-        // Projects
-        const pc = document.getElementById("publicProjectsList");
-        pc.innerHTML = projects.length === 0 ? `<p style="color:var(--text-muted);grid-column:1/-1;text-align:center">No active projects yet.</p>` :
-          projects.map(p => `<div class="card" style="padding:1.25rem"><h3 style="font-size:1.05rem;margin-bottom:0.4rem">${p.name||"Untitled"}</h3>
-            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">${p.category||""} · ${p.priority||"medium"}</div>
-            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem"><span>Progress</span><span>${p.progress?.overridePercentage||0}%</span></div>
-            <div class="progress-bar"><div style="width:${p.progress?.overridePercentage||0}%"></div></div></div>`).join("");
+      // YouTube videos
+      const vid = data.video || {};
+      field("vid-sectionTitle", vid.sectionTitle);
+      field("vid-sectionIntro", vid.sectionIntro);
+      field("vid-channelId", vid.channelId);
+      field("vid-apiKey", "");
+      updateYtStatusUI();
+      renderVideosAdmin();
+      renderManualVideosAdmin();
 
-        // Goals
-        const gc = document.getElementById("publicGoalsList");
-        gc.innerHTML = goals.length === 0 ? `<p style="color:var(--text-muted);text-align:center">No yearly goals set yet.</p>` :
-          goals.map(g => `<div class="card" style="margin-bottom:1rem;padding:1.25rem">
-            <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap">
-              <div><h3 style="font-size:1.05rem;margin-bottom:0.3rem">${g.title}</h3><div style="font-size:0.85rem;color:var(--text-muted)">Target: ${g.targetDate||"—"}</div></div>
-              <div style="font-size:1.1rem;font-weight:600;color:var(--gold)">${g.progress||0}%</div>
-            </div>
-            <div class="progress-bar" style="margin-top:0.75rem"><div style="width:${g.progress||0}%"></div></div></div>`).join("");
+      const a = data.about || {};
+      field("a-intro", a.intro);
+      field("a-childhood", a.childhood);
+      field("a-journey", a.journey);
+      field("a-interests", a.interests);
+      field("a-philosophy", a.philosophy);
+      field("a-vision", a.vision);
 
-        // Tasks
-        const tc = document.getElementById("publicTasksList");
-        const openTasks = tasks.filter(t => t.status !== "completed").slice(0,8);
-        tc.innerHTML = openTasks.length === 0 ? `<p style="color:var(--text-muted);text-align:center">No open tasks.</p>` :
-          `<div class="card">${openTasks.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)">
-            <div><strong style="font-size:0.95rem">${t.title}</strong><div style="font-size:0.8rem;color:var(--text-muted)">${t.priority||"medium"} · Due: ${t.dueDate||"—"}</div></div>
-            <span style="font-size:0.85rem;font-weight:600">${t.progress||0}%</span></div>`).join("")}</div>`;
+      const v = data.vision || {};
+      field("v-headline", v.headline);
+      field("v-paragraphs", (v.paragraphs || []).join("\n"));
 
-        // Daily
-        const dc = document.getElementById("publicDailyList");
-        dc.innerHTML = daily.length === 0 ? `<p style="color:var(--text-muted);text-align:center">No activities planned for today.</p>` :
-          `<div class="card">${daily.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)">
-            <div><strong style="font-size:0.95rem">${a.title}</strong><div style="font-size:0.8rem;color:var(--text-muted)">${a.startTime||""} – ${a.endTime||""} · ${a.category||""}</div></div>
-            ${statusPill(a.status)}</div>`).join("")}</div>`;
-      } catch (err) {
-        console.error("Public load error:", err);
+      const s = data.social || {};
+      field("s-linkedin", s.linkedin);
+      field("s-twitter", s.twitter);
+      field("s-github", s.github);
+      field("s-email", s.email);
+
+      renderJourneyAdmin();
+      renderEdu();
+      renderCourses();
+      renderAch();
+      renderResearchAdmin();
+      renderExp();
+      renderSkillsAdmin();
+      renderLangs();
+      renderGalleryAdmin();
+      renderMessages();
+    }
+
+    function renderJourneyAdmin() {
+      if (!data.journey) data.journey = [];
+      listEditor("journeyList", data.journey, [
+        { key: "year", label: "Year / period" },
+        { key: "title", label: "Title" },
+        { key: "description", label: "Description", type: "textarea" }
+      ], renderJourneyAdmin);
+    }
+    document.getElementById("addJourney")?.addEventListener("click", () => {
+      data.journey = data.journey || [];
+      data.journey.push({ year: "", title: "", description: "" });
+      renderJourneyAdmin();
+    });
+
+    function renderEdu() {
+      if (!data.education) data.education = [];
+      listEditor("eduList", data.education, [
+        { key: "institution", label: "Institution" },
+        { key: "location", label: "Location" },
+        { key: "department", label: "Department" },
+        { key: "degree", label: "Degree / programme" },
+        { key: "period", label: "Period" },
+        { key: "details", label: "Details", type: "textarea" }
+      ], renderEdu);
+    }
+    document.getElementById("addEdu")?.addEventListener("click", () => {
+      data.education = data.education || [];
+      data.education.push({ institution: "", location: "", department: "", degree: "", period: "", details: "" });
+      renderEdu();
+    });
+
+    function renderCourses() {
+      if (!data.additionalCourses) data.additionalCourses = [];
+      listEditor("courseList", data.additionalCourses, [
+        { key: "title", label: "Title" },
+        { key: "issuer", label: "Issuer" },
+        { key: "year", label: "Year" }
+      ], renderCourses);
+    }
+    document.getElementById("addCourse")?.addEventListener("click", () => {
+      data.additionalCourses = data.additionalCourses || [];
+      data.additionalCourses.push({ title: "", issuer: "", year: "" });
+      renderCourses();
+    });
+
+    function renderAch() {
+      if (!data.achievements) data.achievements = [];
+      listEditor("achList", data.achievements, [
+        { key: "category", label: "Category" },
+        { key: "title", label: "Title" },
+        { key: "description", label: "Description", type: "textarea" }
+      ], renderAch);
+    }
+    document.getElementById("addAch")?.addEventListener("click", () => {
+      data.achievements = data.achievements || [];
+      data.achievements.push({ category: "", title: "", description: "" });
+      renderAch();
+    });
+
+    function renderResearchAdmin() {
+      if (!data.research) data.research = [];
+      listEditor("researchList", data.research, [
+        { key: "title", label: "Title" },
+        { key: "category", label: "Category" },
+        { key: "conference", label: "Conference / venue" },
+        { key: "date", label: "Date" },
+        { key: "abstract", label: "Abstract", type: "textarea" },
+        { key: "pdf", label: "PDF path or URL" }
+      ], renderResearchAdmin);
+    }
+    document.getElementById("addResearch")?.addEventListener("click", () => {
+      data.research = data.research || [];
+      data.research.push({ title: "", category: "", conference: "", date: "", abstract: "", pdf: null });
+      renderResearchAdmin();
+    });
+
+    function renderExp() {
+      if (!data.experiences) data.experiences = [];
+      listEditor("expList", data.experiences, [
+        { key: "role", label: "Role" },
+        { key: "period", label: "Period" },
+        { key: "description", label: "Description", type: "textarea" }
+      ], renderExp);
+    }
+    document.getElementById("addExp")?.addEventListener("click", () => {
+      data.experiences = data.experiences || [];
+      data.experiences.push({ role: "", period: "", description: "" });
+      renderExp();
+    });
+
+    function renderSkillsAdmin() {
+      const container = document.getElementById("skillList");
+      if (!container) return;
+      if (!data.skills) data.skills = [];
+      container.innerHTML = "";
+      data.skills.forEach((s, index) => {
+        const card = document.createElement("div");
+        card.className = "admin-card";
+        card.innerHTML = `<div class="card-header"><strong>Category ${index + 1}</strong></div>`;
+        const del = document.createElement("button");
+        del.className = "btn btn-sm btn-danger";
+        del.textContent = "Remove";
+        del.onclick = () => { data.skills.splice(index, 1); renderSkillsAdmin(); };
+        card.querySelector(".card-header").appendChild(del);
+
+        const catField = document.createElement("div");
+        catField.className = "field";
+        catField.innerHTML = "<label>Category name</label>";
+        const catInput = document.createElement("input");
+        catInput.value = s.category || "";
+        catInput.oninput = () => { data.skills[index].category = catInput.value; };
+        catField.appendChild(catInput);
+        card.appendChild(catField);
+
+        const itemsField = document.createElement("div");
+        itemsField.className = "field";
+        itemsField.innerHTML = "<label>Skills (comma-separated)</label>";
+        const itemsInput = document.createElement("input");
+        itemsInput.value = (s.items || []).join(", ");
+        itemsInput.oninput = () => {
+          data.skills[index].items = itemsInput.value.split(",").map(x => x.trim()).filter(Boolean);
+        };
+        itemsField.appendChild(itemsInput);
+        card.appendChild(itemsField);
+        container.appendChild(card);
+      });
+    }
+    document.getElementById("addSkill")?.addEventListener("click", () => {
+      data.skills = data.skills || [];
+      data.skills.push({ category: "", items: [] });
+      renderSkillsAdmin();
+    });
+
+    function renderLangs() {
+      if (!data.languages) data.languages = [];
+      listEditor("langList", data.languages, [
+        { key: "name", label: "Language" },
+        { key: "level", label: "Level" }
+      ], renderLangs);
+    }
+    document.getElementById("addLang")?.addEventListener("click", () => {
+      data.languages = data.languages || [];
+      data.languages.push({ name: "", level: "" });
+      renderLangs();
+    });
+
+    // ---- Videos Admin ----
+    function ensureVideoData() {
+      if (!data.video) data.video = {};
+      if (!Array.isArray(data.video.items)) data.video.items = [];
+      if (!Array.isArray(data.video.manualItems)) data.video.manualItems = [];
+      if (!data.video.preferences || typeof data.video.preferences !== "object") data.video.preferences = {};
+    }
+
+    function updateYtStatusUI() {
+      const countEl = document.getElementById("ytVideoCount");
+      const statusEl = document.getElementById("ytSyncStatus");
+      ensureVideoData();
+      const n = data.video.items.length;
+      const last = data.video.lastSynced;
+      if (countEl) {
+        countEl.textContent = n
+          ? `${n} video${n !== 1 ? "s" : ""} fetched${last ? " · Last synced " + new Date(last).toLocaleString() : ""}`
+          : "No videos fetched yet. Enter Channel ID + API Key and click Sync Now.";
       }
+      if (statusEl && !statusEl.dataset.busy) statusEl.textContent = "";
     }
 
-    // ========== ADMIN DATA FUNCTIONS (simplified working versions) ==========
-    async function loadProjects() {
-      if (!db) return [];
-      const snap = await db.collection("projects").get();
-      return snap.docs.map(d => ({id:d.id, ...d.data()}));
-    }
-    async function loadTasks() {
-      if (!db) return [];
-      const snap = await db.collection("tasks").get();
-      return snap.docs.map(d => ({id:d.id, ...d.data()}));
-    }
-    async function loadDaily(date) {
-      if (!db) return [];
-      const snap = await db.collection("daily_activities").where("date","==",date).get();
-      return snap.docs.map(d => ({id:d.id, ...d.data()}));
+    function renderVideosAdmin() {
+      ensureVideoData();
+      const container = document.getElementById("videoList");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const items = data.video.items;
+      const prefs = data.video.preferences;
+
+      if (items.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem">No fetched videos yet.</p>`;
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const pref = prefs[item.id] || {};
+        const card = document.createElement("div");
+        card.className = "admin-card";
+        card.innerHTML = `
+          <div class="card-header">
+            <strong style="font-size:0.9rem;line-height:1.3">${item.title || item.id}</strong>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;font-size:0.85rem;color:var(--text-muted)">
+            <span>${formatViewCount(item.viewCount)} views</span>
+            <span>${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString() : ""}</span>
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;color:var(--text)">
+              <input type="checkbox" data-pref="hidden" data-id="${item.id}" ${pref.hidden ? "checked" : ""}>
+              Hide
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;color:var(--text)">
+              <input type="checkbox" data-pref="featured" data-id="${item.id}" ${pref.featured ? "checked" : ""}>
+              Featured
+            </label>
+          </div>
+        `;
+        card.querySelectorAll("input[type=checkbox]").forEach(cb => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.id;
+            const key = cb.dataset.pref;
+            if (!data.video.preferences[id]) data.video.preferences[id] = {};
+            data.video.preferences[id][key] = cb.checked;
+          });
+        });
+        container.appendChild(card);
+      });
     }
 
-    async function refreshAdminData() {
-      allProjects = await loadProjects();
-      allTasks = await loadTasks();
-      dailyActivities = await loadDaily(currentDailyDate);
-      renderAdminProjects();
-      renderAdminTasks();
-      renderAdminDaily();
-      updateAdminStats();
+    function renderManualVideosAdmin() {
+      ensureVideoData();
+      listEditor("manualVideoList", data.video.manualItems, [
+        { key: "id", label: "YouTube URL or Video ID" },
+        { key: "title", label: "Video title" },
+        { key: "description", label: "Short description", type: "textarea" }
+      ], renderManualVideosAdmin);
     }
-
-    function updateAdminStats() {
-      const active = allProjects.filter(p => !p.archived && p.status !== "completed").length;
-      const open = allTasks.filter(t => t.status !== "completed").length;
-      const done = dailyActivities.filter(a => a.status === "completed" || a.completed).length;
-      const pct = dailyActivities.length ? Math.round(done / dailyActivities.length * 100) : 0;
-      document.getElementById("statProjects").textContent = active;
-      document.getElementById("statTasks").textContent = open;
-      document.getElementById("statToday").textContent = pct + "%";
-      document.getElementById("dailyCompletionPct").textContent = pct + "%";
-      document.getElementById("dailyProgressBar").style.width = pct + "%";
-    }
-
-    function renderAdminProjects() {
-      const c = document.getElementById("projectsList");
-      if (!c) return;
-      const list = allProjects.filter(p => !p.archived);
-      c.innerHTML = list.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No projects. Click + New Project.</p></div>` :
-        list.map(p => `<div class="admin-card"><div class="card-header"><strong>${p.name}</strong>
-          <div style="display:flex;gap:0.4rem"><button class="btn btn-sm btn-outline" onclick="editProject('${p.id}')">Edit</button>
-          <button class="btn btn-sm btn-outline" onclick="archiveProject('${p.id}')">Archive</button></div></div>
-          <div style="font-size:0.85rem;color:var(--text-muted)">${p.category||""} · ${p.priority||""}</div>
-          <div class="progress-bar" style="margin-top:0.6rem"><div style="width:${p.progress?.overridePercentage||0}%"></div></div></div>`).join("");
-    }
-
-    function renderAdminTasks() {
-      const c = document.getElementById("tasksList");
-      if (!c) return;
-      c.innerHTML = allTasks.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No tasks yet.</p></div>` :
-        allTasks.map(t => `<div class="admin-card"><div class="card-header"><strong>${t.title}</strong>
-          <div style="display:flex;gap:0.4rem"><button class="btn btn-sm btn-outline" onclick="editTask('${t.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">Delete</button></div></div>
-          <div style="font-size:0.85rem;color:var(--text-muted)">${t.priority||""} · Due: ${t.dueDate||"—"} · ${t.progress||0}%</div></div>`).join("");
-    }
-
-    function renderAdminDaily() {
-      const c = document.getElementById("dailyActivitiesList");
-      if (!c) return;
-      c.innerHTML = dailyActivities.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No activities for this day.</p></div>` :
-        dailyActivities.map(a => `<div class="admin-card"><div class="card-header"><strong>${a.title}</strong>
-          <div style="display:flex;gap:0.4rem"><button class="btn btn-sm btn-outline" onclick="editDaily('${a.id}')">Edit</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteDaily('${a.id}')">Delete</button></div></div>
-          <div style="font-size:0.85rem;color:var(--text-muted)">${a.startTime||""}–${a.endTime||""} · ${a.category||""}</div>
-          ${statusPill(a.status)}</div>`).join("");
-    }
-
-    // CRUD helpers (using prompt for simplicity – works)
-    window.editProject = async (id) => {
-      const p = allProjects.find(x => x.id === id) || {};
-      const name = prompt("Project name:", p.name || "");
-      if (!name) return;
-      const data = { name, category: prompt("Category:", p.category||"Project")||"Project",
-        priority: prompt("Priority:", p.priority||"medium")||"medium",
-        status: prompt("Status:", p.status||"active")||"active",
-        progress: { overridePercentage: Number(prompt("Progress %:", p.progress?.overridePercentage||0))||0 },
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-      if (id) await db.collection("projects").doc(id).update(data);
-      else await db.collection("projects").add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp(), archived:false});
-      await refreshAdminData(); loadPublicProductivity();
-    };
-    window.archiveProject = async (id) => { if(confirm("Archive?")) { await db.collection("projects").doc(id).update({archived:true}); await refreshAdminData(); loadPublicProductivity(); }};
-    window.editTask = async (id) => {
-      const t = allTasks.find(x => x.id === id) || {};
-      const title = prompt("Task title:", t.title||"");
-      if (!title) return;
-      const data = { title, priority: prompt("Priority:", t.priority||"medium")||"medium",
-        status: prompt("Status:", t.status||"not_started")||"not_started",
-        dueDate: prompt("Due date YYYY-MM-DD:", t.dueDate||"")||null,
-        progress: Number(prompt("Progress %:", t.progress||0))||0,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-      if (id) await db.collection("tasks").doc(id).update(data);
-      else await db.collection("tasks").add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
-      await refreshAdminData(); loadPublicProductivity();
-    };
-    window.deleteTask = async (id) => { if(confirm("Delete task?")) { await db.collection("tasks").doc(id).delete(); await refreshAdminData(); loadPublicProductivity(); }};
-    window.editDaily = async (id) => {
-      const a = dailyActivities.find(x => x.id === id) || {};
-      const title = prompt("Activity title:", a.title||"");
-      if (!title) return;
-      const data = { title, date: currentDailyDate,
-        startTime: prompt("Start HH:MM:", a.startTime||"09:00")||"09:00",
-        endTime: prompt("End HH:MM:", a.endTime||"10:00")||"10:00",
-        category: prompt("Category:", a.category||"Study")||"Study",
-        status: prompt("Status:", a.status||"not_started")||"not_started",
-        progress: Number(prompt("Progress %:", a.progress||0))||0,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-      if (id) await db.collection("daily_activities").doc(id).update(data);
-      else await db.collection("daily_activities").add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
-      await refreshAdminData(); loadPublicProductivity();
-    };
-    window.deleteDaily = async (id) => { if(confirm("Delete?")) { await db.collection("daily_activities").doc(id).delete(); await refreshAdminData(); loadPublicProductivity(); }};
-
-    document.getElementById("addProjectBtn")?.addEventListener("click", () => editProject(null));
-    document.getElementById("addTaskBtn")?.addEventListener("click", () => editTask(null));
-    document.getElementById("addDailyActivityBtn")?.addEventListener("click", () => editDaily(null));
-    document.getElementById("dailyDatePicker")?.addEventListener("change", async e => {
-      currentDailyDate = e.target.value;
-      dailyActivities = await loadDaily(currentDailyDate);
-      renderAdminDaily(); updateAdminStats();
+    document.getElementById("addVideo")?.addEventListener("click", () => {
+      ensureVideoData();
+      data.video.manualItems.push({ id: "", title: "", description: "" });
+      renderManualVideosAdmin();
     });
 
-    // Simple Yearly Goals
-    document.getElementById("addYearlyGoalBtn")?.addEventListener("click", async () => {
-      const title = prompt("Goal title:");
-      if (!title) return;
-      const goal = { title, progress: 0, status: "not_started", targetDate: currentYear+"-12-31", priority: "high" };
-      const ref = db.collection("yearly_goals").doc(String(currentYear));
-      const doc = await ref.get();
-      const goals = doc.exists ? (doc.data().goals || []) : [];
-      goals.push(goal);
-      await ref.set({ year: currentYear, goals, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-      loadPublicProductivity();
-      alert("Goal added");
-    });
-
-    // Init
-    async function initAllProductivity() {
-      const dp = document.getElementById("dailyDatePicker");
-      if (dp) dp.value = currentDailyDate;
-      const ys = document.getElementById("yearlyYearSelect");
-      if (ys) {
-        ys.innerHTML = "";
-        for (let y = currentYear-1; y <= currentYear+2; y++) {
-          const o = document.createElement("option"); o.value = y; o.textContent = y;
-          if (y === currentYear) o.selected = true; ys.appendChild(o);
+    // Sync Now
+    document.getElementById("ytSyncNow")?.addEventListener("click", async () => {
+      const channelId = val("vid-channelId");
+      const apiKey = val("vid-apiKey");
+      const statusEl = document.getElementById("ytSyncStatus");
+      if (!channelId || !apiKey) {
+        if (statusEl) statusEl.textContent = "Please enter both Channel ID and API Key.";
+        return;
+      }
+      if (statusEl) {
+        statusEl.dataset.busy = "1";
+        statusEl.textContent = "Syncing… this may take a moment.";
+        statusEl.style.color = "var(--text-muted)";
+      }
+      try {
+        const items = await syncYouTubeChannel(channelId, apiKey);
+        ensureVideoData();
+        data.video.channelId = channelId;
+        window.__youtubeApiKeyForCurrentSession = apiKey;
+        data.video.apiKey = "";
+        data.video.items = items;
+        data.video.lastSynced = new Date().toISOString();
+        // Preserve existing preferences for known IDs
+        renderVideosAdmin();
+        updateYtStatusUI();
+        if (statusEl) {
+          statusEl.textContent = `Synced ${items.length} videos successfully. Click “Save all changes”.`;
+          statusEl.style.color = "var(--success)";
+          delete statusEl.dataset.busy;
+        }
+      } catch (err) {
+        console.error(err);
+        if (statusEl) {
+          statusEl.textContent = err.message || "Sync failed.";
+          statusEl.style.color = "var(--danger)";
+          delete statusEl.dataset.busy;
         }
       }
-      await refreshAdminData();
+    });
+
+    document.getElementById("ytDisconnect")?.addEventListener("click", () => {
+      if (!confirm("Disconnect channel and clear fetched videos? Manual videos and preferences will be kept.")) return;
+      ensureVideoData();
+      data.video.channelId = "";
+      window.__youtubeApiKeyForCurrentSession = "";
+      data.video.apiKey = "";
+      data.video.items = [];
+      data.video.lastSynced = null;
+      field("vid-channelId", "");
+      field("vid-apiKey", "");
+      renderVideosAdmin();
+      updateYtStatusUI();
+      const statusEl = document.getElementById("ytSyncStatus");
+      if (statusEl) {
+        statusEl.textContent = "Disconnected.";
+        statusEl.style.color = "var(--text-muted)";
+      }
+    });
+
+    function renderGalleryAdmin() {
+      if (!data.gallery) data.gallery = [];
+      listEditor("galleryList", data.gallery, [
+        { key: "category", label: "Category" },
+        { key: "caption", label: "Caption" },
+        { key: "src", label: "Image path (e.g. assets/photo1.jpg)" }
+      ], renderGalleryAdmin);
+    }
+    document.getElementById("addGallery")?.addEventListener("click", () => {
+      data.gallery = data.gallery || [];
+      data.gallery.push({ category: "Academic Life", caption: "", src: "" });
+      renderGalleryAdmin();
+    });
+
+    async function renderMessages() {
+      const list = document.getElementById("msgList");
+      if (!list) return;
+      list.replaceChildren();
+      const loading = document.createElement("li");
+      loading.className = "meta";
+      loading.textContent = "Loading messages…";
+      list.appendChild(loading);
+      try {
+        if (!MESSAGES_COL) throw new Error("Firebase is not configured.");
+        const snap = await MESSAGES_COL.orderBy("date", "desc").limit(100).get();
+        list.replaceChildren();
+        if (snap.empty) {
+          const empty = document.createElement("li");
+          empty.className = "meta";
+          empty.textContent = "No messages yet.";
+          list.appendChild(empty);
+          return;
+        }
+        snap.forEach(docSnap => {
+          const m = docSnap.data() || {};
+          const li = document.createElement("li");
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          const dateText = m.date ? new Date(m.date).toLocaleString() : "Date unavailable";
+          meta.textContent = `${dateText} · ${m.email || "No email supplied"}`;
+
+          const heading = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = m.name || "Unknown sender";
+          const subject = document.createElement("span");
+          subject.textContent = ` — ${m.subject || "(no subject)"}`;
+          const readBadge = document.createElement("span");
+          readBadge.className = "message-badge" + (m.read ? "" : " unread");
+          readBadge.textContent = m.read ? "Read" : "Unread";
+          heading.append(name, subject, readBadge);
+
+          const body = document.createElement("p");
+          body.className = "message-body";
+          body.textContent = m.message || "(empty message)";
+
+          const delivery = document.createElement("div");
+          delivery.className = "meta";
+          delivery.style.marginTop = ".6rem";
+          delivery.textContent = m.emailed ? "Email notification: sent" : `Email notification: not sent${m.emailError ? " — " + m.emailError : ""}`;
+
+          const actions = document.createElement("div");
+          actions.className = "message-actions";
+          const reply = document.createElement("a");
+          reply.className = "btn btn-sm btn-outline";
+          reply.href = `mailto:${encodeURIComponent(m.email || "")}?subject=${encodeURIComponent("Re: " + (m.subject || "Your message"))}`;
+          reply.textContent = "Reply by email";
+          const toggle = document.createElement("button");
+          toggle.className = "btn btn-sm btn-outline";
+          toggle.type = "button";
+          toggle.textContent = m.read ? "Mark unread" : "Mark read";
+          toggle.addEventListener("click", async () => {
+            toggle.disabled = true;
+            try { await docSnap.ref.update({ read: !m.read }); await renderMessages(); }
+            catch (err) { alert("Could not update message: " + err.message); toggle.disabled = false; }
+          });
+          const remove = document.createElement("button");
+          remove.className = "btn btn-sm btn-danger";
+          remove.type = "button";
+          remove.textContent = "Delete";
+          remove.addEventListener("click", async () => {
+            if (!confirm("Delete this message permanently?")) return;
+            remove.disabled = true;
+            try { await docSnap.ref.delete(); await renderMessages(); }
+            catch (err) { alert("Could not delete message: " + err.message); remove.disabled = false; }
+          });
+          actions.append(reply, toggle, remove);
+          li.append(meta, heading, body, delivery, actions);
+          list.appendChild(li);
+        });
+      } catch (e) {
+        console.error("Could not load admin messages:", e);
+        list.replaceChildren();
+        const error = document.createElement("li");
+        error.className = "meta";
+        error.textContent = "Could not load messages. Make sure you are signed in as the authorized admin and Firestore rules allow admin reads.";
+        list.appendChild(error);
+      }
+    }
+    document.getElementById("clearMsgs")?.addEventListener("click", async () => {
+      if (!confirm("Delete all contact messages from the database?")) return;
+      try {
+        if (!MESSAGES_COL || !db) throw new Error("Firebase is not configured.");
+        const snap = await MESSAGES_COL.get();
+        const batch = db.batch();
+        snap.forEach(d => batch.delete(d.ref));
+        await batch.commit();
+        renderMessages();
+      } catch (e) {
+        alert("Failed to clear messages: " + e.message);
+      }
+    });
+
+    function collectFromForms() {
+      data.personal = {
+        fullName: val("p-fullName"),
+        shortName: val("p-shortName"),
+        tagline: val("p-tagline"),
+        subtitle: val("p-subtitle"),
+        photo: val("p-photo"),
+        email: val("p-email"),
+        hometown: val("p-hometown"),
+        institution: val("p-institution"),
+        department: val("p-department"),
+        degree: val("p-degree"),
+        joinedYear: val("p-joinedYear"),
+        location: (data.personal && data.personal.location) || ""
+      };
+      ensureVideoData();
+      data.video = {
+        sectionTitle: val("vid-sectionTitle"),
+        sectionIntro: val("vid-sectionIntro"),
+        channelId: val("vid-channelId"),
+        apiKey: "",
+        lastSynced: data.video.lastSynced || null,
+        items: Array.isArray(data.video.items) ? data.video.items : [],
+        manualItems: Array.isArray(data.video.manualItems) ? data.video.manualItems : [],
+        preferences: data.video.preferences || {}
+      };
+      data.about = {
+        intro: val("a-intro"),
+        childhood: val("a-childhood"),
+        journey: val("a-journey"),
+        interests: val("a-interests"),
+        philosophy: val("a-philosophy"),
+        vision: val("a-vision")
+      };
+      data.vision = {
+        headline: val("v-headline"),
+        paragraphs: val("v-paragraphs").split("\n").map(x => x.trim()).filter(Boolean)
+      };
+      data.social = {
+        linkedin: val("s-linkedin"),
+        twitter: val("s-twitter"),
+        github: val("s-github"),
+        email: val("s-email")
+      };
     }
 
-    // Public load on page start
-    document.addEventListener("DOMContentLoaded", () => {
-      loadPublicProductivity();
+    document.getElementById("saveAll")?.addEventListener("click", async () => {
+      collectFromForms();
+      const status = document.getElementById("saveStatus");
+      const btn = document.getElementById("saveAll");
+      if (btn) btn.disabled = true;
+      if (status) {
+        status.hidden = false;
+        status.className = "success";
+        status.textContent = "Saving to cloud…";
+      }
+      try {
+        if (!auth || !isAdminUser(auth.currentUser)) throw new Error("You must sign in with the configured admin account to save.");
+        if (!adminDataLoaded) throw new Error("The latest saved content has not loaded yet. Refresh the dashboard and try again; saving is blocked to protect your existing content.");
+        data = await saveSiteData(data);
+        adminDataLoaded = true;
+        if (status) {
+          status.className = "success";
+          status.textContent = "Saved and verified in Firebase. Refresh the public website to see the latest content.";
+          setTimeout(() => { status.hidden = true; }, 6000);
+        }
+      } catch (e) {
+        console.error(e);
+        if (status) {
+          status.className = "error";
+          status.textContent = "Save failed: " + (e.message || "unknown error");
+          status.hidden = false;
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     });
 
-    // Contact form simple
-    document.getElementById("contactForm")?.addEventListener("submit", e => {
-      e.preventDefault();
-      document.getElementById("formStatus").textContent = "Thank you! Message received (configure EmailJS for real delivery).";
-      e.target.reset();
+    document.getElementById("exportData")?.addEventListener("click", () => {
+      collectFromForms();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sibgathullah-site-data.json";
+      a.click();
     });
+
+    document.getElementById("setPass")?.addEventListener("click", async () => {
+      const p1 = document.getElementById("newPass").value;
+      const p2 = document.getElementById("newPass2").value;
+      const err = document.getElementById("passError");
+      const ok = document.getElementById("passOk");
+      err.hidden = true;
+      ok.hidden = true;
+      if (!p1 || p1.length < 6) {
+        err.textContent = "Password must be at least 6 characters.";
+        err.hidden = false;
+        return;
+      }
+      if (p1 !== p2) {
+        err.textContent = "Passwords do not match.";
+        err.hidden = false;
+        return;
+      }
+      try {
+        if (!auth || !isAdminUser(auth.currentUser)) throw new Error("Not signed in with an authorized admin account.");
+        await auth.currentUser.updatePassword(p1);
+        ok.hidden = false;
+        document.getElementById("newPass").value = "";
+        document.getElementById("newPass2").value = "";
+      } catch (e) {
+        err.textContent = e.message || "Could not update password. Re-sign in and try again.";
+        err.hidden = false;
+      }
+    });
+
+    // ============================================================
+    // INIT — load permanent content from Firestore
+    // ============================================================
+    // Render the built-in portfolio immediately; Firestore content replaces it when ready.
+    // Visitors therefore never see a blank page while the network/database is loading.
+    renderAllSite();
+    (async function init() {
+      try {
+        data = await loadSiteData();
+        renderAllSite();
+      } catch (error) {
+        console.error("Website initialization error:", error);
+        showConnectionNotice("Some saved content could not be loaded. Showing the built-in portfolio content instead.");
+        data = cloneData(SITE_DATA);
+        renderAllSite();
+      }
+    })();
   </script>
 </body>
 </html>
+
 
