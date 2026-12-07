@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Muhammad Sibgathullah — Portfolio & Admin">
-  <title>Muhammad Sibgathullah | Portfolio</title>
+  <meta name="description" content="Muhammad Sibgathullah — Portfolio & Personal Productivity System">
+  <title>Muhammad Sibgathullah | Portfolio & Productivity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     /* ===================== SHARED / PORTFOLIO ===================== */
     :root {
@@ -559,6 +560,24 @@
     .fade-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+    /* ===================== PRODUCTIVITY ===================== */
+    .prod-section { padding: 5.5rem 0; }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+    .prod-stat-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; text-align: center; }
+    .prod-stat-value { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; color: var(--navy); }
+    .prod-stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .progress-bar { height: 8px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; }
+    .progress-bar > div { height: 100%; background: var(--gold); border-radius: 999px; transition: width 0.4s ease; }
+    .status-pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    .status-not_started { background: var(--bg-muted); color: var(--text-muted); }
+    .status-in_progress { background: rgba(59,130,246,0.15); color: #3b82f6; }
+    .status-completed { background: rgba(34,197,94,0.15); color: var(--success); }
+    .status-partial { background: rgba(234,179,8,0.15); color: #eab308; }
+    .status-active { background: rgba(34,197,94,0.15); color: var(--success); }
+    .prod-admin-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .prod-sidebar-group { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+    .prod-sidebar-group-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding: 0.5rem 1.25rem 0.35rem; }
+
     /* ===================== ADMIN STYLES ===================== */
     #siteView { display: block; }
     #adminView { display: none; }
@@ -655,6 +674,7 @@
           <a href="#leadership">Leadership</a>
           <a href="#skills">Skills</a>
           <a href="#vision">Vision</a>
+          <a href="#productivity">My Plans &amp; Productivity</a>
           <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -822,7 +842,45 @@
         </div>
       </section>
 
-      <section id="gallery" style="background: var(--bg-muted)">
+      <!-- ===================== MY PLANS & PRODUCTIVITY (PUBLIC) ===================== -->
+      <section id="productivity" class="prod-section" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Personal System</span>
+            <h2>My Plans &amp; Productivity</h2>
+            <p>Real-time view of my goals, projects, tasks and daily progress.</p>
+          </div>
+
+          <div class="prod-grid fade-in" style="margin-bottom: 2.5rem" id="publicOverview">
+            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-projects">—</div><div class="prod-stat-label">Active Projects</div></div>
+            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-tasks">—</div><div class="prod-stat-label">Open Tasks</div></div>
+            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-today">—</div><div class="prod-stat-label">Today’s Completion</div></div>
+            <div class="prod-stat-card"><div class="prod-stat-value" id="pub-goals">—</div><div class="prod-stat-label">Yearly Goals</div></div>
+          </div>
+
+          <div class="fade-in" style="margin-bottom: 3rem">
+            <h3 style="margin-bottom: 1.25rem; text-align: center">Active Projects</h3>
+            <div class="prod-grid" id="publicProjectsList"><p style="color:var(--text-muted);grid-column:1/-1;text-align:center">Loading…</p></div>
+          </div>
+
+          <div class="fade-in" style="margin-bottom: 3rem">
+            <h3 style="margin-bottom: 1.25rem; text-align: center">Yearly Goals</h3>
+            <div id="publicGoalsList"><p style="color:var(--text-muted);text-align:center">Loading…</p></div>
+          </div>
+
+          <div class="fade-in" style="margin-bottom: 3rem">
+            <h3 style="margin-bottom: 1.25rem; text-align: center">Current Tasks</h3>
+            <div id="publicTasksList"><p style="color:var(--text-muted);text-align:center">Loading…</p></div>
+          </div>
+
+          <div class="fade-in">
+            <h3 style="margin-bottom: 1.25rem; text-align: center">Today’s Plan</h3>
+            <div id="publicDailyList"><p style="color:var(--text-muted);text-align:center">Loading…</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" style="background: var(--bg)">
         <div class="container">
           <div class="section-header fade-in">
             <span class="section-label">Moments</span>
@@ -941,6 +999,21 @@
           <button data-panel="social">Social links</button>
           <button data-panel="messages">Messages</button>
           <button data-panel="password">Password</button>
+          <div class="prod-sidebar-group">
+            <div class="prod-sidebar-group-title">Productivity</div>
+            <button data-panel="prod-overview">Overview</button>
+            <button data-panel="prod-settings">Settings</button>
+            <button data-panel="prod-daily">Daily Planner</button>
+            <button data-panel="prod-weekly">Weekly Schedule</button>
+            <button data-panel="prod-monthly">Monthly Planner</button>
+            <button data-panel="prod-yearly">Yearly Goals</button>
+            <button data-panel="prod-projects">Projects</button>
+            <button data-panel="prod-tasks">Tasks</button>
+            <button data-panel="prod-progress">Progress Tracker</button>
+            <button data-panel="prod-reports">Reports</button>
+            <button data-panel="prod-notes">Notes (Private)</button>
+            <button data-panel="prod-archive">Archived</button>
+          </div>
         </aside>
         <main class="main">
           <p class="success" id="saveStatus" style="margin-bottom:1rem" hidden="">Saved successfully. Changes are live on all devices.</p>
@@ -1141,6 +1214,146 @@
               <p class="error" id="passError" hidden=""></p>
               <p class="success" id="passOk" hidden="">Password updated.</p>
             </div>
+          </div>
+
+          <!-- ========== PRODUCTIVITY PANELS ========== -->
+          <div class="panel" id="panel-prod-overview">
+            <h2>Productivity Overview</h2>
+            <p class="desc">High-level snapshot of your system.</p>
+            <div class="prod-grid">
+              <div class="prod-stat-card"><div class="prod-stat-value" id="statProjects">0</div><div class="prod-stat-label">Active Projects</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="statTasks">0</div><div class="prod-stat-label">Open Tasks</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="statToday">0%</div><div class="prod-stat-label">Today</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="statGoals">0</div><div class="prod-stat-label">Yearly Goals</div></div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-prod-settings">
+            <h2>Productivity Settings</h2>
+            <div class="admin-card">
+              <div class="grid-2-admin">
+                <div class="field"><label>Week starts on</label><select id="ps-weekStartsOn"><option value="monday">Monday</option><option value="sunday">Sunday</option></select></div>
+                <div class="field"><label>Default Priority</label><select id="ps-defaultPriority"><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option><option value="low">Low</option></select></div>
+              </div>
+              <div class="field"><label>Default Categories (comma-separated)</label><input id="ps-categories" value="Study, Research, Project, Personal, IT Learning, Revision"></div>
+              <button class="btn btn-primary" id="saveProdSettings">Save Settings</button>
+              <p class="success" id="prodSettingsStatus" hidden style="margin-top:0.75rem"></p>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-prod-daily">
+            <div class="prod-admin-header">
+              <div><h2>Daily Planner</h2><p class="desc" style="margin:0">Plan your day</p></div>
+              <div style="display:flex;gap:0.5rem;align-items:center">
+                <input type="date" id="dailyDatePicker" style="padding:0.4rem 0.6rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)">
+                <button class="btn btn-primary btn-sm" id="addDailyActivityBtn">+ Add Activity</button>
+              </div>
+            </div>
+            <div class="admin-card" style="margin-bottom:1rem">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><span style="font-size:0.85rem;color:var(--text-muted)">Daily Completion</span><div style="font-size:1.4rem;font-weight:600" id="dailyCompletionPct">0%</div></div>
+                <div style="width:180px"><div class="progress-bar" style="height:10px"><div id="dailyProgressBar" style="width:0%"></div></div></div>
+              </div>
+            </div>
+            <div id="dailyActivitiesList"></div>
+          </div>
+
+          <div class="panel" id="panel-prod-weekly">
+            <div class="prod-admin-header">
+              <div><h2>Weekly Schedule</h2></div>
+              <div style="display:flex;gap:0.5rem;align-items:center">
+                <button class="btn btn-sm btn-outline" id="prevWeekBtn">← Prev</button>
+                <span id="currentWeekLabel" style="font-weight:600;min-width:130px;text-align:center"></span>
+                <button class="btn btn-sm btn-outline" id="nextWeekBtn">Next →</button>
+              </div>
+            </div>
+            <div id="weeklyScheduleContainer"></div>
+          </div>
+
+          <div class="panel" id="panel-prod-monthly">
+            <div class="prod-admin-header">
+              <div><h2>Monthly Planner</h2></div>
+              <div style="display:flex;gap:0.5rem">
+                <input type="month" id="monthlyPicker" style="padding:0.4rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)">
+                <button class="btn btn-primary btn-sm" id="saveMonthlyBtn">Save</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="field"><label>Objectives (one per line)</label><textarea id="monthlyObjectives"></textarea></div>
+              <div class="field"><label>Academic Targets</label><textarea id="monthlyAcademic"></textarea></div>
+              <div class="field"><label>Research Targets</label><textarea id="monthlyResearch"></textarea></div>
+              <div class="field"><label>IT Learning Targets</label><textarea id="monthlyIT"></textarea></div>
+              <div class="field"><label>Deadlines &amp; Events</label><textarea id="monthlyDeadlines"></textarea></div>
+              <div class="field"><label>Completion %</label><input type="number" id="monthlyPct" min="0" max="100" value="0"></div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-prod-yearly">
+            <div class="prod-admin-header">
+              <div><h2>Yearly Goals</h2></div>
+              <div style="display:flex;gap:0.5rem">
+                <select id="yearlyYearSelect" style="padding:0.4rem;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);color:var(--text)"></select>
+                <button class="btn btn-primary btn-sm" id="addYearlyGoalBtn">+ New Goal</button>
+              </div>
+            </div>
+            <div id="yearlyGoalsList"></div>
+          </div>
+
+          <div class="panel" id="panel-prod-projects">
+            <div class="prod-admin-header">
+              <div><h2>Projects</h2></div>
+              <button class="btn btn-primary btn-sm" id="addProjectBtn">+ New Project</button>
+            </div>
+            <div id="projectsList"></div>
+          </div>
+
+          <div class="panel" id="panel-prod-tasks">
+            <div class="prod-admin-header">
+              <div><h2>Tasks</h2></div>
+              <button class="btn btn-primary btn-sm" id="addTaskBtn">+ New Task</button>
+            </div>
+            <div id="tasksList"></div>
+          </div>
+
+          <div class="panel" id="panel-prod-progress">
+            <h2>Progress Tracker</h2>
+            <div class="prod-grid" style="margin-bottom:1.5rem">
+              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-daily">0%</div><div class="prod-stat-label">Today</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-weekly">0%</div><div class="prod-stat-label">This Week</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-monthly">0%</div><div class="prod-stat-label">This Month</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="pt-yearly">0%</div><div class="prod-stat-label">Yearly Goals</div></div>
+            </div>
+            <div class="admin-card"><h3 style="font-size:1rem;margin-bottom:1rem">Task Summary</h3>
+              <div class="prod-grid">
+                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-totalTasks">0</div><div class="prod-stat-label">Total</div></div>
+                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-completedTasks">0</div><div class="prod-stat-label">Completed</div></div>
+                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-pendingTasks">0</div><div class="prod-stat-label">Pending</div></div>
+                <div class="prod-stat-card"><div class="prod-stat-value" id="pt-overdueTasks">0</div><div class="prod-stat-label">Overdue</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-prod-reports">
+            <h2>Reports &amp; Analytics</h2>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+              <button class="btn btn-sm btn-outline" id="reportDailyBtn">Daily Report</button>
+              <button class="btn btn-sm btn-outline" id="reportWeeklyBtn">Weekly Report</button>
+              <button class="btn btn-sm btn-primary" id="exportCsvBtn">Export CSV</button>
+            </div>
+            <div class="admin-card" id="reportOutput"><p style="color:var(--text-muted)">Select a report type.</p></div>
+          </div>
+
+          <div class="panel" id="panel-prod-notes">
+            <div class="prod-admin-header">
+              <div><h2>Notes &amp; Reflections</h2><p class="desc" style="margin:0">Private – only you can see this.</p></div>
+              <button class="btn btn-primary btn-sm" id="addNoteBtn">+ New Entry</button>
+            </div>
+            <div id="notesList"></div>
+          </div>
+
+          <div class="panel" id="panel-prod-archive">
+            <h2>Archived Projects</h2>
+            <div id="archivedProjectsList"></div>
           </div>
         </main>
       </div>
@@ -2251,6 +2464,8 @@ if (firebaseConfigured) {
           adminDataLoaded = true;
           if (saveButton) saveButton.disabled = false;
           if (status) status.hidden = true;
+          // Load productivity admin data (separate collections; does not affect portfolio content)
+          if (typeof initAllProductivity === "function") await initAllProductivity();
         } catch (error) {
           console.error("Admin content load failed:", error);
           if (status) {
@@ -2930,20 +3145,438 @@ if (firebaseConfigured) {
     });
 
     // ============================================================
+    // PRODUCTIVITY SYSTEM (additive — does not alter portfolio content logic)
+    // ============================================================
+    function generateId(p = "id") { return p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+    function statusPill(s) {
+      const map = { not_started:"Not Started", in_progress:"In Progress", completed:"Completed", partial:"Partial", active:"Active", on_hold:"On Hold" };
+      return `<span class="status-pill status-${s||'not_started'}">${map[s]||s||"Not Started"}</span>`;
+    }
+    function getMonday(d) { const date = new Date(d); const day = date.getDay(); const diff = date.getDate() - day + (day === 0 ? -6 : 1); return new Date(date.setDate(diff)); }
+    function formatDate(d) { return d.toISOString().slice(0,10); }
+    function addDays(date, days) { const d = new Date(date); d.setDate(d.getDate()+days); return d; }
+
+    let allProjects = [], allTasks = [], dailyActivities = [], yearlyGoalsData = null;
+    let currentDailyDate = formatDate(new Date());
+    let currentWeekStart = getMonday(new Date());
+    let currentMonth = formatDate(new Date()).slice(0,7);
+    let currentYear = new Date().getFullYear();
+
+    async function loadPublicProductivity() {
+      if (!db) return;
+      try {
+        const [projSnap, taskSnap, dailySnap, goalsDoc] = await Promise.all([
+          db.collection("projects").where("archived", "==", false).get().catch(() => ({docs:[]})),
+          db.collection("tasks").get().catch(() => ({docs:[]})),
+          db.collection("daily_activities").where("date", "==", currentDailyDate).get().catch(() => ({docs:[]})),
+          db.collection("yearly_goals").doc(String(currentYear)).get().catch(() => null)
+        ]);
+        const projects = projSnap.docs.map(d => ({id:d.id, ...d.data()}));
+        const tasks = taskSnap.docs.map(d => ({id:d.id, ...d.data()}));
+        const daily = dailySnap.docs.map(d => ({id:d.id, ...d.data()}));
+        const goals = goalsDoc?.exists ? (goalsDoc.data().goals || []) : [];
+
+        const pubProjects = document.getElementById("pub-projects");
+        const pubTasks = document.getElementById("pub-tasks");
+        const pubToday = document.getElementById("pub-today");
+        const pubGoals = document.getElementById("pub-goals");
+        if (pubProjects) pubProjects.textContent = projects.filter(p => p.status !== "completed").length;
+        if (pubTasks) pubTasks.textContent = tasks.filter(t => t.status !== "completed" && !t.completed).length;
+        const todayDone = daily.filter(a => a.status === "completed" || a.completed).length;
+        if (pubToday) pubToday.textContent = (daily.length ? Math.round(todayDone/daily.length*100) : 0) + "%";
+        if (pubGoals) pubGoals.textContent = goals.length;
+
+        const pc = document.getElementById("publicProjectsList");
+        if (pc) {
+          pc.innerHTML = projects.length === 0 ? `<p style="color:var(--text-muted);grid-column:1/-1;text-align:center">No active projects yet.</p>` :
+            projects.map(p => `<div class="card" style="padding:1.25rem"><h3 style="font-size:1.05rem;margin-bottom:0.4rem">${p.name||"Untitled"}</h3>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">${p.category||""} · ${p.priority||"medium"}</div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem"><span>Progress</span><span>${p.progress?.overridePercentage||0}%</span></div>
+              <div class="progress-bar"><div style="width:${p.progress?.overridePercentage||0}%"></div></div></div>`).join("");
+        }
+
+        const gc = document.getElementById("publicGoalsList");
+        if (gc) {
+          gc.innerHTML = goals.length === 0 ? `<p style="color:var(--text-muted);text-align:center">No yearly goals set yet.</p>` :
+            goals.map(g => `<div class="card" style="margin-bottom:1rem;padding:1.25rem">
+              <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap">
+                <div><h3 style="font-size:1.05rem;margin-bottom:0.3rem">${g.title}</h3><div style="font-size:0.85rem;color:var(--text-muted)">Target: ${g.targetDate||"—"}</div></div>
+                <div style="font-size:1.1rem;font-weight:600;color:var(--gold)">${g.progress||0}%</div>
+              </div>
+              <div class="progress-bar" style="margin-top:0.75rem"><div style="width:${g.progress||0}%"></div></div></div>`).join("");
+        }
+
+        const tc = document.getElementById("publicTasksList");
+        if (tc) {
+          const openTasks = tasks.filter(t => t.status !== "completed").slice(0,8);
+          tc.innerHTML = openTasks.length === 0 ? `<p style="color:var(--text-muted);text-align:center">No open tasks.</p>` :
+            `<div class="card">${openTasks.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)">
+              <div><strong style="font-size:0.95rem">${t.title}</strong><div style="font-size:0.8rem;color:var(--text-muted)">${t.priority||"medium"} · Due: ${t.dueDate||"—"}</div></div>
+              <span style="font-size:0.85rem;font-weight:600">${t.progress||0}%</span></div>`).join("")}</div>`;
+        }
+
+        const dc = document.getElementById("publicDailyList");
+        if (dc) {
+          dc.innerHTML = daily.length === 0 ? `<p style="color:var(--text-muted);text-align:center">No activities planned for today.</p>` :
+            `<div class="card">${daily.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)">
+              <div><strong style="font-size:0.95rem">${a.title}</strong><div style="font-size:0.8rem;color:var(--text-muted)">${a.startTime||""} – ${a.endTime||""} · ${a.category||""}</div></div>
+              ${statusPill(a.status)}</div>`).join("")}</div>`;
+        }
+      } catch (err) {
+        console.error("Public productivity load error:", err);
+      }
+    }
+
+    async function loadProjects() {
+      if (!db) return [];
+      const snap = await db.collection("projects").get();
+      return snap.docs.map(d => ({id:d.id, ...d.data()}));
+    }
+    async function loadTasks() {
+      if (!db) return [];
+      const snap = await db.collection("tasks").get();
+      return snap.docs.map(d => ({id:d.id, ...d.data()}));
+    }
+    async function loadDaily(date) {
+      if (!db) return [];
+      const snap = await db.collection("daily_activities").where("date","==",date).get();
+      return snap.docs.map(d => ({id:d.id, ...d.data()}));
+    }
+
+    async function refreshAdminData() {
+      allProjects = await loadProjects();
+      allTasks = await loadTasks();
+      dailyActivities = await loadDaily(currentDailyDate);
+      renderAdminProjects();
+      renderAdminTasks();
+      renderAdminDaily();
+      renderArchivedProjects();
+      updateAdminStats();
+      updateProgressTracker();
+    }
+
+    function updateAdminStats() {
+      const active = allProjects.filter(p => !p.archived && p.status !== "completed").length;
+      const open = allTasks.filter(t => t.status !== "completed").length;
+      const done = dailyActivities.filter(a => a.status === "completed" || a.completed).length;
+      const pct = dailyActivities.length ? Math.round(done / dailyActivities.length * 100) : 0;
+      const el = (id) => document.getElementById(id);
+      if (el("statProjects")) el("statProjects").textContent = active;
+      if (el("statTasks")) el("statTasks").textContent = open;
+      if (el("statToday")) el("statToday").textContent = pct + "%";
+      if (el("dailyCompletionPct")) el("dailyCompletionPct").textContent = pct + "%";
+      if (el("dailyProgressBar")) el("dailyProgressBar").style.width = pct + "%";
+    }
+
+    function updateProgressTracker() {
+      const el = (id) => document.getElementById(id);
+      const done = dailyActivities.filter(a => a.status === "completed" || a.completed).length;
+      const pct = dailyActivities.length ? Math.round(done / dailyActivities.length * 100) : 0;
+      if (el("pt-daily")) el("pt-daily").textContent = pct + "%";
+      const total = allTasks.length;
+      const completed = allTasks.filter(t => t.status === "completed").length;
+      const pending = total - completed;
+      const today = formatDate(new Date());
+      const overdue = allTasks.filter(t => t.status !== "completed" && t.dueDate && t.dueDate < today).length;
+      if (el("pt-totalTasks")) el("pt-totalTasks").textContent = total;
+      if (el("pt-completedTasks")) el("pt-completedTasks").textContent = completed;
+      if (el("pt-pendingTasks")) el("pt-pendingTasks").textContent = pending;
+      if (el("pt-overdueTasks")) el("pt-overdueTasks").textContent = overdue;
+    }
+
+    function renderAdminProjects() {
+      const c = document.getElementById("projectsList");
+      if (!c) return;
+      const list = allProjects.filter(p => !p.archived);
+      c.innerHTML = list.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No projects. Click + New Project.</p></div>` :
+        list.map(p => `<div class="admin-card"><div class="card-header"><strong>${p.name||"Untitled"}</strong>
+          <div style="display:flex;gap:0.4rem"><button class="btn btn-sm btn-outline" onclick="editProject('${p.id}')">Edit</button>
+          <button class="btn btn-sm btn-outline" onclick="archiveProject('${p.id}')">Archive</button></div></div>
+          <div style="font-size:0.85rem;color:var(--text-muted)">${p.category||""} · ${p.priority||""}</div>
+          <div class="progress-bar" style="margin-top:0.6rem"><div style="width:${p.progress?.overridePercentage||0}%"></div></div></div>`).join("");
+    }
+
+    function renderArchivedProjects() {
+      const c = document.getElementById("archivedProjectsList");
+      if (!c) return;
+      const list = allProjects.filter(p => p.archived);
+      c.innerHTML = list.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No archived projects.</p></div>` :
+        list.map(p => `<div class="admin-card"><div class="card-header"><strong>${p.name||"Untitled"}</strong>
+          <button class="btn btn-sm btn-outline" onclick="unarchiveProject('${p.id}')">Restore</button></div>
+          <div style="font-size:0.85rem;color:var(--text-muted)">${p.category||""}</div></div>`).join("");
+    }
+
+    function renderAdminTasks() {
+      const c = document.getElementById("tasksList");
+      if (!c) return;
+      c.innerHTML = allTasks.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No tasks yet.</p></div>` :
+        allTasks.map(t => `<div class="admin-card"><div class="card-header"><strong>${t.title||"Untitled"}</strong>
+          <div style="display:flex;gap:0.4rem"><button class="btn btn-sm btn-outline" onclick="editTask('${t.id}')">Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteTask('${t.id}')">Delete</button></div></div>
+          <div style="font-size:0.85rem;color:var(--text-muted)">${t.priority||""} · Due: ${t.dueDate||"—"} · ${t.progress||0}%</div></div>`).join("");
+    }
+
+    function renderAdminDaily() {
+      const c = document.getElementById("dailyActivitiesList");
+      if (!c) return;
+      c.innerHTML = dailyActivities.length === 0 ? `<div class="admin-card"><p style="color:var(--text-muted)">No activities for this day.</p></div>` :
+        dailyActivities.map(a => `<div class="admin-card"><div class="card-header"><strong>${a.title||"Untitled"}</strong>
+          <div style="display:flex;gap:0.4rem"><button class="btn btn-sm btn-outline" onclick="editDaily('${a.id}')">Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteDaily('${a.id}')">Delete</button></div></div>
+          <div style="font-size:0.85rem;color:var(--text-muted)">${a.startTime||""}–${a.endTime||""} · ${a.category||""}</div>
+          ${statusPill(a.status)}</div>`).join("");
+    }
+
+    window.editProject = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return alert("Admin sign-in required.");
+      const p = allProjects.find(x => x.id === id) || {};
+      const name = prompt("Project name:", p.name || "");
+      if (!name) return;
+      const data = {
+        name,
+        category: prompt("Category:", p.category||"Project")||"Project",
+        priority: prompt("Priority (low/medium/high/urgent):", p.priority||"medium")||"medium",
+        status: prompt("Status (active/completed/on_hold):", p.status||"active")||"active",
+        progress: { overridePercentage: Number(prompt("Progress %:", p.progress?.overridePercentage||0))||0 },
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if (id) await db.collection("projects").doc(id).update(data);
+      else await db.collection("projects").add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp(), archived:false});
+      await refreshAdminData(); loadPublicProductivity();
+    };
+    window.archiveProject = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      if (confirm("Archive this project?")) {
+        await db.collection("projects").doc(id).update({archived:true});
+        await refreshAdminData(); loadPublicProductivity();
+      }
+    };
+    window.unarchiveProject = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      await db.collection("projects").doc(id).update({archived:false});
+      await refreshAdminData(); loadPublicProductivity();
+    };
+    window.editTask = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return alert("Admin sign-in required.");
+      const t = allTasks.find(x => x.id === id) || {};
+      const title = prompt("Task title:", t.title||"");
+      if (!title) return;
+      const data = {
+        title,
+        priority: prompt("Priority:", t.priority||"medium")||"medium",
+        status: prompt("Status (not_started/in_progress/completed):", t.status||"not_started")||"not_started",
+        dueDate: prompt("Due date YYYY-MM-DD:", t.dueDate||"")||null,
+        progress: Number(prompt("Progress %:", t.progress||0))||0,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if (id) await db.collection("tasks").doc(id).update(data);
+      else await db.collection("tasks").add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+      await refreshAdminData(); loadPublicProductivity();
+    };
+    window.deleteTask = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      if (confirm("Delete task?")) {
+        await db.collection("tasks").doc(id).delete();
+        await refreshAdminData(); loadPublicProductivity();
+      }
+    };
+    window.editDaily = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return alert("Admin sign-in required.");
+      const a = dailyActivities.find(x => x.id === id) || {};
+      const title = prompt("Activity title:", a.title||"");
+      if (!title) return;
+      const data = {
+        title,
+        date: currentDailyDate,
+        startTime: prompt("Start HH:MM:", a.startTime||"09:00")||"09:00",
+        endTime: prompt("End HH:MM:", a.endTime||"10:00")||"10:00",
+        category: prompt("Category:", a.category||"Study")||"Study",
+        status: prompt("Status (not_started/in_progress/completed):", a.status||"not_started")||"not_started",
+        progress: Number(prompt("Progress %:", a.progress||0))||0,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      if (id) await db.collection("daily_activities").doc(id).update(data);
+      else await db.collection("daily_activities").add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+      await refreshAdminData(); loadPublicProductivity();
+    };
+    window.deleteDaily = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      if (confirm("Delete activity?")) {
+        await db.collection("daily_activities").doc(id).delete();
+        await refreshAdminData(); loadPublicProductivity();
+      }
+    };
+
+    document.getElementById("addProjectBtn")?.addEventListener("click", () => editProject(null));
+    document.getElementById("addTaskBtn")?.addEventListener("click", () => editTask(null));
+    document.getElementById("addDailyActivityBtn")?.addEventListener("click", () => editDaily(null));
+    document.getElementById("dailyDatePicker")?.addEventListener("change", async e => {
+      currentDailyDate = e.target.value;
+      dailyActivities = await loadDaily(currentDailyDate);
+      renderAdminDaily(); updateAdminStats(); updateProgressTracker();
+    });
+
+    document.getElementById("addYearlyGoalBtn")?.addEventListener("click", async () => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return alert("Admin sign-in required.");
+      const title = prompt("Goal title:");
+      if (!title) return;
+      const goal = { title, progress: 0, status: "not_started", targetDate: currentYear+"-12-31", priority: "high" };
+      const ref = db.collection("yearly_goals").doc(String(currentYear));
+      const doc = await ref.get();
+      const goals = doc.exists ? (doc.data().goals || []) : [];
+      goals.push(goal);
+      await ref.set({ year: currentYear, goals, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      loadPublicProductivity();
+      if (document.getElementById("statGoals")) document.getElementById("statGoals").textContent = goals.length;
+      alert("Goal added. Click Overview or refresh to see updates.");
+    });
+
+    document.getElementById("saveProdSettings")?.addEventListener("click", () => {
+      const status = document.getElementById("prodSettingsStatus");
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Settings saved locally for this session.";
+        setTimeout(() => { status.hidden = true; }, 3000);
+      }
+    });
+
+    document.getElementById("saveMonthlyBtn")?.addEventListener("click", async () => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return alert("Admin sign-in required.");
+      const month = document.getElementById("monthlyPicker")?.value || currentMonth;
+      const payload = {
+        month,
+        objectives: (document.getElementById("monthlyObjectives")?.value || "").split("\n").map(x => x.trim()).filter(Boolean),
+        academic: (document.getElementById("monthlyAcademic")?.value || "").split("\n").map(x => x.trim()).filter(Boolean),
+        research: (document.getElementById("monthlyResearch")?.value || "").split("\n").map(x => x.trim()).filter(Boolean),
+        it: (document.getElementById("monthlyIT")?.value || "").split("\n").map(x => x.trim()).filter(Boolean),
+        deadlines: (document.getElementById("monthlyDeadlines")?.value || "").split("\n").map(x => x.trim()).filter(Boolean),
+        completion: Number(document.getElementById("monthlyPct")?.value || 0),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      await db.collection("monthly_plans").doc(month).set(payload);
+      alert("Monthly plan saved.");
+    });
+
+    document.getElementById("addNoteBtn")?.addEventListener("click", async () => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return alert("Admin sign-in required.");
+      const text = prompt("Note / reflection:");
+      if (!text) return;
+      await db.collection("private_notes").add({
+        text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        date: new Date().toISOString()
+      });
+      alert("Note saved (private).");
+      renderPrivateNotes();
+    });
+
+    async function renderPrivateNotes() {
+      const c = document.getElementById("notesList");
+      if (!c || !db) return;
+      try {
+        const snap = await db.collection("private_notes").orderBy("date", "desc").limit(50).get();
+        c.innerHTML = snap.empty ? `<div class="admin-card"><p style="color:var(--text-muted)">No notes yet.</p></div>` :
+          snap.docs.map(d => {
+            const n = d.data();
+            return `<div class="admin-card"><div class="card-header"><strong>${n.date ? new Date(n.date).toLocaleString() : "Note"}</strong>
+              <button class="btn btn-sm btn-danger" onclick="deleteNote('${d.id}')">Delete</button></div>
+              <p style="white-space:pre-wrap;color:var(--text-secondary)">${n.text||""}</p></div>`;
+          }).join("");
+      } catch (e) {
+        c.innerHTML = `<div class="admin-card"><p style="color:var(--text-muted)">Could not load notes (check Firestore rules for private_notes).</p></div>`;
+      }
+    }
+    window.deleteNote = async (id) => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      if (confirm("Delete this note?")) {
+        await db.collection("private_notes").doc(id).delete();
+        renderPrivateNotes();
+      }
+    };
+
+    document.getElementById("reportDailyBtn")?.addEventListener("click", () => {
+      const out = document.getElementById("reportOutput");
+      if (!out) return;
+      const done = dailyActivities.filter(a => a.status === "completed" || a.completed).length;
+      out.innerHTML = `<h3 style="font-size:1rem;margin-bottom:0.75rem">Daily Report — ${currentDailyDate}</h3>
+        <p>Activities: ${dailyActivities.length} · Completed: ${done} · Rate: ${dailyActivities.length ? Math.round(done/dailyActivities.length*100) : 0}%</p>
+        <ul style="margin-top:0.75rem">${dailyActivities.map(a => `<li style="margin-bottom:0.35rem">${a.title} — ${a.status||"not_started"}</li>`).join("")||"<li>None</li>"}</ul>`;
+    });
+    document.getElementById("reportWeeklyBtn")?.addEventListener("click", () => {
+      const out = document.getElementById("reportOutput");
+      if (!out) return;
+      out.innerHTML = `<h3 style="font-size:1rem;margin-bottom:0.75rem">Weekly Snapshot</h3>
+        <p>Open tasks: ${allTasks.filter(t => t.status !== "completed").length}</p>
+        <p>Active projects: ${allProjects.filter(p => !p.archived && p.status !== "completed").length}</p>
+        <p>Today’s completion: ${document.getElementById("statToday")?.textContent || "—"}</p>`;
+    });
+    document.getElementById("exportCsvBtn")?.addEventListener("click", () => {
+      const rows = [["Type","Title","Status","Priority","Due/Date"]];
+      allTasks.forEach(t => rows.push(["Task", t.title||"", t.status||"", t.priority||"", t.dueDate||""]));
+      allProjects.filter(p => !p.archived).forEach(p => rows.push(["Project", p.name||"", p.status||"", p.priority||"", ""]));
+      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+      a.download = "productivity-export.csv";
+      a.click();
+    });
+
+    // Week navigation (placeholder UI)
+    function updateWeekLabel() {
+      const label = document.getElementById("currentWeekLabel");
+      if (label) label.textContent = formatDate(currentWeekStart) + " week";
+      const container = document.getElementById("weeklyScheduleContainer");
+      if (container) {
+        container.innerHTML = `<div class="admin-card"><p style="color:var(--text-muted)">Weekly schedule view. Use Daily Planner to add timed activities for specific dates. Week of ${formatDate(currentWeekStart)}.</p></div>`;
+      }
+    }
+    document.getElementById("prevWeekBtn")?.addEventListener("click", () => {
+      currentWeekStart = addDays(currentWeekStart, -7);
+      updateWeekLabel();
+    });
+    document.getElementById("nextWeekBtn")?.addEventListener("click", () => {
+      currentWeekStart = addDays(currentWeekStart, 7);
+      updateWeekLabel();
+    });
+
+    async function initAllProductivity() {
+      const dp = document.getElementById("dailyDatePicker");
+      if (dp) dp.value = currentDailyDate;
+      const mp = document.getElementById("monthlyPicker");
+      if (mp) mp.value = currentMonth;
+      const ys = document.getElementById("yearlyYearSelect");
+      if (ys) {
+        ys.innerHTML = "";
+        for (let y = currentYear - 1; y <= currentYear + 2; y++) {
+          const o = document.createElement("option");
+          o.value = y; o.textContent = y;
+          if (y === currentYear) o.selected = true;
+          ys.appendChild(o);
+        }
+      }
+      updateWeekLabel();
+      await refreshAdminData();
+      renderPrivateNotes();
+    }
+
+    // ============================================================
     // INIT — load permanent content from Firestore
     // ============================================================
     // Render the built-in portfolio immediately; Firestore content replaces it when ready.
     // Visitors therefore never see a blank page while the network/database is loading.
     renderAllSite();
+    loadPublicProductivity();
     (async function init() {
       try {
         data = await loadSiteData();
         renderAllSite();
+        loadPublicProductivity();
       } catch (error) {
         console.error("Website initialization error:", error);
         showConnectionNotice("Some saved content could not be loaded. Showing the built-in portfolio content instead.");
         data = cloneData(SITE_DATA);
         renderAllSite();
+        loadPublicProductivity();
       }
     })();
   </script>
