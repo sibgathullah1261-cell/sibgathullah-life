@@ -1,17 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project (fork) (fork) (fork)</title><meta name="title" content="Untitled Project (fork) (fork) (fork)"><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
-  "imports": {}
-}</script></head><body>
-
-
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Muhammad Sibgathullah — Portfolio &amp; Admin">
+  <meta name="description" content="Muhammad Sibgathullah — Portfolio & Admin">
   <title>Muhammad Sibgathullah | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ===================== SHARED / PORTFOLIO ===================== */
     :root {
@@ -285,21 +281,23 @@
       font-size: 1.05rem;
       line-height: 1.7;
     }
+
+    /* Toolbar: search + count */
     .videos-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
       margin-bottom: 1.75rem;
     }
-    .videos-search {
+    .videos-search-wrap {
+      position: relative;
       flex: 1;
       min-width: 220px;
-      max-width: 380px;
-      position: relative;
+      max-width: 420px;
     }
-    .videos-search input {
+    .videos-search-wrap input {
       width: 100%;
       padding: 0.75rem 1rem 0.75rem 2.6rem;
       border: 1.5px solid var(--border);
@@ -310,11 +308,11 @@
       font-size: 0.9rem;
       transition: border-color var(--transition);
     }
-    .videos-search input:focus {
+    .videos-search-wrap input:focus {
       outline: none;
       border-color: var(--gold);
     }
-    .videos-search svg {
+    .videos-search-wrap svg {
       position: absolute;
       left: 1rem;
       top: 50%;
@@ -324,14 +322,19 @@
       color: var(--text-muted);
       pointer-events: none;
     }
-    .videos-count {
+    .videos-meta {
       font-size: 0.85rem;
       color: var(--text-muted);
     }
+    .videos-meta strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
     .videos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
     }
     .video-card {
       background: var(--bg-elevated);
@@ -340,7 +343,8 @@
       overflow: hidden;
       box-shadow: var(--shadow);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      position: relative;
+      display: flex;
+      flex-direction: column;
     }
     .video-card:hover {
       transform: translateY(-5px);
@@ -350,16 +354,17 @@
     .video-card.featured {
       border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
     }
-    .video-badge {
+    .video-card.featured::after {
+      content: "Featured";
       position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 5;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
       background: var(--gold);
       color: #0a0a0a;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 0.25rem 0.55rem;
       border-radius: 6px;
@@ -389,15 +394,15 @@
     .video-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.25) 100%);
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.25) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: opacity 0.3s ease;
     }
     .play-button {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: var(--gold);
       display: grid;
@@ -406,8 +411,8 @@
       transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
     .play-button svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       margin-left: 3px;
       fill: #0a0a0a;
     }
@@ -415,6 +420,19 @@
       transform: scale(1.12);
       background: #e0c04a;
       box-shadow: 0 12px 36px rgba(212, 175, 55, 0.55);
+    }
+    .video-duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      z-index: 2;
+      font-variant-numeric: tabular-nums;
     }
     .video-player iframe {
       position: absolute;
@@ -424,11 +442,14 @@
       border: 0;
     }
     .video-card-body {
-      padding: 1.1rem 1.2rem 1.25rem;
+      padding: 1rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
     .video-card-body h3 {
-      font-size: 1.02rem;
-      margin-bottom: 0.35rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
       line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -438,29 +459,21 @@
     .video-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.5rem 0.9rem;
       font-size: 0.78rem;
       color: var(--text-muted);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.75rem;
     }
     .video-meta span {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
-    }
-    .video-card-body p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.85rem;
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      gap: 0.3rem;
     }
     .video-card-body .btn {
-      padding: 0.4rem 0.9rem;
+      padding: 0.4rem 0.85rem;
       font-size: 0.78rem;
+      margin-top: auto;
+      align-self: flex-start;
     }
     .videos-empty {
       text-align: center;
@@ -474,15 +487,37 @@
       justify-content: center;
       margin-top: 2.25rem;
     }
-    .videos-load-more.hidden {
-      display: none;
+    .videos-load-more .btn {
+      min-width: 160px;
+    }
+    .videos-loading {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      grid-column: 1 / -1;
+    }
+    .videos-loading::after {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      margin-left: 0.6rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
     @media (max-width: 600px) {
-      .play-button { width: 58px; height: 58px; }
-      .play-button svg { width: 24px; height: 24px; }
-      .videos-grid { grid-template-columns: 1fr; gap: 1.35rem; }
+      .play-button { width: 54px; height: 54px; }
+      .play-button svg { width: 22px; height: 22px; }
+      .videos-grid { grid-template-columns: 1fr; gap: 1.25rem; }
       .videos-toolbar { flex-direction: column; align-items: stretch; }
-      .videos-search { max-width: none; }
+      .videos-search-wrap { max-width: none; }
     }
 
     /* Mobile portfolio */
@@ -595,7 +630,8 @@
       .grid-2-admin { grid-template-columns: 1fr; }
     }
   </style>
-
+</head>
+<body>
 
   <!-- ===================== SITE VIEW ===================== -->
   <div id="siteView">
@@ -673,19 +709,19 @@
           </p>
 
           <div class="videos-toolbar fade-in" id="videosToolbar" style="display:none">
-            <div class="videos-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="videoSearch" placeholder="Search videos by title..." autocomplete="off">
+            <div class="videos-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="videosSearch" placeholder="Search videos by title…" autocomplete="off">
             </div>
-            <div class="videos-count" id="videosCount"></div>
+            <div class="videos-meta" id="videosMeta"></div>
           </div>
 
           <div class="videos-grid fade-in" id="videosGrid">
             <!-- Videos rendered by JavaScript -->
           </div>
 
-          <div class="videos-load-more hidden" id="videosLoadMore">
-            <button class="btn btn-outline" id="loadMoreBtn">Load More Videos</button>
+          <div class="videos-load-more" id="videosLoadMoreWrap" style="display:none">
+            <button class="btn btn-outline" id="videosLoadMore">Load more videos</button>
           </div>
         </div>
       </section>
@@ -851,11 +887,13 @@
     <div class="login-wrap" id="loginWrap">
       <div class="login-card">
         <h1>Admin Dashboard</h1>
-        <p>Manage content for Muhammad Sibgathullah’s portfolio.<br>Default password: <strong>admin123</strong></p>
+        <p>Manage content for Muhammad Sibgathullah’s portfolio.<br>Sign in with your Firebase admin account.</p>
         <form id="loginForm">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" required="" autocomplete="username" placeholder="admin@example.com">
           <label for="password">Password</label>
           <input type="password" id="password" required="" autocomplete="current-password">
-          <p class="error" id="loginError" hidden="">Incorrect password.</p>
+          <p class="error" id="loginError" hidden="">Incorrect email or password.</p>
           <button type="submit" class="btn btn-primary" style="width:100%">Sign in</button>
         </form>
         <p style="margin-top:1.25rem;text-align:center">
@@ -894,7 +932,7 @@
           <button data-panel="password">Password</button>
         </aside>
         <main class="main">
-          <p class="success" id="saveStatus" style="margin-bottom:1rem" hidden="">Saved successfully. Refresh the site to see changes.</p>
+          <p class="success" id="saveStatus" style="margin-bottom:1rem" hidden="">Saved successfully. Changes are live on all devices.</p>
 
           <!-- PERSONAL -->
           <div class="panel active" id="panel-personal">
@@ -925,8 +963,8 @@
 
           <!-- VIDEO -->
           <div class="panel" id="panel-video">
-            <h2>YouTube Videos</h2>
-            <p class="desc">Add videos by pasting a full YouTube URL or video ID. Thumbnails load automatically. You can also set title, description, date, views, and mark videos as Featured or Hidden.</p>
+            <h2>YouTube Channel Integration</h2>
+            <p class="desc">Connect your YouTube channel to automatically display all public videos. Uses the official YouTube Data API v3.</p>
 
             <div class="admin-card">
               <div class="field">
@@ -939,12 +977,40 @@
               </div>
             </div>
 
-            <h3 style="margin:1.5rem 0 0.75rem;font-size:1.05rem">Your Videos</h3>
+            <div class="admin-card" style="margin-top:1rem">
+              <h3 style="font-size:1rem;margin-bottom:0.75rem">Channel Connection</h3>
+              <div class="field">
+                <label>YouTube Channel ID</label>
+                <input id="vid-channelId" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx">
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem">Find it in YouTube Studio → Settings → Channel → Advanced settings</p>
+              </div>
+              <div class="field">
+                <label>YouTube Data API Key</label>
+                <input id="vid-apiKey" type="password" placeholder="AIzaSy…">
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem">
+                  Create a key at <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="color:var(--gold)">Google Cloud Console</a>.
+                  Restrict it by HTTP referrer for better security. <strong style="color:var(--danger)">Never share this key publicly.</strong>
+                </p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-top:0.5rem">
+                <button class="btn btn-sm btn-gold" id="ytSyncNow">Sync Now</button>
+                <button class="btn btn-sm btn-outline" id="ytDisconnect">Disconnect</button>
+                <span id="ytSyncStatus" style="font-size:0.85rem;color:var(--text-muted)"></span>
+              </div>
+              <p id="ytVideoCount" style="font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem"></p>
+            </div>
+
+            <h3 style="margin:1.5rem 0 0.75rem;font-size:1.05rem">Fetched Videos</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">Toggle visibility or mark as featured. Changes are saved with “Save all changes”.</p>
             <div id="videoList"></div>
-            <button class="btn btn-sm btn-primary" id="addVideo" style="margin-top:0.5rem">+ Add Video by URL</button>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:1rem">
-              Tip: Paste full links like <code>https://youtu.be/dQw4w9wgXcQ</code> or <code>https://www.youtube.com/watch?v=dQw4w9wgXcQ</code> — the ID is extracted automatically. Use “Featured” to highlight important videos and “Hidden” to temporarily hide them from the public site.
-            </p>
+
+            <details style="margin-top:1.5rem">
+              <summary style="cursor:pointer;font-size:0.9rem;color:var(--gold);font-weight:500">Manual fallback (add individual videos)</summary>
+              <div style="margin-top:0.75rem">
+                <div id="manualVideoList"></div>
+                <button class="btn btn-sm" id="addVideo" style="margin-top:0.5rem">+ Add Manual Video</button>
+              </div>
+            </details>
           </div>
 
           <!-- ABOUT -->
@@ -1070,16 +1136,56 @@
     </div>
   </div>
 
-  <!-- Supabase JS Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Firebase compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <script>
     // ============================================================
-    // SUPABASE CONFIG (public keys only – safe for frontend)
+    // FIREBASE CONFIG — replace with your project values
+    // Firebase Console → Project settings → Your apps → Web app
     // ============================================================
-    const SUPABASE_URL = "https://hbdpahmtexltszbzzxwh.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_0rKIx81QaDzxeNcUeWpAhg_eGoQU5tI";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // Paste the Web App configuration from Firebase Console > Project settings > Your apps.
+    // These values identify your Firebase project; never paste a service-account private key here.
+    const firebaseConfig = {
+      apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+      authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "PASTE_YOUR_PROJECT_ID",
+      storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
+      messagingSenderId: "PASTE_YOUR_SENDER_ID",
+      appId: "PASTE_YOUR_APP_ID"
+    };
+
+    // Add the exact email address of the Firebase Auth account that should administer this site.
+    // ALSO enforce admin-only access in Firestore Security Rules (instructions supplied separately).
+  const ADMIN_EMAILS = ["sibgathullah1261@gmail.com"];
+
+const firebaseConfigured = !!(
+  window.firebase &&
+  firebaseConfig.apiKey &&
+  !firebaseConfig.apiKey.startsWith("PASTE_") &&
+  firebaseConfig.projectId &&
+  !firebaseConfig.projectId.startsWith("PASTE_") &&
+  firebaseConfig.appId &&
+  !firebaseConfig.appId.startsWith("PASTE_")
+);
+
+let auth = null;
+let db = null;
+
+if (firebaseConfigured) {
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  } catch (error) {
+    console.error("Firebase initialization failed:", error);
+  }
+}
+    
+    const isAdminUser = user => !!user && !!user.email &&
+      ADMIN_EMAILS.some(email => email && !email.startsWith("PASTE_") && email.toLowerCase() === user.email.toLowerCase());
 
     // ============================================================
     // DEFAULT DATA
@@ -1102,17 +1208,18 @@
       video: {
         sectionTitle: "My Story – Watch My Journey",
         sectionIntro: "From Bihar to Darul Huda Islamic University, my journey has been shaped by a deep commitment to knowledge, character, and purposeful growth. Explore my videos below.",
-        items: [
+        channelId: "",
+        apiKey: "",
+        lastSynced: null,
+        items: [],           // auto-fetched from YouTube
+        manualItems: [       // optional manual fallback
           {
-            id: "jNQXAC9IVRw",
+            id: "",
             title: "Personal Introduction",
-            description: "A short introduction to who I am and the path that brought me here.",
-            date: "2024-01-15",
-            views: "12500",
-            featured: true,
-            hidden: false
+            description: "Add your own YouTube video ID in the admin dashboard."
           }
-        ]
+        ],
+        preferences: {}      // { videoId: { hidden: false, featured: false } }
       },
       social: {
         linkedin: "https://linkedin.com/in/your-profile",
@@ -1213,38 +1320,102 @@
     };
 
     // ============================================================
-    // SHARED HELPERS
+    // SHARED HELPERS — Firestore persistence
     // ============================================================
-    const AUTH_KEY = "sibgathullah_admin_auth";
-    const PASS_KEY = "sibgathullah_admin_pass";
-    const DATA_KEY = "sibgathullah_site_data";
-    const DEFAULT_PASS = "admin123";
+    const SITE_DOC = db ? db.collection("site").doc("content") : null;
+    const MESSAGES_COL = db ? db.collection("messages") : null;
 
-    // Videos are managed from Admin → Video panel (multiple videos supported)
-
-    function getPass() { return localStorage.getItem(PASS_KEY) || DEFAULT_PASS; }
-    function getData() {
-      try {
-        const s = localStorage.getItem(DATA_KEY);
-        if (s) {
-          const parsed = JSON.parse(s);
-          // Migrate old single-video format → new multi-video format
-          if (parsed.video && !Array.isArray(parsed.video.items)) {
-            const old = parsed.video;
-            parsed.video = {
-              sectionTitle: old.headline || old.sectionTitle || "My Story – Watch My Journey",
-              sectionIntro: old.intro || old.sectionIntro || "",
-              items: old.id ? [{ id: old.id, title: "Personal Introduction", description: "" }] : []
-            };
-          }
-          return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(SITE_DATA));
+    function cloneData(value) {
+      return JSON.parse(JSON.stringify(value));
     }
-    function saveData(data) { localStorage.setItem(DATA_KEY, JSON.stringify(data)); }
 
-    let data = getData();
+    // Recursively fill missing object properties from defaults while preserving saved values.
+    // Arrays (including intentionally empty arrays) are preserved from Firestore.
+    function mergeWithDefaults(defaults, saved) {
+      if (Array.isArray(defaults)) return Array.isArray(saved) ? saved : cloneData(defaults);
+      if (defaults && typeof defaults === "object") {
+        const result = {};
+        const source = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+        for (const key of Object.keys(defaults)) {
+          result[key] = key in source ? mergeWithDefaults(defaults[key], source[key]) : cloneData(defaults[key]);
+        }
+        for (const key of Object.keys(source)) {
+          if (!(key in result)) result[key] = source[key];
+        }
+        return result;
+      }
+      return saved === undefined || saved === null ? defaults : saved;
+    }
+
+    function showConnectionNotice(message) {
+      let notice = document.getElementById("connectionNotice");
+      if (!notice) {
+        notice = document.createElement("div");
+        notice.id = "connectionNotice";
+        notice.style.cssText = "position:relative;z-index:1100;padding:10px 16px;text-align:center;background:#fff3cd;color:#664d03;font:500 13px/1.5 system-ui,sans-serif";
+        const site = document.getElementById("siteView");
+        site?.prepend(notice);
+      }
+      notice.textContent = message;
+    }
+    if (!firebaseConfigured || !auth || !db) {
+      showConnectionNotice("Website preview mode: Firebase is not configured yet. Public default content is shown; admin login and cloud saving are unavailable until setup is complete.");
+    }
+
+    function normalizeVideoData(parsed) {
+      if (!parsed || !parsed.video) return parsed;
+      const old = parsed.video;
+      if (!Array.isArray(old.items)) {
+        parsed.video = {
+          sectionTitle: old.headline || old.sectionTitle || "My Story – Watch My Journey",
+          sectionIntro: old.intro || old.sectionIntro || "",
+          channelId: old.channelId || "",
+          apiKey: old.apiKey || "",
+          lastSynced: old.lastSynced || null,
+          items: old.id ? [{ id: old.id, title: "Personal Introduction", description: "" }] : [],
+          manualItems: Array.isArray(old.manualItems) ? old.manualItems : [],
+          preferences: old.preferences || {}
+        };
+      } else {
+        if (!("channelId" in old)) old.channelId = "";
+        if (!("apiKey" in old)) old.apiKey = "";
+        if (!("lastSynced" in old)) old.lastSynced = null;
+        if (!Array.isArray(old.manualItems)) old.manualItems = [];
+        if (!old.preferences) old.preferences = {};
+      }
+      return parsed;
+    }
+
+    async function loadSiteData() {
+      const defaults = cloneData(SITE_DATA);
+      if (!SITE_DOC) return defaults;
+      try {
+        const snap = await SITE_DOC.get();
+        if (snap.exists) {
+          const merged = mergeWithDefaults(defaults, snap.data());
+          const normalized = normalizeVideoData(merged);
+          // Do not expose a legacy YouTube API key in public Firestore data.
+          if (normalized.video) normalized.video.apiKey = "";
+          return normalized;
+        }
+        // Do not automatically write defaults from a public visitor's browser.
+        return defaults;
+      } catch (e) {
+        console.warn("Firestore load failed; showing safe defaults:", e.message);
+        showConnectionNotice("Could not load saved website content from Firebase. Showing the built-in preview. Check Firebase configuration and Firestore read rules.");
+        return defaults;
+      }
+    }
+
+    async function saveSiteData(payload) {
+      if (!SITE_DOC) throw new Error("Firebase is not configured. Add your Firebase Web App settings first.");
+      // Preserve unknown top-level fields and remove any legacy API key from the public document.
+      const safePayload = cloneData(payload);
+      if (safePayload.video) safePayload.video.apiKey = "";
+      await SITE_DOC.set({ ...safePayload, video: { ...(safePayload.video || {}), apiKey: firebase.firestore.FieldValue.delete() } }, { merge: true });
+    }
+
+    let data = JSON.parse(JSON.stringify(SITE_DATA)); // temporary until async load finishes
 
     // ============================================================
     // VIEW SWITCHING
@@ -1252,12 +1423,11 @@
     const siteView = document.getElementById("siteView");
     const adminView = document.getElementById("adminView");
 
-    function showSite() {
+    async function showSite() {
       siteView.style.display = "block";
       adminView.style.display = "none";
       window.scrollTo(0, 0);
-      // re-render site with latest data
-      data = getData();
+      data = await loadSiteData();
       renderAllSite();
     }
     function showAdmin() {
@@ -1563,70 +1733,276 @@
     }
 
     // ============================================================
-    // YOUTUBE VIDEOS (multiple videos – add by URL in Admin)
+    // ============================================================
+    // YOUTUBE CHANNEL INTEGRATION (Data API v3)
     // ============================================================
 
-    // Extract YouTube ID from full URL or plain ID
+    const YT_PAGE_SIZE = 12; // videos shown per "page" on the site
+    let ytDisplayCount = YT_PAGE_SIZE;
+    let ytSearchQuery = "";
+
     function extractYoutubeId(input) {
       if (!input) return "";
       const str = String(input).trim();
       if (/^[a-zA-Z0-9_-]{10,12}$/.test(str)) return str;
       const patterns = [
-        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{10,12})/,
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{10,12})/,
         /[?&]v=([a-zA-Z0-9_-]{10,12})/
       ];
       for (const re of patterns) {
         const m = str.match(re);
         if (m) return m[1];
       }
-      return "";
+      return str;
     }
 
-    // Format view count nicely (e.g. 12.4K)
-    function formatViews(n) {
-      if (n === null || n === undefined || n === "") return null;
-      const num = Number(String(n).replace(/,/g, ""));
-      if (isNaN(num)) return String(n);
-      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
-      if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-      return String(num);
+    function formatViewCount(n) {
+      n = Number(n) || 0;
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1_000) return (n / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
     }
 
-    // Format date
-    function formatDate(dateStr) {
-      if (!dateStr) return null;
-      try {
-        const d = new Date(dateStr);
-        if (isNaN(d)) return dateStr;
-        return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-      } catch (e) {
-        return dateStr;
+    function formatRelativeDate(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      const now = new Date();
+      const diff = (now - date) / 1000;
+      if (diff < 60) return "Just now";
+      if (diff < 3600) return Math.floor(diff / 60) + " minutes ago";
+      if (diff < 86400) return Math.floor(diff / 3600) + " hours ago";
+      if (diff < 604800) return Math.floor(diff / 86400) + " days ago";
+      if (diff < 2592000) return Math.floor(diff / 604800) + " weeks ago";
+      if (diff < 31536000) return Math.floor(diff / 2592000) + " months ago";
+      return Math.floor(diff / 31536000) + " years ago";
+    }
+
+    function formatDuration(iso8601) {
+      if (!iso8601) return "";
+      const m = iso8601.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      if (!m) return "";
+      const h = parseInt(m[1] || 0, 10);
+      const min = parseInt(m[2] || 0, 10);
+      const s = parseInt(m[3] || 0, 10);
+      if (h > 0) return h + ":" + String(min).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      return min + ":" + String(s).padStart(2, "0");
+    }
+
+    // ---- YouTube Data API helpers ----
+    async function ytFetch(url) {
+      const res = await fetch(url);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.error?.message || `YouTube API error ${res.status}`);
       }
+      return res.json();
     }
 
-    let videosVisibleCount = 6;
-    let currentVideoSearch = "";
+    async function fetchChannelUploadsPlaylistId(channelId, apiKey) {
+      const url = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${encodeURIComponent(channelId)}&key=${encodeURIComponent(apiKey)}`;
+      const data = await ytFetch(url);
+      const playlistId = data.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+      if (!playlistId) throw new Error("Could not find uploads playlist for this channel. Check the Channel ID.");
+      return playlistId;
+    }
 
-    function getPublicVideos() {
-      const videoData = data.video || {};
-      const items = Array.isArray(videoData.items) ? videoData.items : [];
-      return items
-        .filter(v => {
-          const id = extractYoutubeId(v.id || v.url || "");
-          return id.length >= 10 && !v.hidden;
-        })
-        .map(v => ({
-          ...v,
-          id: extractYoutubeId(v.id || v.url || "")
-        }));
+    async function fetchAllPlaylistItems(playlistId, apiKey) {
+      const all = [];
+      let pageToken = "";
+      do {
+        const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId=${encodeURIComponent(playlistId)}&maxResults=50&key=${encodeURIComponent(apiKey)}${pageToken ? "&pageToken=" + pageToken : ""}`;
+        const data = await ytFetch(url);
+        (data.items || []).forEach(item => {
+          const id = item.contentDetails?.videoId || item.snippet?.resourceId?.videoId;
+          if (id) {
+            all.push({
+              id,
+              title: item.snippet?.title || "",
+              description: item.snippet?.description || "",
+              publishedAt: item.snippet?.publishedAt || item.contentDetails?.videoPublishedAt || "",
+              thumbnail: item.snippet?.thumbnails?.maxres?.url || item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url || `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+            });
+          }
+        });
+        pageToken = data.nextPageToken || "";
+      } while (pageToken);
+      return all;
+    }
+
+    async function fetchVideoDetails(videoIds, apiKey) {
+      // YouTube allows max 50 IDs per request
+      const details = {};
+      for (let i = 0; i < videoIds.length; i += 50) {
+        const batch = videoIds.slice(i, i + 50);
+        const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${batch.map(encodeURIComponent).join(",")}&key=${encodeURIComponent(apiKey)}`;
+        const data = await ytFetch(url);
+        (data.items || []).forEach(v => {
+          details[v.id] = {
+            viewCount: v.statistics?.viewCount || "0",
+            duration: v.contentDetails?.duration || "",
+            title: v.snippet?.title,
+            description: v.snippet?.description,
+            publishedAt: v.snippet?.publishedAt
+          };
+        });
+      }
+      return details;
+    }
+
+    async function syncYouTubeChannel(channelId, apiKey) {
+      if (!channelId || !apiKey) throw new Error("Channel ID and API Key are required.");
+      const playlistId = await fetchChannelUploadsPlaylistId(channelId, apiKey);
+      const items = await fetchAllPlaylistItems(playlistId, apiKey);
+      if (items.length === 0) return [];
+      const details = await fetchVideoDetails(items.map(i => i.id), apiKey);
+      return items.map(item => {
+        const d = details[item.id] || {};
+        return {
+          id: item.id,
+          title: d.title || item.title,
+          description: (d.description || item.description || "").slice(0, 300),
+          publishedAt: d.publishedAt || item.publishedAt,
+          thumbnail: item.thumbnail,
+          viewCount: d.viewCount || "0",
+          duration: d.duration || ""
+        };
+      });
+    }
+
+    // ---- Combined list of videos to display ----
+    function getDisplayableVideos() {
+      const vd = data.video || {};
+      const prefs = vd.preferences || {};
+      const fetched = Array.isArray(vd.items) ? vd.items : [];
+      const manual = Array.isArray(vd.manualItems) ? vd.manualItems : [];
+
+      // Prefer fetched videos; fall back to manual if none
+      let list = fetched.length > 0 ? fetched : manual.map(m => ({
+        id: extractYoutubeId(m.id || m.url || ""),
+        title: m.title || "",
+        description: m.description || "",
+        publishedAt: m.publishedAt || "",
+        thumbnail: m.thumbnail || "",
+        viewCount: m.viewCount || "0",
+        duration: m.duration || ""
+      }));
+
+      // Apply preferences: hide / feature
+      list = list
+        .filter(v => v.id && (prefs[v.id]?.hidden !== true))
+        .map(v => ({ ...v, featured: !!prefs[v.id]?.featured }));
+
+      // Featured first
+      list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (new Date(b.publishedAt) - new Date(a.publishedAt)));
+
+      // Search
+      if (ytSearchQuery) {
+        const q = ytSearchQuery.toLowerCase();
+        list = list.filter(v => (v.title || "").toLowerCase().includes(q));
+      }
+      return list;
+    }
+
+    function createVideoCard(item) {
+      const id = item.id;
+      const card = document.createElement("div");
+      card.className = "video-card fade-in" + (item.featured ? " featured" : "");
+      card.style.position = "relative";
+
+      const player = document.createElement("div");
+      player.className = "video-player";
+      player.setAttribute("role", "button");
+      player.setAttribute("tabindex", "0");
+      player.setAttribute("aria-label", `Play video: ${item.title || "Video"}`);
+
+      const thumb = document.createElement("img");
+      thumb.className = "video-thumbnail";
+      thumb.alt = item.title || "Video thumbnail";
+      thumb.loading = "lazy";
+      thumb.src = item.thumbnail || `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+      thumb.onerror = function () {
+        this.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+      };
+
+      const overlay = document.createElement("div");
+      overlay.className = "video-overlay";
+      overlay.innerHTML = `
+        <div class="play-button" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      `;
+
+      player.appendChild(thumb);
+      player.appendChild(overlay);
+
+      if (item.duration) {
+        const dur = document.createElement("span");
+        dur.className = "video-duration";
+        dur.textContent = formatDuration(item.duration);
+        player.appendChild(dur);
+      }
+
+      const loadPlayer = () => {
+        if (player.classList.contains("playing")) return;
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        iframe.title = item.title || "YouTube video";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        player.innerHTML = "";
+        player.appendChild(iframe);
+        player.classList.add("playing");
+        player.removeAttribute("role");
+        player.removeAttribute("tabindex");
+        player.removeAttribute("aria-label");
+      };
+
+      player.addEventListener("click", loadPlayer);
+      player.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          loadPlayer();
+        }
+      });
+
+      const body = document.createElement("div");
+      body.className = "video-card-body";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title || "Untitled video";
+      body.appendChild(h3);
+
+      const meta = document.createElement("div");
+      meta.className = "video-meta";
+      if (item.viewCount !== undefined) {
+        meta.innerHTML += `<span>${formatViewCount(item.viewCount)} views</span>`;
+      }
+      if (item.publishedAt) {
+        meta.innerHTML += `<span>${formatRelativeDate(item.publishedAt)}</span>`;
+      }
+      body.appendChild(meta);
+
+      const link = document.createElement("a");
+      link.href = `https://www.youtube.com/watch?v=${id}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "btn btn-outline btn-sm";
+      link.textContent = "Watch on YouTube";
+      body.appendChild(link);
+
+      card.appendChild(player);
+      card.appendChild(body);
+      return card;
     }
 
     function renderVideos() {
       const grid = document.getElementById("videosGrid");
       const storySection = document.getElementById("story");
       const toolbar = document.getElementById("videosToolbar");
-      const loadMoreWrap = document.getElementById("videosLoadMore");
-      const countEl = document.getElementById("videosCount");
+      const loadMoreWrap = document.getElementById("videosLoadMoreWrap");
+      const metaEl = document.getElementById("videosMeta");
       if (!grid) return;
 
       const videoData = data.video || {};
@@ -1635,174 +2011,51 @@
       if (titleEl) titleEl.textContent = videoData.sectionTitle || "My Story – Watch My Journey";
       if (introEl) introEl.textContent = videoData.sectionIntro || "";
 
-      let allVideos = getPublicVideos();
-
-      // Sort: featured first, then original order
-      allVideos = allVideos.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-
-      // Search filter
-      const q = (currentVideoSearch || "").toLowerCase().trim();
-      if (q) {
-        allVideos = allVideos.filter(v =>
-          (v.title || "").toLowerCase().includes(q) ||
-          (v.description || "").toLowerCase().includes(q)
-        );
-      }
+      const allVideos = getDisplayableVideos();
 
       if (allVideos.length === 0) {
-        if (storySection) storySection.style.display = "none";
-        grid.innerHTML = "";
+        // Keep section visible only if we have manual items that were hidden or no data yet
+        const hasAny = (videoData.items?.length || 0) + (videoData.manualItems?.length || 0) > 0;
+        if (!hasAny && storySection) {
+          // still show the section with empty state so user knows it exists
+        }
         if (toolbar) toolbar.style.display = "none";
-        if (loadMoreWrap) loadMoreWrap.classList.add("hidden");
+        if (loadMoreWrap) loadMoreWrap.style.display = "none";
+        grid.innerHTML = `<div class="videos-empty">No videos to display yet. Connect your YouTube channel in the Admin panel or add videos manually.</div>`;
         return;
       }
 
       if (storySection) storySection.style.display = "";
       if (toolbar) toolbar.style.display = "flex";
 
-      const visible = allVideos.slice(0, videosVisibleCount);
-      const hasMore = allVideos.length > videosVisibleCount;
+      const visible = allVideos.slice(0, ytDisplayCount);
+      grid.innerHTML = "";
+      visible.forEach(item => grid.appendChild(createVideoCard(item)));
 
-      if (countEl) {
-        countEl.textContent = q
-          ? `${allVideos.length} video${allVideos.length !== 1 ? "s" : ""} found`
-          : `${allVideos.length} video${allVideos.length !== 1 ? "s" : ""}`;
+      if (metaEl) {
+        metaEl.innerHTML = `<strong>${allVideos.length}</strong> video${allVideos.length !== 1 ? "s" : ""}${ytSearchQuery ? " found" : ""}`;
       }
 
       if (loadMoreWrap) {
-        loadMoreWrap.classList.toggle("hidden", !hasMore);
+        if (ytDisplayCount < allVideos.length) {
+          loadMoreWrap.style.display = "flex";
+        } else {
+          loadMoreWrap.style.display = "none";
+        }
       }
 
-      grid.innerHTML = "";
-
-      if (visible.length === 0) {
-        grid.innerHTML = `<div class="videos-empty">No videos match your search.</div>`;
-        return;
-      }
-
-      visible.forEach(item => {
-        const id = item.id;
-        if (!id) return;
-
-        const card = document.createElement("div");
-        card.className = "video-card fade-in" + (item.featured ? " featured" : "");
-
-        if (item.featured) {
-          const badge = document.createElement("div");
-          badge.className = "video-badge";
-          badge.textContent = "Featured";
-          card.appendChild(badge);
-        }
-
-        const player = document.createElement("div");
-        player.className = "video-player";
-        player.setAttribute("role", "button");
-        player.setAttribute("tabindex", "0");
-        player.setAttribute("aria-label", `Play video: ${item.title || "Video"}`);
-
-        const thumb = document.createElement("img");
-        thumb.className = "video-thumbnail";
-        thumb.alt = item.title || "Video thumbnail";
-        thumb.loading = "lazy";
-        thumb.src = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-        thumb.onerror = function () {
-          this.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-        };
-
-        const overlay = document.createElement("div");
-        overlay.className = "video-overlay";
-        overlay.innerHTML = `
-          <div class="play-button" aria-hidden="true">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        `;
-
-        player.appendChild(thumb);
-        player.appendChild(overlay);
-
-        const loadPlayer = () => {
-          if (player.classList.contains("playing")) return;
-          const iframe = document.createElement("iframe");
-          iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-          iframe.title = item.title || "YouTube video";
-          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          iframe.allowFullscreen = true;
-          iframe.loading = "lazy";
-          iframe.referrerPolicy = "strict-origin-when-cross-origin";
-          player.innerHTML = "";
-          player.appendChild(iframe);
-          player.classList.add("playing");
-          player.removeAttribute("role");
-          player.removeAttribute("tabindex");
-          player.removeAttribute("aria-label");
-        };
-
-        player.addEventListener("click", loadPlayer);
-        player.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            loadPlayer();
-          }
-        });
-
-        const body = document.createElement("div");
-        body.className = "video-card-body";
-
-        if (item.title) {
-          const h3 = document.createElement("h3");
-          h3.textContent = item.title;
-          body.appendChild(h3);
-        }
-
-        // Meta: views + date
-        const meta = document.createElement("div");
-        meta.className = "video-meta";
-        const viewsStr = formatViews(item.views);
-        const dateStr = formatDate(item.date || item.publishedAt);
-        if (viewsStr) {
-          const span = document.createElement("span");
-          span.textContent = viewsStr + " views";
-          meta.appendChild(span);
-        }
-        if (dateStr) {
-          const span = document.createElement("span");
-          span.textContent = dateStr;
-          meta.appendChild(span);
-        }
-        if (meta.children.length) body.appendChild(meta);
-
-        if (item.description) {
-          const p = document.createElement("p");
-          p.textContent = item.description;
-          body.appendChild(p);
-        }
-
-        const link = document.createElement("a");
-        link.href = `https://www.youtube.com/watch?v=${id}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "btn btn-outline btn-sm";
-        link.textContent = "Watch on YouTube";
-        body.appendChild(link);
-
-        card.appendChild(player);
-        card.appendChild(body);
-        grid.appendChild(card);
-      });
-
-      // Re-apply fade-in observer for new cards
+      // Re-observe fade-in for new cards
       setupFadeIn();
     }
 
-    // Search + Load More handlers
-    document.getElementById("videoSearch")?.addEventListener("input", (e) => {
-      currentVideoSearch = e.target.value;
-      videosVisibleCount = 6;
+    // Search & Load more listeners (attached once)
+    document.getElementById("videosSearch")?.addEventListener("input", (e) => {
+      ytSearchQuery = e.target.value.trim();
+      ytDisplayCount = YT_PAGE_SIZE;
       renderVideos();
     });
-
-    document.getElementById("loadMoreBtn")?.addEventListener("click", () => {
-      videosVisibleCount += 6;
+    document.getElementById("videosLoadMore")?.addEventListener("click", () => {
+      ytDisplayCount += YT_PAGE_SIZE;
       renderVideos();
     });
 
@@ -1833,87 +2086,44 @@
     menuBtn?.addEventListener("click", () => navLinks?.classList.toggle("open"));
     navLinks?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-    // Contact form → Supabase Edge Function → Resend → Gmail
-    document.getElementById("contactForm")?.addEventListener("submit", async (e) => {
+    // Contact form → Firestore (Cloud Function emails Gmail)
+    let contactSubmitting = false;
+    document.getElementById("contactForm")?.addEventListener("submit", async e => {
       e.preventDefault();
+      if (contactSubmitting) return;
       const form = e.target;
       const status = document.getElementById("formStatus");
-      const submitBtn = form.querySelector('button[type="submit"]');
-
+      const btn = form.querySelector('button[type="submit"]');
       const name = form.name.value.trim();
       const email = form.email.value.trim();
       const subject = form.subject.value.trim();
       const message = form.message.value.trim();
-
-      // Client-side validation
       if (!name || !email || !message) {
-        if (status) {
-          status.style.color = "var(--danger)";
-          status.textContent = "Please fill in name, email and message.";
-        }
+        if (status) status.textContent = "Please fill in name, email, and message.";
         return;
       }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        if (status) {
-          status.style.color = "var(--danger)";
-          status.textContent = "Please enter a valid email address.";
-        }
-        return;
-      }
-
-      // Prevent double submission
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
-      }
-      if (status) {
-        status.style.color = "var(--text-muted)";
-        status.textContent = "Sending your message…";
-      }
-
+      contactSubmitting = true;
+      if (btn) btn.disabled = true;
+      if (status) status.textContent = "Sending…";
       try {
-        // Call Supabase Edge Function
-        const { data, error } = await supabase.functions.invoke("send-contact-email", {
-          body: { name, email, subject, message }
+        if (!MESSAGES_COL) throw new Error("Firebase is not configured yet.");
+        await MESSAGES_COL.add({
+          name,
+          email,
+          subject: subject || "(no subject)",
+          message,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          date: new Date().toISOString(),
+          emailed: false
         });
-
-        if (error) {
-          throw new Error(error.message || "Failed to send message");
-        }
-
-        // Also keep a local copy for the admin Messages panel
-        try {
-          const payload = {
-            name,
-            email,
-            subject,
-            message,
-            date: new Date().toISOString()
-          };
-          const existing = JSON.parse(localStorage.getItem("sibgathullah_messages") || "[]");
-          existing.push(payload);
-          localStorage.setItem("sibgathullah_messages", JSON.stringify(existing));
-        } catch (err) {}
-
-        // Success
-        if (status) {
-          status.style.color = "var(--success)";
-          status.textContent = "Message sent successfully! I will get back to you soon.";
-        }
+        if (status) status.textContent = "Message sent successfully!";
         form.reset();
       } catch (err) {
-        console.error("Contact form error:", err);
-        if (status) {
-          status.style.color = "var(--danger)";
-          status.textContent = "Sorry, something went wrong. Please try again later or email me directly.";
-        }
+        console.error(err);
+        if (status) status.textContent = "Failed to send. Please try again later.";
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send Message";
-        }
+        contactSubmitting = false;
+        if (btn) btn.disabled = false;
       }
     });
 
@@ -1931,22 +2141,46 @@
       populateAll();
     }
 
-    if (sessionStorage.getItem(AUTH_KEY) === "1") showDashboard();
+    function showLogin() {
+      loginWrap.style.display = "grid";
+      dashboard.classList.remove("active");
+    }
 
-    loginForm?.addEventListener("submit", e => {
+    // Keep admin session via Firebase Auth
+    if (auth) {
+      auth.onAuthStateChanged(user => {
+        if (isAdminUser(user)) showDashboard();
+        else {
+          if (user) auth.signOut().catch(console.error);
+          if (adminView.style.display === "block") showLogin();
+        }
+      });
+    }
+
+    loginForm?.addEventListener("submit", async e => {
       e.preventDefault();
-      if (document.getElementById("password").value === getPass()) {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        loginError.hidden = true;
+      const email = document.getElementById("adminEmail")?.value?.trim();
+      const password = document.getElementById("password").value;
+      loginError.hidden = true;
+      try {
+        if (!auth) throw new Error("Firebase is not configured. Add your Firebase Web App settings first.");
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        if (!isAdminUser(credential.user)) {
+          await auth.signOut();
+          throw new Error("This account is not on the website admin allowlist. Check ADMIN_EMAILS in index.html.");
+        }
         showDashboard();
-      } else {
+      } catch (err) {
+        loginError.textContent = err.code === "auth/invalid-credential" || err.code === "auth/wrong-password"
+          ? "Incorrect email or password."
+          : (err.message || "Sign in failed.");
         loginError.hidden = false;
       }
     });
 
-    document.getElementById("logout")?.addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      location.reload();
+    document.getElementById("logout")?.addEventListener("click", async () => {
+      if (auth) await auth.signOut();
+      showLogin();
     });
 
     // Sidebar panels
@@ -2019,7 +2253,11 @@
       const vid = data.video || {};
       field("vid-sectionTitle", vid.sectionTitle);
       field("vid-sectionIntro", vid.sectionIntro);
+      field("vid-channelId", vid.channelId);
+      field("vid-apiKey", "");
+      updateYtStatusUI();
       renderVideosAdmin();
+      renderManualVideosAdmin();
 
       const a = data.about || {};
       field("a-intro", a.intro);
@@ -2198,153 +2436,145 @@
     });
 
     // ---- Videos Admin ----
-    function renderVideosAdmin() {
-      if (!data.video) data.video = { sectionTitle: "", sectionIntro: "", items: [] };
+    function ensureVideoData() {
+      if (!data.video) data.video = {};
       if (!Array.isArray(data.video.items)) data.video.items = [];
+      if (!Array.isArray(data.video.manualItems)) data.video.manualItems = [];
+      if (!data.video.preferences || typeof data.video.preferences !== "object") data.video.preferences = {};
+    }
 
+    function updateYtStatusUI() {
+      const countEl = document.getElementById("ytVideoCount");
+      const statusEl = document.getElementById("ytSyncStatus");
+      ensureVideoData();
+      const n = data.video.items.length;
+      const last = data.video.lastSynced;
+      if (countEl) {
+        countEl.textContent = n
+          ? `${n} video${n !== 1 ? "s" : ""} fetched${last ? " · Last synced " + new Date(last).toLocaleString() : ""}`
+          : "No videos fetched yet. Enter Channel ID + API Key and click Sync Now.";
+      }
+      if (statusEl && !statusEl.dataset.busy) statusEl.textContent = "";
+    }
+
+    function renderVideosAdmin() {
+      ensureVideoData();
       const container = document.getElementById("videoList");
       if (!container) return;
       container.innerHTML = "";
 
-      data.video.items.forEach((item, index) => {
+      const items = data.video.items;
+      const prefs = data.video.preferences;
+
+      if (items.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem">No fetched videos yet.</p>`;
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const pref = prefs[item.id] || {};
         const card = document.createElement("div");
         card.className = "admin-card";
-
-        const header = document.createElement("div");
-        header.className = "card-header";
-        header.innerHTML = `<strong>Video ${index + 1}</strong>`;
-        const del = document.createElement("button");
-        del.className = "btn btn-sm btn-danger";
-        del.textContent = "Remove";
-        del.onclick = () => {
-          data.video.items.splice(index, 1);
-          renderVideosAdmin();
-        };
-        header.appendChild(del);
-        card.appendChild(header);
-
-        // URL / ID
-        const urlField = document.createElement("div");
-        urlField.className = "field";
-        urlField.innerHTML = `<label>YouTube URL or Video ID</label>`;
-        const urlInput = document.createElement("input");
-        urlInput.value = item.id || item.url || "";
-        urlInput.placeholder = "https://youtu.be/xxxxx  or  just the ID";
-        urlInput.addEventListener("input", () => {
-          data.video.items[index].id = urlInput.value.trim();
+        card.innerHTML = `
+          <div class="card-header">
+            <strong style="font-size:0.9rem;line-height:1.3">${item.title || item.id}</strong>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;font-size:0.85rem;color:var(--text-muted)">
+            <span>${formatViewCount(item.viewCount)} views</span>
+            <span>${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString() : ""}</span>
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;color:var(--text)">
+              <input type="checkbox" data-pref="hidden" data-id="${item.id}" ${pref.hidden ? "checked" : ""}>
+              Hide
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;color:var(--text)">
+              <input type="checkbox" data-pref="featured" data-id="${item.id}" ${pref.featured ? "checked" : ""}>
+              Featured
+            </label>
+          </div>
+        `;
+        card.querySelectorAll("input[type=checkbox]").forEach(cb => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.id;
+            const key = cb.dataset.pref;
+            if (!data.video.preferences[id]) data.video.preferences[id] = {};
+            data.video.preferences[id][key] = cb.checked;
+          });
         });
-        urlInput.addEventListener("blur", () => {
-          // Auto-clean to pure ID if possible
-          const cleaned = extractYoutubeId(urlInput.value);
-          if (cleaned) {
-            data.video.items[index].id = cleaned;
-            urlInput.value = cleaned;
-          }
-        });
-        urlField.appendChild(urlInput);
-        card.appendChild(urlField);
-
-        // Title
-        const titleField = document.createElement("div");
-        titleField.className = "field";
-        titleField.innerHTML = `<label>Video title</label>`;
-        const titleInput = document.createElement("input");
-        titleInput.value = item.title || "";
-        titleInput.addEventListener("input", () => {
-          data.video.items[index].title = titleInput.value;
-        });
-        titleField.appendChild(titleInput);
-        card.appendChild(titleField);
-
-        // Description
-        const descField = document.createElement("div");
-        descField.className = "field";
-        descField.innerHTML = `<label>Short description</label>`;
-        const descInput = document.createElement("textarea");
-        descInput.value = item.description || "";
-        descInput.style.minHeight = "70px";
-        descInput.addEventListener("input", () => {
-          data.video.items[index].description = descInput.value;
-        });
-        descField.appendChild(descInput);
-        card.appendChild(descField);
-
-        // Date + Views
-        const metaGrid = document.createElement("div");
-        metaGrid.className = "grid-2-admin";
-
-        const dateField = document.createElement("div");
-        dateField.className = "field";
-        dateField.innerHTML = `<label>Published date (optional)</label>`;
-        const dateInput = document.createElement("input");
-        dateInput.type = "date";
-        dateInput.value = item.date || "";
-        dateInput.addEventListener("input", () => {
-          data.video.items[index].date = dateInput.value;
-        });
-        dateField.appendChild(dateInput);
-        metaGrid.appendChild(dateField);
-
-        const viewsField = document.createElement("div");
-        viewsField.className = "field";
-        viewsField.innerHTML = `<label>View count (optional)</label>`;
-        const viewsInput = document.createElement("input");
-        viewsInput.type = "text";
-        viewsInput.placeholder = "e.g. 12500 or 12.5K";
-        viewsInput.value = item.views || "";
-        viewsInput.addEventListener("input", () => {
-          data.video.items[index].views = viewsInput.value;
-        });
-        viewsField.appendChild(viewsInput);
-        metaGrid.appendChild(viewsField);
-        card.appendChild(metaGrid);
-
-        // Featured + Hidden checkboxes
-        const checks = document.createElement("div");
-        checks.style.cssText = "display:flex;gap:1.5rem;margin-top:0.5rem;flex-wrap:wrap";
-
-        const featLabel = document.createElement("label");
-        featLabel.style.cssText = "display:flex;align-items:center;gap:0.4rem;font-size:0.9rem;cursor:pointer";
-        const featCheck = document.createElement("input");
-        featCheck.type = "checkbox";
-        featCheck.checked = !!item.featured;
-        featCheck.addEventListener("change", () => {
-          data.video.items[index].featured = featCheck.checked;
-        });
-        featLabel.appendChild(featCheck);
-        featLabel.appendChild(document.createTextNode(" Featured (show first)"));
-        checks.appendChild(featLabel);
-
-        const hideLabel = document.createElement("label");
-        hideLabel.style.cssText = "display:flex;align-items:center;gap:0.4rem;font-size:0.9rem;cursor:pointer";
-        const hideCheck = document.createElement("input");
-        hideCheck.type = "checkbox";
-        hideCheck.checked = !!item.hidden;
-        hideCheck.addEventListener("change", () => {
-          data.video.items[index].hidden = hideCheck.checked;
-        });
-        hideLabel.appendChild(hideCheck);
-        hideLabel.appendChild(document.createTextNode(" Hidden (not shown on site)"));
-        checks.appendChild(hideLabel);
-
-        card.appendChild(checks);
         container.appendChild(card);
       });
     }
 
+    function renderManualVideosAdmin() {
+      ensureVideoData();
+      listEditor("manualVideoList", data.video.manualItems, [
+        { key: "id", label: "YouTube URL or Video ID" },
+        { key: "title", label: "Video title" },
+        { key: "description", label: "Short description", type: "textarea" }
+      ], renderManualVideosAdmin);
+    }
     document.getElementById("addVideo")?.addEventListener("click", () => {
-      if (!data.video) data.video = { sectionTitle: "", sectionIntro: "", items: [] };
-      if (!Array.isArray(data.video.items)) data.video.items = [];
-      data.video.items.push({
-        id: "",
-        title: "",
-        description: "",
-        date: "",
-        views: "",
-        featured: false,
-        hidden: false
-      });
+      ensureVideoData();
+      data.video.manualItems.push({ id: "", title: "", description: "" });
+      renderManualVideosAdmin();
+    });
+
+    // Sync Now
+    document.getElementById("ytSyncNow")?.addEventListener("click", async () => {
+      const channelId = val("vid-channelId");
+      const apiKey = val("vid-apiKey");
+      const statusEl = document.getElementById("ytSyncStatus");
+      if (!channelId || !apiKey) {
+        if (statusEl) statusEl.textContent = "Please enter both Channel ID and API Key.";
+        return;
+      }
+      if (statusEl) {
+        statusEl.dataset.busy = "1";
+        statusEl.textContent = "Syncing… this may take a moment.";
+        statusEl.style.color = "var(--text-muted)";
+      }
+      try {
+        const items = await syncYouTubeChannel(channelId, apiKey);
+        ensureVideoData();
+        data.video.channelId = channelId;
+        window.__youtubeApiKeyForCurrentSession = apiKey;
+        data.video.apiKey = "";
+        data.video.items = items;
+        data.video.lastSynced = new Date().toISOString();
+        // Preserve existing preferences for known IDs
+        renderVideosAdmin();
+        updateYtStatusUI();
+        if (statusEl) {
+          statusEl.textContent = `Synced ${items.length} videos successfully. Click “Save all changes”.`;
+          statusEl.style.color = "var(--success)";
+          delete statusEl.dataset.busy;
+        }
+      } catch (err) {
+        console.error(err);
+        if (statusEl) {
+          statusEl.textContent = err.message || "Sync failed.";
+          statusEl.style.color = "var(--danger)";
+          delete statusEl.dataset.busy;
+        }
+      }
+    });
+
+    document.getElementById("ytDisconnect")?.addEventListener("click", () => {
+      if (!confirm("Disconnect channel and clear fetched videos? Manual videos and preferences will be kept.")) return;
+      ensureVideoData();
+      data.video.channelId = "";
+      window.__youtubeApiKeyForCurrentSession = "";
+      data.video.apiKey = "";
+      data.video.items = [];
+      data.video.lastSynced = null;
+      field("vid-channelId", "");
+      field("vid-apiKey", "");
       renderVideosAdmin();
+      updateYtStatusUI();
+      const statusEl = document.getElementById("ytSyncStatus");
+      if (statusEl) {
+        statusEl.textContent = "Disconnected.";
+        statusEl.style.color = "var(--text-muted)";
+      }
     });
 
     function renderGalleryAdmin() {
@@ -2361,27 +2591,43 @@
       renderGalleryAdmin();
     });
 
-    function renderMessages() {
+    async function renderMessages() {
       const list = document.getElementById("msgList");
       if (!list) return;
-      let msgs = [];
-      try { msgs = JSON.parse(localStorage.getItem("sibgathullah_messages") || "[]"); } catch (e) {}
-      list.innerHTML = "";
-      if (!msgs.length) {
-        list.innerHTML = "<li class='meta'>No messages yet.</li>";
-        return;
+      list.innerHTML = "<li class='meta'>Loading…</li>";
+      try {
+        if (!MESSAGES_COL) throw new Error("Firebase is not configured.");
+        const snap = await MESSAGES_COL.orderBy("date", "desc").limit(100).get();
+        list.innerHTML = "";
+        if (snap.empty) {
+          list.innerHTML = "<li class='meta'>No messages yet.</li>";
+          return;
+        }
+        snap.forEach(docSnap => {
+          const m = docSnap.data();
+          const li = document.createElement("li");
+          li.dataset.id = docSnap.id;
+          li.innerHTML = `<div class="meta">${m.date || ""} · ${m.email || ""}</div>
+            <strong>${m.name || ""}</strong> — ${m.subject || "(no subject)"}<br/>
+            <span style="color:var(--text-muted)">${m.message || ""}</span>`;
+          list.appendChild(li);
+        });
+      } catch (e) {
+        list.innerHTML = "<li class='meta'>Could not load messages (sign in as admin).</li>";
       }
-      msgs.slice().reverse().forEach(m => {
-        const li = document.createElement("li");
-        li.innerHTML = `<div class="meta">${m.date || ""} · ${m.email || ""}</div>
-          <strong>${m.name || ""}</strong> — ${m.subject || "(no subject)"}<br/>
-          <span style="color:var(--text-muted)">${m.message || ""}</span>`;
-        list.appendChild(li);
-      });
     }
-    document.getElementById("clearMsgs")?.addEventListener("click", () => {
-      localStorage.removeItem("sibgathullah_messages");
-      renderMessages();
+    document.getElementById("clearMsgs")?.addEventListener("click", async () => {
+      if (!confirm("Delete all contact messages from the database?")) return;
+      try {
+        if (!MESSAGES_COL || !db) throw new Error("Firebase is not configured.");
+        const snap = await MESSAGES_COL.get();
+        const batch = db.batch();
+        snap.forEach(d => batch.delete(d.ref));
+        await batch.commit();
+        renderMessages();
+      } catch (e) {
+        alert("Failed to clear messages: " + e.message);
+      }
     });
 
     function collectFromForms() {
@@ -2399,10 +2645,16 @@
         joinedYear: val("p-joinedYear"),
         location: (data.personal && data.personal.location) || ""
       };
+      ensureVideoData();
       data.video = {
         sectionTitle: val("vid-sectionTitle"),
         sectionIntro: val("vid-sectionIntro"),
-        items: (data.video && Array.isArray(data.video.items)) ? data.video.items : []
+        channelId: val("vid-channelId"),
+        apiKey: "",
+        lastSynced: data.video.lastSynced || null,
+        items: Array.isArray(data.video.items) ? data.video.items : [],
+        manualItems: Array.isArray(data.video.manualItems) ? data.video.manualItems : [],
+        preferences: data.video.preferences || {}
       };
       data.about = {
         intro: val("a-intro"),
@@ -2424,13 +2676,32 @@
       };
     }
 
-    document.getElementById("saveAll")?.addEventListener("click", () => {
+    document.getElementById("saveAll")?.addEventListener("click", async () => {
       collectFromForms();
-      saveData(data);
       const status = document.getElementById("saveStatus");
+      const btn = document.getElementById("saveAll");
+      if (btn) btn.disabled = true;
       if (status) {
         status.hidden = false;
-        setTimeout(() => { status.hidden = true; }, 4000);
+        status.className = "success";
+        status.textContent = "Saving to cloud…";
+      }
+      try {
+        if (!auth || !isAdminUser(auth.currentUser)) throw new Error("You must sign in with the configured admin account to save.");
+        await saveSiteData(data);
+        if (status) {
+          status.textContent = "Saved successfully. Changes are live on all devices.";
+          setTimeout(() => { status.hidden = true; }, 4000);
+        }
+      } catch (e) {
+        console.error(e);
+        if (status) {
+          status.className = "error";
+          status.textContent = "Save failed: " + (e.message || "unknown error");
+          status.hidden = false;
+        }
+      } finally {
+        if (btn) btn.disabled = false;
       }
     });
 
@@ -2443,7 +2714,7 @@
       a.click();
     });
 
-    document.getElementById("setPass")?.addEventListener("click", () => {
+    document.getElementById("setPass")?.addEventListener("click", async () => {
       const p1 = document.getElementById("newPass").value;
       const p2 = document.getElementById("newPass2").value;
       const err = document.getElementById("passError");
@@ -2460,16 +2731,31 @@
         err.hidden = false;
         return;
       }
-      localStorage.setItem(PASS_KEY, p1);
-      ok.hidden = false;
-      document.getElementById("newPass").value = "";
-      document.getElementById("newPass2").value = "";
+      try {
+        if (!auth || !isAdminUser(auth.currentUser)) throw new Error("Not signed in with an authorized admin account.");
+        await auth.currentUser.updatePassword(p1);
+        ok.hidden = false;
+        document.getElementById("newPass").value = "";
+        document.getElementById("newPass2").value = "";
+      } catch (e) {
+        err.textContent = e.message || "Could not update password. Re-sign in and try again.";
+        err.hidden = false;
+      }
     });
 
     // ============================================================
-    // INIT
+    // INIT — load permanent content from Firestore
     // ============================================================
-    renderAllSite();
+    (async function init() {
+      try {
+        data = await loadSiteData();
+        renderAllSite();
+      } catch (error) {
+        console.error("Website initialization error:", error);
+        showConnectionNotice("The page could not finish initializing. Open browser Developer Tools → Console to see the error.");
+        renderAllSite();
+      }
+    })();
   </script>
-
-<script></script></body></html>
+</body>
+</html>
