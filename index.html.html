@@ -264,6 +264,11 @@
     .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
     .form-group textarea { min-height: 140px; resize: vertical; }
     .form-status { font-size: 0.85rem; color: var(--gold); min-height: 1.2em; }
+    .contact-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+    .message-actions { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.85rem; }
+    .message-badge { display:inline-block; border-radius:999px; padding:0.15rem 0.55rem; font-size:0.72rem; font-weight:600; margin-left:0.35rem; background:var(--bg-muted); color:var(--text-secondary); }
+    .message-badge.unread { background:rgba(212,175,55,.16); color:var(--gold); }
+    .message-body { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text-secondary); margin-top:0.5rem; }
 
     .footer { padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center; }
     .footer p { font-size: 0.85rem; color: var(--text-muted); }
@@ -851,6 +856,11 @@
               <div class="contact-links" id="contactLinks"></div>
             </div>
             <form class="contact-form card fade-in" id="contactForm">
+              <!-- Spam trap: real visitors should leave this field empty. -->
+              <div class="contact-honeypot" aria-hidden="true">
+                <label for="contactWebsite">Leave this field empty</label>
+                <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off">
+              </div>
               <div class="form-group">
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" required="" placeholder="Your name">
@@ -1116,7 +1126,7 @@
           <!-- MESSAGES -->
           <div class="panel" id="panel-messages">
             <h2>Contact form messages</h2>
-            <p class="desc">Messages submitted via the site contact form (stored in this browser).</p>
+            <p class="desc">Messages submitted through your contact form. Messages are stored in Firebase; email delivery status is shown below.</p>
             <ul class="msg-list" id="msgList"></ul>
             <button class="btn btn-sm btn-outline" id="clearMsgs">Clear all messages</button>
           </div>
@@ -1141,6 +1151,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <!-- EmailJS browser SDK: public key is intended for client-side use. -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <script>
     // ============================================================
@@ -1162,6 +1174,24 @@
     // Add the exact email address of the Firebase Auth account that should administer this site.
     // ALSO enforce admin-only access in Firestore Security Rules (instructions supplied separately).
   const ADMIN_EMAILS = ["sibgathullah1261@gmail.com"];
+
+    // EmailJS configuration for contact-form notifications.
+    // The EmailJS public key is designed to be used in browser code.
+    const EMAILJS_CONFIG = {
+      serviceID: "service_76s7tc6",
+      templateID: "template_bs1i66g",
+      publicKey: "_9hYqrw0Soidp0JYL",
+      recipient: "1261muhammad@gmail.com"
+    };
+    let emailJsReady = false;
+    try {
+      if (window.emailjs) {
+        emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        emailJsReady = true;
+      }
+    } catch (error) {
+      console.warn("EmailJS initialization failed:", error);
+    }
 
 const firebaseConfigured = !!(
   window.firebase &&
@@ -2106,41 +2136,88 @@ if (firebaseConfigured) {
     menuBtn?.addEventListener("click", () => navLinks?.classList.toggle("open"));
     navLinks?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-    // Contact form → Firestore (Cloud Function emails Gmail)
+    // Contact form → save in Firestore, then send an EmailJS notification.
+    // The Firestore write happens first so the message is retained even if email delivery fails.
     let contactSubmitting = false;
     document.getElementById("contactForm")?.addEventListener("submit", async e => {
       e.preventDefault();
       if (contactSubmitting) return;
-      const form = e.target;
+      const form = e.currentTarget;
       const status = document.getElementById("formStatus");
       const btn = form.querySelector('button[type="submit"]');
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const subject = form.subject.value.trim();
-      const message = form.message.value.trim();
-      if (!name || !email || !message) {
-        if (status) status.textContent = "Please fill in name, email, and message.";
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const subject = form.elements.subject.value.trim() || "(no subject)";
+      const message = form.elements.message.value.trim();
+      const honeypot = form.elements.website?.value?.trim();
+
+      // Quietly ignore automated submissions caught by the honeypot.
+      if (honeypot) {
+        if (status) status.textContent = "Thank you. Your message has been received.";
+        form.reset();
         return;
       }
+      if (!name || !email || !message) {
+        if (status) status.textContent = "Please fill in your name, email, and message.";
+        return;
+      }
+      if (name.length > 120 || email.length > 254 || subject.length > 180 || message.length > 5000) {
+        if (status) status.textContent = "Please shorten your message and try again.";
+        return;
+      }
+
       contactSubmitting = true;
       if (btn) btn.disabled = true;
-      if (status) status.textContent = "Sending…";
+      if (status) status.textContent = "Saving your message…";
+      let messageRef = null;
       try {
-        if (!MESSAGES_COL) throw new Error("Firebase is not configured yet.");
-        await MESSAGES_COL.add({
+        if (!MESSAGES_COL) throw new Error("The contact service is not configured. Please try again later.");
+        const submittedAt = new Date();
+        messageRef = await MESSAGES_COL.add({
           name,
           email,
-          subject: subject || "(no subject)",
+          subject,
           message,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          date: new Date().toISOString(),
-          emailed: false
+          date: submittedAt.toISOString(),
+          emailed: false,
+          emailError: "",
+          read: false
         });
-        if (status) status.textContent = "Message sent successfully!";
+
+        if (status) status.textContent = "Message saved. Sending email notification…";
+        if (!emailJsReady || !window.emailjs) {
+          throw new Error("Email notification service is unavailable. Your message is safely saved.");
+        }
+
+        await emailjs.send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, {
+          name,
+          email,
+          subject,
+          message,
+          time: submittedAt.toLocaleString(),
+          to_email: EMAILJS_CONFIG.recipient
+        });
+
+        // This update changes only delivery metadata; Firestore rules below restrict this public update.
+        await messageRef.update({ emailed: true, emailError: "" }).catch(err => {
+          console.warn("Email was sent, but its status could not be updated in Firestore:", err);
+        });
+        if (status) status.textContent = "Thank you! Your message was sent and an email notification was delivered.";
         form.reset();
       } catch (err) {
-        console.error(err);
-        if (status) status.textContent = "Failed to send. Please try again later.";
+        console.error("Contact submission/email error:", err);
+        if (messageRef) {
+          await messageRef.update({ emailed: false, emailError: String(err.message || "Email delivery failed").slice(0, 300) }).catch(updateErr => {
+            console.warn("Could not save email delivery error status:", updateErr);
+          });
+          if (status) {
+            status.textContent = "Your message has been saved, but the email notification could not be sent. You can still find it in the Admin Inbox.";
+            form.reset();
+          }
+        } else if (status) {
+          status.textContent = err.message || "Your message could not be saved. Please try again later.";
+        }
       } finally {
         contactSubmitting = false;
         if (btn) btn.disabled = false;
@@ -2641,26 +2718,85 @@ if (firebaseConfigured) {
     async function renderMessages() {
       const list = document.getElementById("msgList");
       if (!list) return;
-      list.innerHTML = "<li class='meta'>Loading…</li>";
+      list.replaceChildren();
+      const loading = document.createElement("li");
+      loading.className = "meta";
+      loading.textContent = "Loading messages…";
+      list.appendChild(loading);
       try {
         if (!MESSAGES_COL) throw new Error("Firebase is not configured.");
         const snap = await MESSAGES_COL.orderBy("date", "desc").limit(100).get();
-        list.innerHTML = "";
+        list.replaceChildren();
         if (snap.empty) {
-          list.innerHTML = "<li class='meta'>No messages yet.</li>";
+          const empty = document.createElement("li");
+          empty.className = "meta";
+          empty.textContent = "No messages yet.";
+          list.appendChild(empty);
           return;
         }
         snap.forEach(docSnap => {
-          const m = docSnap.data();
+          const m = docSnap.data() || {};
           const li = document.createElement("li");
-          li.dataset.id = docSnap.id;
-          li.innerHTML = `<div class="meta">${m.date || ""} · ${m.email || ""}</div>
-            <strong>${m.name || ""}</strong> — ${m.subject || "(no subject)"}<br/>
-            <span style="color:var(--text-muted)">${m.message || ""}</span>`;
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          const dateText = m.date ? new Date(m.date).toLocaleString() : "Date unavailable";
+          meta.textContent = `${dateText} · ${m.email || "No email supplied"}`;
+
+          const heading = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = m.name || "Unknown sender";
+          const subject = document.createElement("span");
+          subject.textContent = ` — ${m.subject || "(no subject)"}`;
+          const readBadge = document.createElement("span");
+          readBadge.className = "message-badge" + (m.read ? "" : " unread");
+          readBadge.textContent = m.read ? "Read" : "Unread";
+          heading.append(name, subject, readBadge);
+
+          const body = document.createElement("p");
+          body.className = "message-body";
+          body.textContent = m.message || "(empty message)";
+
+          const delivery = document.createElement("div");
+          delivery.className = "meta";
+          delivery.style.marginTop = ".6rem";
+          delivery.textContent = m.emailed ? "Email notification: sent" : `Email notification: not sent${m.emailError ? " — " + m.emailError : ""}`;
+
+          const actions = document.createElement("div");
+          actions.className = "message-actions";
+          const reply = document.createElement("a");
+          reply.className = "btn btn-sm btn-outline";
+          reply.href = `mailto:${encodeURIComponent(m.email || "")}?subject=${encodeURIComponent("Re: " + (m.subject || "Your message"))}`;
+          reply.textContent = "Reply by email";
+          const toggle = document.createElement("button");
+          toggle.className = "btn btn-sm btn-outline";
+          toggle.type = "button";
+          toggle.textContent = m.read ? "Mark unread" : "Mark read";
+          toggle.addEventListener("click", async () => {
+            toggle.disabled = true;
+            try { await docSnap.ref.update({ read: !m.read }); await renderMessages(); }
+            catch (err) { alert("Could not update message: " + err.message); toggle.disabled = false; }
+          });
+          const remove = document.createElement("button");
+          remove.className = "btn btn-sm btn-danger";
+          remove.type = "button";
+          remove.textContent = "Delete";
+          remove.addEventListener("click", async () => {
+            if (!confirm("Delete this message permanently?")) return;
+            remove.disabled = true;
+            try { await docSnap.ref.delete(); await renderMessages(); }
+            catch (err) { alert("Could not delete message: " + err.message); remove.disabled = false; }
+          });
+          actions.append(reply, toggle, remove);
+          li.append(meta, heading, body, delivery, actions);
           list.appendChild(li);
         });
       } catch (e) {
-        list.innerHTML = "<li class='meta'>Could not load messages (sign in as admin).</li>";
+        console.error("Could not load admin messages:", e);
+        list.replaceChildren();
+        const error = document.createElement("li");
+        error.className = "meta";
+        error.textContent = "Could not load messages. Make sure you are signed in as the authorized admin and Firestore rules allow admin reads.";
+        list.appendChild(error);
       }
     }
     document.getElementById("clearMsgs")?.addEventListener("click", async () => {
