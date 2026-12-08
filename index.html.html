@@ -560,6 +560,28 @@
     .fade-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+    /* ===================== DOCUMENTS ===================== */
+    .doc-card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .doc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--gold) 40%, var(--border)); }
+    .doc-card.featured { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+    .doc-thumb {
+      width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--bg-muted);
+      display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.85rem;
+    }
+    .doc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .doc-card-body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; gap: 0.4rem; }
+    .doc-card-body h3 { font-size: 0.98rem; line-height: 1.35; margin: 0; }
+    .doc-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.4rem 0.85rem; }
+    .doc-desc { font-size: 0.88rem; color: var(--text-secondary); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+    #docViewerModal:not(.hidden) { display: flex !important; }
+    #docViewerBody iframe, #docViewerBody img { max-width: 100%; max-height: 70vh; }
+    #docViewerBody img { transform-origin: center; transition: transform 0.2s ease; }
+
     /* ===================== PRODUCTIVITY ===================== */
     .prod-section { padding: 5.5rem 0; }
     .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
@@ -676,6 +698,7 @@
           <a href="#vision">Vision</a>
           <a href="#productivity">My Plans &amp; Productivity</a>
           <a href="#gallery">Gallery</a>
+          <a href="#documents">Documents</a>
           <a href="#contact">Contact</a>
         </nav>
         <div class="nav-actions">
@@ -900,6 +923,61 @@
         </div>
       </section>
 
+      <!-- ===================== DOCUMENTS (PUBLIC) ===================== -->
+      <section id="documents" style="background: var(--bg-muted)">
+        <div class="container">
+          <div class="section-header fade-in">
+            <span class="section-label">Resources</span>
+            <h2>Documents</h2>
+            <p>Published documents, certificates, academic papers and more. Only approved public documents are shown here.</p>
+          </div>
+
+          <div class="videos-toolbar fade-in" id="docsToolbar">
+            <div class="videos-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="docsSearch" placeholder="Search documents by title…" autocomplete="off">
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+              <select id="docsCategoryFilter" style="padding:0.55rem 0.9rem;border-radius:999px;border:1.5px solid var(--border);background:var(--bg-elevated);color:var(--text);font:inherit;font-size:0.85rem">
+                <option value="">All categories</option>
+              </select>
+              <select id="docsSort" style="padding:0.55rem 0.9rem;border-radius:999px;border:1.5px solid var(--border);background:var(--bg-elevated);color:var(--text);font:inherit;font-size:0.85rem">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+              <div class="videos-meta" id="docsMeta"></div>
+            </div>
+          </div>
+
+          <div class="videos-grid fade-in" id="docsGrid">
+            <div class="videos-loading">Loading documents…</div>
+          </div>
+
+          <div class="videos-load-more" id="docsLoadMoreWrap" style="display:none">
+            <button class="btn btn-outline" id="docsLoadMore">Load more documents</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Document Viewer Modal -->
+      <div id="docViewerModal" class="hidden" style="position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:1rem">
+        <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);width:min(960px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);border:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.25rem;border-bottom:1px solid var(--border);gap:1rem;flex-wrap:wrap">
+            <h3 id="docViewerTitle" style="font-size:1.05rem;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></h3>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+              <button class="btn btn-sm btn-outline" id="docViewerZoomOut" type="button">−</button>
+              <button class="btn btn-sm btn-outline" id="docViewerZoomIn" type="button">+</button>
+              <button class="btn btn-sm btn-outline" id="docViewerFullscreen" type="button">Fullscreen</button>
+              <a class="btn btn-sm btn-primary" id="docViewerDownload" href="#" download target="_blank" rel="noopener" style="display:none">Download</a>
+              <button class="btn btn-sm btn-outline" id="docViewerClose" type="button">Close</button>
+            </div>
+          </div>
+          <div id="docViewerBody" style="flex:1;overflow:auto;min-height:50vh;background:#111;display:flex;align-items:center;justify-content:center;padding:1rem">
+            <!-- content injected -->
+          </div>
+        </div>
+      </div>
+
       <section id="contact">
         <div class="container">
           <div class="section-header fade-in">
@@ -999,6 +1077,7 @@
           <button data-panel="social">Social links</button>
           <button data-panel="messages">Messages</button>
           <button data-panel="password">Password</button>
+          <button data-panel="documents">Manage Documents</button>
           <div class="prod-sidebar-group">
             <div class="prod-sidebar-group-title">Productivity</div>
             <button data-panel="prod-overview">Overview</button>
@@ -1355,6 +1434,94 @@
             <h2>Archived Projects</h2>
             <div id="archivedProjectsList"></div>
           </div>
+
+          <!-- ===================== MANAGE DOCUMENTS ===================== -->
+          <div class="panel" id="panel-documents">
+            <div class="prod-admin-header">
+              <div>
+                <h2>Manage Documents</h2>
+                <p class="desc" style="margin:0">Upload, organise, publish and control documents. New uploads are <strong>private by default</strong>.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="docAddNewBtn" type="button">+ Upload Document</button>
+            </div>
+
+            <div class="prod-grid" style="margin-bottom:1.5rem" id="docStatsGrid">
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatTotal">0</div><div class="prod-stat-label">Total</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatPublished">0</div><div class="prod-stat-label">Published</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatPrivate">0</div><div class="prod-stat-label">Private</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatIdentity">0</div><div class="prod-stat-label">Identity</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatEdu">0</div><div class="prod-stat-label">Educational</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatBank">0</div><div class="prod-stat-label">Banking</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatCert">0</div><div class="prod-stat-label">Certificates</div></div>
+              <div class="prod-stat-card"><div class="prod-stat-value" id="docStatResearch">0</div><div class="prod-stat-label">Research</div></div>
+            </div>
+
+            <div class="admin-card" id="docFormCard" style="display:none;margin-bottom:1.5rem">
+              <h3 style="font-size:1.05rem;margin-bottom:1rem" id="docFormTitle">Upload New Document</h3>
+              <input type="hidden" id="docEditId">
+              <div class="grid-2-admin">
+                <div class="field"><label>Title *</label><input id="docTitle" placeholder="Document title"></div>
+                <div class="field"><label>Category *</label>
+                  <select id="docCategory"></select>
+                </div>
+              </div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Subcategory</label>
+                  <select id="docSubcategory"></select>
+                </div>
+                <div class="field"><label>Visibility</label>
+                  <select id="docVisibility">
+                    <option value="private">Private (default)</option>
+                    <option value="public">Public</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label>Description</label><textarea id="docDescription" placeholder="Short description shown on the public page"></textarea></div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Upload date</label><input type="date" id="docUploadDate"></div>
+                <div class="field"><label>Expiry date (optional)</label><input type="date" id="docExpiryDate"></div>
+              </div>
+              <div class="grid-2-admin">
+                <div class="field"><label>Document file (PDF, DOC, DOCX, JPG, PNG) *</label>
+                  <input type="file" id="docFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,image/*">
+                  <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.3rem" id="docCurrentFileHint"></p>
+                </div>
+                <div class="field"><label>Thumbnail (optional JPG/PNG)</label>
+                  <input type="file" id="docThumbnail" accept=".jpg,.jpeg,.png,image/*">
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:1rem;margin:0.75rem 0;flex-wrap:wrap">
+                <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.9rem">
+                  <input type="checkbox" id="docFeatured"> Feature this document
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.9rem">
+                  <input type="checkbox" id="docPublished"> Publish (make visible when Public)
+                </label>
+              </div>
+              <p id="docSensitiveWarning" style="display:none;background:rgba(239,68,68,0.12);color:var(--danger);padding:0.75rem 1rem;border-radius:10px;font-size:0.85rem;margin-bottom:0.75rem">
+                ⚠ Sensitive category detected (Identity / Banking). Keep original identity and financial documents <strong>Private</strong>. Only publish redacted copies. Never include full Aadhaar, account numbers, CVV, PIN or OTP in titles or descriptions.
+              </p>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+                <button class="btn btn-primary" id="docSaveBtn" type="button">Save Document</button>
+                <button class="btn btn-outline" id="docCancelBtn" type="button">Cancel</button>
+              </div>
+              <p id="docFormStatus" style="margin-top:0.75rem;font-size:0.85rem;min-height:1.2em"></p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;align-items:center">
+              <input type="search" id="docAdminSearch" placeholder="Search uploaded documents…" style="padding:0.55rem 0.9rem;border-radius:999px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:0.85rem;min-width:220px">
+              <select id="docAdminFilterVis" style="padding:0.55rem 0.9rem;border-radius:999px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:0.85rem">
+                <option value="">All visibility</option>
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+              </select>
+              <select id="docAdminFilterCat" style="padding:0.55rem 0.9rem;border-radius:999px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:0.85rem">
+                <option value="">All categories</option>
+              </select>
+            </div>
+
+            <div id="docAdminList"></div>
+          </div>
         </main>
       </div>
     </div>
@@ -1364,6 +1531,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
   <!-- EmailJS browser SDK: public key is intended for client-side use. -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
@@ -1417,12 +1585,14 @@ const firebaseConfigured = !!(
 
 let auth = null;
 let db = null;
+let storage = null;
 
 if (firebaseConfigured) {
   try {
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     auth = firebase.auth();
     db = firebase.firestore();
+    storage = firebase.storage();
   } catch (error) {
     console.error("Firebase initialization failed:", error);
   }
@@ -2335,6 +2505,7 @@ if (firebaseConfigured) {
       renderGallery();
       renderContact();
       renderVideos();
+      if (typeof renderPublicDocuments === "function") renderPublicDocuments();
       setupFadeIn();
       const yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -2465,6 +2636,8 @@ if (firebaseConfigured) {
           if (status) status.hidden = true;
           // Load productivity admin data (separate collections; does not affect portfolio content)
           if (typeof initAllProductivity === "function") await initAllProductivity();
+          // Load documents admin (separate collection)
+          if (typeof initDocumentsAdmin === "function") await initDocumentsAdmin();
         } catch (error) {
           console.error("Admin content load failed:", error);
           if (status) {
@@ -3559,28 +3732,659 @@ if (firebaseConfigured) {
     }
 
     // ============================================================
+    // DOCUMENTS MANAGEMENT SYSTEM
+    // ============================================================
+    const DOC_CATEGORIES = {
+      "Personal & Identity Documents": ["Birth Certificate","Aadhaar Card","PAN Card","Voter ID","Passport","Driving Licence","Address Proof","Other Identity Documents"],
+      "Banking & Financial Documents": ["Bank Passbook","Bank Account Documents","Bank Statements","ATM/Debit Card Records","Other Banking Documents"],
+      "Educational Documents": ["School Certificates","Mark Sheets","Degree Certificates","Admission Documents","Transfer Certificates","Educational Records","Other Educational Documents"],
+      "Academic & Research Documents": ["Research Papers","Research Articles","Publications","Conference Papers","Presentation Files","Academic Records"],
+      "Certificates & Achievements": ["Conference Participation Certificates","Awards","Competition Certificates","Course Completion Certificates","Professional Certificates","Other Achievements"],
+      "Professional Documents": ["Experience Certificates","Professional Records","CV and Resume","Other Professional Documents"],
+      "Other Documents": ["Additional personal documents","Miscellaneous records"]
+    };
+    const SENSITIVE_CATEGORIES = ["Personal & Identity Documents", "Banking & Financial Documents"];
+    const DOC_PAGE_SIZE = 9;
+    const MAX_DOC_FILE_MB = 15;
+    const MAX_THUMB_MB = 3;
+    const ALLOWED_DOC_TYPES = ["application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","image/jpeg","image/png","image/jpg"];
+    const ALLOWED_DOC_EXT = [".pdf",".doc",".docx",".jpg",".jpeg",".png"];
+
+    let allDocuments = [];
+    let docsDisplayCount = DOC_PAGE_SIZE;
+    let docsSearchQuery = "";
+    let docsCategoryFilter = "";
+    let docsSort = "newest";
+    let docViewerZoom = 1;
+
+    function isSensitiveCategory(cat) {
+      return SENSITIVE_CATEGORIES.includes(cat);
+    }
+
+    function populateCategorySelects() {
+      const pubSel = document.getElementById("docsCategoryFilter");
+      const adminCat = document.getElementById("docCategory");
+      const adminFilter = document.getElementById("docAdminFilterCat");
+      const formCat = document.getElementById("docCategory");
+      if (pubSel && pubSel.options.length <= 1) {
+        Object.keys(DOC_CATEGORIES).forEach(c => {
+          const o = document.createElement("option");
+          o.value = c; o.textContent = c;
+          pubSel.appendChild(o);
+        });
+      }
+      if (adminFilter && adminFilter.options.length <= 1) {
+        Object.keys(DOC_CATEGORIES).forEach(c => {
+          const o = document.createElement("option");
+          o.value = c; o.textContent = c;
+          adminFilter.appendChild(o);
+        });
+      }
+      if (formCat && formCat.options.length === 0) {
+        Object.keys(DOC_CATEGORIES).forEach(c => {
+          const o = document.createElement("option");
+          o.value = c; o.textContent = c;
+          formCat.appendChild(o);
+        });
+        updateSubcategoryOptions();
+      }
+    }
+
+    function updateSubcategoryOptions() {
+      const cat = document.getElementById("docCategory")?.value;
+      const sub = document.getElementById("docSubcategory");
+      if (!sub) return;
+      sub.innerHTML = "";
+      const list = DOC_CATEGORIES[cat] || [];
+      list.forEach(s => {
+        const o = document.createElement("option");
+        o.value = s; o.textContent = s;
+        sub.appendChild(o);
+      });
+      const warn = document.getElementById("docSensitiveWarning");
+      if (warn) warn.style.display = isSensitiveCategory(cat) ? "block" : "none";
+    }
+
+    async function loadAllDocuments(forAdmin = false) {
+      if (!db) return [];
+      try {
+        let query = db.collection("documents").orderBy("createdAt", "desc");
+        const snap = await query.get();
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (e) {
+        console.warn("Documents load failed:", e);
+        // Fallback without orderBy if index missing
+        try {
+          const snap = await db.collection("documents").get();
+          return snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt?.toMillis?.()||0) - (a.createdAt?.toMillis?.()||0));
+        } catch (e2) {
+          console.error(e2);
+          return [];
+        }
+      }
+    }
+
+    function getPublicDocuments() {
+      return allDocuments.filter(d => d.visibility === "public" && d.publicationStatus === "published");
+    }
+
+    function formatDocDate(val) {
+      if (!val) return "";
+      try {
+        if (val.toDate) return val.toDate().toLocaleDateString();
+        return new Date(val).toLocaleDateString();
+      } catch { return ""; }
+    }
+
+    function createDocCard(doc) {
+      const card = document.createElement("div");
+      card.className = "doc-card fade-in" + (doc.featured ? " featured" : "");
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "doc-thumb";
+      if (doc.thumbnailUrl) {
+        const img = document.createElement("img");
+        img.src = doc.thumbnailUrl;
+        img.alt = doc.title || "Document";
+        img.loading = "lazy";
+        img.onerror = function() { this.style.display = "none"; thumbWrap.textContent = (doc.fileType || "FILE").toUpperCase(); };
+        thumbWrap.appendChild(img);
+      } else {
+        thumbWrap.textContent = (doc.fileType || "FILE").toUpperCase();
+      }
+      const body = document.createElement("div");
+      body.className = "doc-card-body";
+      body.innerHTML = `
+        <h3></h3>
+        <div class="doc-meta">
+          <span>${doc.category || ""}${doc.subcategory ? " · " + doc.subcategory : ""}</span>
+          <span>${formatDocDate(doc.uploadDate || doc.createdAt)}</span>
+        </div>
+        <p class="doc-desc"></p>
+        <div class="doc-actions"></div>
+      `;
+      body.querySelector("h3").textContent = doc.title || "Untitled";
+      body.querySelector(".doc-desc").textContent = doc.description || "";
+      const actions = body.querySelector(".doc-actions");
+      const viewBtn = document.createElement("button");
+      viewBtn.className = "btn btn-sm btn-primary";
+      viewBtn.type = "button";
+      viewBtn.textContent = "Read Online";
+      viewBtn.addEventListener("click", () => openDocViewer(doc));
+      actions.appendChild(viewBtn);
+      if (doc.downloadUrl || doc.storagePath) {
+        const dl = document.createElement("a");
+        dl.className = "btn btn-sm btn-outline";
+        dl.textContent = "Download";
+        dl.href = doc.downloadUrl || "#";
+        dl.target = "_blank";
+        dl.rel = "noopener";
+        if (doc.downloadUrl) dl.setAttribute("download", "");
+        else dl.addEventListener("click", async (e) => {
+          e.preventDefault();
+          try {
+            const url = await getDocDownloadUrl(doc);
+            if (url) window.open(url, "_blank");
+          } catch (err) { alert("Could not prepare download: " + err.message); }
+        });
+        actions.appendChild(dl);
+      }
+      card.appendChild(thumbWrap);
+      card.appendChild(body);
+      return card;
+    }
+
+    async function getDocDownloadUrl(doc) {
+      if (doc.downloadUrl) return doc.downloadUrl;
+      if (!storage || !doc.storagePath) return null;
+      return storage.ref(doc.storagePath).getDownloadURL();
+    }
+
+    function renderPublicDocuments() {
+      const grid = document.getElementById("docsGrid");
+      const meta = document.getElementById("docsMeta");
+      const loadMore = document.getElementById("docsLoadMoreWrap");
+      if (!grid) return;
+      populateCategorySelects();
+
+      let list = getPublicDocuments();
+      if (docsSearchQuery) {
+        const q = docsSearchQuery.toLowerCase();
+        list = list.filter(d => (d.title || "").toLowerCase().includes(q) || (d.description || "").toLowerCase().includes(q));
+      }
+      if (docsCategoryFilter) list = list.filter(d => d.category === docsCategoryFilter);
+      list.sort((a, b) => {
+        const da = a.uploadDate || a.createdAt;
+        const db_ = b.uploadDate || b.createdAt;
+        const ta = da?.toMillis ? da.toMillis() : new Date(da || 0).getTime();
+        const tb = db_?.toMillis ? db_.toMillis() : new Date(db_ || 0).getTime();
+        return docsSort === "oldest" ? ta - tb : tb - ta;
+      });
+
+      if (meta) meta.innerHTML = `<strong>${list.length}</strong> document${list.length !== 1 ? "s" : ""}`;
+      const visible = list.slice(0, docsDisplayCount);
+      grid.innerHTML = "";
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="videos-empty">No published documents yet.</div>`;
+        if (loadMore) loadMore.style.display = "none";
+        return;
+      }
+      visible.forEach(d => grid.appendChild(createDocCard(d)));
+      if (loadMore) loadMore.style.display = docsDisplayCount < list.length ? "flex" : "none";
+      setupFadeIn();
+    }
+
+    async function refreshPublicDocuments() {
+      allDocuments = await loadAllDocuments(false);
+      renderPublicDocuments();
+    }
+
+    // Viewer
+    function openDocViewer(doc) {
+      const modal = document.getElementById("docViewerModal");
+      const title = document.getElementById("docViewerTitle");
+      const body = document.getElementById("docViewerBody");
+      const dl = document.getElementById("docViewerDownload");
+      if (!modal || !body) return;
+      title.textContent = doc.title || "Document";
+      body.innerHTML = `<div class="videos-loading">Loading preview…</div>`;
+      docViewerZoom = 1;
+      modal.classList.remove("hidden");
+      (async () => {
+        try {
+          const url = await getDocDownloadUrl(doc);
+          if (!url) throw new Error("File URL unavailable");
+          body.innerHTML = "";
+          const type = (doc.fileType || "").toLowerCase();
+          if (type.includes("pdf") || (doc.storagePath || "").toLowerCase().endsWith(".pdf")) {
+            const iframe = document.createElement("iframe");
+            iframe.src = url;
+            iframe.title = doc.title || "PDF";
+            iframe.style.width = "100%";
+            iframe.style.height = "70vh";
+            iframe.style.border = "0";
+            body.appendChild(iframe);
+          } else if (type.includes("image") || /\.(jpe?g|png)$/i.test(doc.storagePath || "")) {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = doc.title || "";
+            img.style.maxWidth = "100%";
+            img.style.transform = `scale(${docViewerZoom})`;
+            body.appendChild(img);
+          } else {
+            body.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:2rem">
+              <p>Preview not available for this file type.</p>
+              <a class="btn btn-primary" href="${url}" target="_blank" rel="noopener" style="margin-top:1rem">Open / Download</a>
+            </div>`;
+          }
+          if (dl) {
+            dl.href = url;
+            dl.style.display = "inline-flex";
+            dl.download = (doc.title || "document").replace(/[^\w.-]+/g, "_");
+          }
+        } catch (err) {
+          body.innerHTML = `<div style="color:var(--danger);padding:2rem;text-align:center">Could not load document: ${err.message}</div>`;
+          if (dl) dl.style.display = "none";
+        }
+      })();
+    }
+
+    document.getElementById("docViewerClose")?.addEventListener("click", () => {
+      document.getElementById("docViewerModal")?.classList.add("hidden");
+      const body = document.getElementById("docViewerBody");
+      if (body) body.innerHTML = "";
+    });
+    document.getElementById("docViewerModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "docViewerModal") {
+        document.getElementById("docViewerModal")?.classList.add("hidden");
+      }
+    });
+    document.getElementById("docViewerZoomIn")?.addEventListener("click", () => {
+      docViewerZoom = Math.min(docViewerZoom + 0.2, 3);
+      const img = document.querySelector("#docViewerBody img");
+      if (img) img.style.transform = `scale(${docViewerZoom})`;
+    });
+    document.getElementById("docViewerZoomOut")?.addEventListener("click", () => {
+      docViewerZoom = Math.max(docViewerZoom - 0.2, 0.4);
+      const img = document.querySelector("#docViewerBody img");
+      if (img) img.style.transform = `scale(${docViewerZoom})`;
+    });
+    document.getElementById("docViewerFullscreen")?.addEventListener("click", () => {
+      const body = document.getElementById("docViewerBody");
+      if (body?.requestFullscreen) body.requestFullscreen().catch(() => {});
+    });
+
+    // Public search / filter / sort
+    document.getElementById("docsSearch")?.addEventListener("input", (e) => {
+      docsSearchQuery = e.target.value.trim();
+      docsDisplayCount = DOC_PAGE_SIZE;
+      renderPublicDocuments();
+    });
+    document.getElementById("docsCategoryFilter")?.addEventListener("change", (e) => {
+      docsCategoryFilter = e.target.value;
+      docsDisplayCount = DOC_PAGE_SIZE;
+      renderPublicDocuments();
+    });
+    document.getElementById("docsSort")?.addEventListener("change", (e) => {
+      docsSort = e.target.value;
+      renderPublicDocuments();
+    });
+    document.getElementById("docsLoadMore")?.addEventListener("click", () => {
+      docsDisplayCount += DOC_PAGE_SIZE;
+      renderPublicDocuments();
+    });
+
+    // ---------- Admin ----------
+    function updateDocStats() {
+      const total = allDocuments.length;
+      const published = allDocuments.filter(d => d.visibility === "public" && d.publicationStatus === "published").length;
+      const priv = allDocuments.filter(d => d.visibility !== "public" || d.publicationStatus !== "published").length;
+      const byCat = (name) => allDocuments.filter(d => d.category === name).length;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set("docStatTotal", total);
+      set("docStatPublished", published);
+      set("docStatPrivate", priv);
+      set("docStatIdentity", byCat("Personal & Identity Documents"));
+      set("docStatEdu", byCat("Educational Documents"));
+      set("docStatBank", byCat("Banking & Financial Documents"));
+      set("docStatCert", byCat("Certificates & Achievements"));
+      set("docStatResearch", byCat("Academic & Research Documents"));
+    }
+
+    function renderAdminDocumentsList() {
+      const list = document.getElementById("docAdminList");
+      if (!list) return;
+      const q = (document.getElementById("docAdminSearch")?.value || "").toLowerCase();
+      const vis = document.getElementById("docAdminFilterVis")?.value || "";
+      const cat = document.getElementById("docAdminFilterCat")?.value || "";
+      let items = [...allDocuments];
+      if (q) items = items.filter(d => (d.title || "").toLowerCase().includes(q) || (d.description || "").toLowerCase().includes(q));
+      if (vis === "public") items = items.filter(d => d.visibility === "public");
+      if (vis === "private") items = items.filter(d => d.visibility !== "public");
+      if (cat) items = items.filter(d => d.category === cat);
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="admin-card"><p style="color:var(--text-muted)">No documents found. Click “+ Upload Document”.</p></div>`;
+        return;
+      }
+      list.innerHTML = items.map(d => {
+        const isPub = d.visibility === "public" && d.publicationStatus === "published";
+        return `<div class="admin-card">
+          <div class="card-header">
+            <strong style="font-size:0.95rem">${(d.title || "Untitled").replace(/</g,"&lt;")}</strong>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button class="btn btn-sm btn-outline" type="button" data-doc-edit="${d.id}">Edit</button>
+              <button class="btn btn-sm ${isPub ? "btn-outline" : "btn-gold"}" type="button" data-doc-toggle="${d.id}">${isPub ? "Unpublish" : "Publish"}</button>
+              <button class="btn btn-sm btn-danger" type="button" data-doc-del="${d.id}">Delete</button>
+            </div>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.35rem">
+            ${d.category || ""} ${d.subcategory ? "· " + d.subcategory : ""} ·
+            <span class="status-pill ${isPub ? "status-completed" : "status-not_started"}">${isPub ? "Public" : "Private"}</span>
+            ${d.featured ? " · Featured" : ""}
+          </div>
+          <div style="font-size:0.85rem;color:var(--text-secondary)">${(d.description || "").slice(0,160)}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.4rem">Uploaded: ${formatDocDate(d.uploadDate || d.createdAt)} · Type: ${d.fileType || "—"}</div>
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll("[data-doc-edit]").forEach(btn => btn.addEventListener("click", () => openDocForm(btn.dataset.docEdit)));
+      list.querySelectorAll("[data-doc-del]").forEach(btn => btn.addEventListener("click", () => deleteDocument(btn.dataset.docDel)));
+      list.querySelectorAll("[data-doc-toggle]").forEach(btn => btn.addEventListener("click", () => togglePublishDocument(btn.dataset.docToggle)));
+    }
+
+    function openDocForm(id) {
+      populateCategorySelects();
+      const card = document.getElementById("docFormCard");
+      if (!card) return;
+      card.style.display = "block";
+      document.getElementById("docFormTitle").textContent = id ? "Edit Document" : "Upload New Document";
+      document.getElementById("docEditId").value = id || "";
+      document.getElementById("docFormStatus").textContent = "";
+      document.getElementById("docFile").value = "";
+      document.getElementById("docThumbnail").value = "";
+      document.getElementById("docCurrentFileHint").textContent = "";
+
+      if (id) {
+        const d = allDocuments.find(x => x.id === id);
+        if (!d) return;
+        document.getElementById("docTitle").value = d.title || "";
+        document.getElementById("docCategory").value = d.category || Object.keys(DOC_CATEGORIES)[0];
+        updateSubcategoryOptions();
+        document.getElementById("docSubcategory").value = d.subcategory || "";
+        document.getElementById("docVisibility").value = d.visibility || "private";
+        document.getElementById("docDescription").value = d.description || "";
+        document.getElementById("docUploadDate").value = d.uploadDate ? (typeof d.uploadDate === "string" ? d.uploadDate.slice(0,10) : formatDocDate(d.uploadDate).split("/").reverse().join("-")) : "";
+        // simpler date fill
+        try {
+          const ud = d.uploadDate?.toDate ? d.uploadDate.toDate() : new Date(d.uploadDate || Date.now());
+          document.getElementById("docUploadDate").value = ud.toISOString().slice(0,10);
+        } catch {}
+        try {
+          if (d.expiryDate) {
+            const ed = d.expiryDate?.toDate ? d.expiryDate.toDate() : new Date(d.expiryDate);
+            document.getElementById("docExpiryDate").value = ed.toISOString().slice(0,10);
+          } else document.getElementById("docExpiryDate").value = "";
+        } catch { document.getElementById("docExpiryDate").value = ""; }
+        document.getElementById("docFeatured").checked = !!d.featured;
+        document.getElementById("docPublished").checked = d.publicationStatus === "published";
+        document.getElementById("docCurrentFileHint").textContent = d.storagePath ? "Current file will be kept unless you choose a new one." : "";
+      } else {
+        document.getElementById("docTitle").value = "";
+        document.getElementById("docCategory").value = Object.keys(DOC_CATEGORIES)[0];
+        updateSubcategoryOptions();
+        document.getElementById("docVisibility").value = "private";
+        document.getElementById("docDescription").value = "";
+        document.getElementById("docUploadDate").value = new Date().toISOString().slice(0,10);
+        document.getElementById("docExpiryDate").value = "";
+        document.getElementById("docFeatured").checked = false;
+        document.getElementById("docPublished").checked = false;
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("docAddNewBtn")?.addEventListener("click", () => openDocForm(null));
+    document.getElementById("docCancelBtn")?.addEventListener("click", () => {
+      document.getElementById("docFormCard").style.display = "none";
+    });
+    document.getElementById("docCategory")?.addEventListener("change", updateSubcategoryOptions);
+
+    document.getElementById("docVisibility")?.addEventListener("change", (e) => {
+      if (e.target.value === "public") {
+        const cat = document.getElementById("docCategory")?.value;
+        if (isSensitiveCategory(cat)) {
+          const ok = confirm("This category is sensitive (Identity / Banking).\n\nOnly publish redacted copies. Never publish full Aadhaar numbers, bank account numbers, CVV, PIN or OTP.\n\nContinue setting visibility to Public?");
+          if (!ok) e.target.value = "private";
+        }
+      }
+    });
+
+    async function uploadFileToStorage(file, path) {
+      if (!storage) throw new Error("Firebase Storage is not initialized.");
+      const ref = storage.ref(path);
+      const task = ref.put(file, { contentType: file.type });
+      await task;
+      return ref.getDownloadURL();
+    }
+
+    document.getElementById("docSaveBtn")?.addEventListener("click", async () => {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) {
+        alert("Admin sign-in required.");
+        return;
+      }
+      const status = document.getElementById("docFormStatus");
+      const title = document.getElementById("docTitle")?.value?.trim();
+      const category = document.getElementById("docCategory")?.value;
+      const subcategory = document.getElementById("docSubcategory")?.value || "";
+      const visibility = document.getElementById("docVisibility")?.value || "private";
+      const description = document.getElementById("docDescription")?.value?.trim() || "";
+      const uploadDate = document.getElementById("docUploadDate")?.value || new Date().toISOString().slice(0,10);
+      const expiryDate = document.getElementById("docExpiryDate")?.value || null;
+      const featured = !!document.getElementById("docFeatured")?.checked;
+      let published = !!document.getElementById("docPublished")?.checked;
+      const editId = document.getElementById("docEditId")?.value || null;
+      const fileInput = document.getElementById("docFile");
+      const thumbInput = document.getElementById("docThumbnail");
+
+      if (!title) {
+        if (status) { status.style.color = "var(--danger)"; status.textContent = "Title is required."; }
+        return;
+      }
+
+      // Explicit confirmation when making public
+      if (visibility === "public" && published) {
+        const msg = isSensitiveCategory(category)
+          ? "You are about to PUBLISH a document in a SENSITIVE category (Identity/Banking).\n\nOnly redacted copies should be public. Confirm publish?"
+          : "Publish this document so it appears on the public Documents page?";
+        if (!confirm(msg)) return;
+      }
+      if (visibility === "private") published = false;
+
+      const file = fileInput?.files?.[0];
+      const thumb = thumbInput?.files?.[0];
+      if (!editId && !file) {
+        if (status) { status.style.color = "var(--danger)"; status.textContent = "Please choose a document file."; }
+        return;
+      }
+      if (file) {
+        const ext = "." + (file.name.split(".").pop() || "").toLowerCase();
+        if (!ALLOWED_DOC_EXT.includes(ext) && !ALLOWED_DOC_TYPES.includes(file.type)) {
+          if (status) { status.style.color = "var(--danger)"; status.textContent = "Allowed types: PDF, DOC, DOCX, JPG, PNG."; }
+          return;
+        }
+        if (file.size > MAX_DOC_FILE_MB * 1024 * 1024) {
+          if (status) { status.style.color = "var(--danger)"; status.textContent = `File too large (max ${MAX_DOC_FILE_MB} MB).`; }
+          return;
+        }
+      }
+      if (thumb && thumb.size > MAX_THUMB_MB * 1024 * 1024) {
+        if (status) { status.style.color = "var(--danger)"; status.textContent = `Thumbnail too large (max ${MAX_THUMB_MB} MB).`; }
+        return;
+      }
+
+      if (status) { status.style.color = "var(--text-muted)"; status.textContent = "Saving…"; }
+      try {
+        let storagePath = null;
+        let downloadUrl = null;
+        let thumbnailPath = null;
+        let thumbnailUrl = null;
+        let fileType = null;
+        let existing = null;
+        if (editId) existing = allDocuments.find(d => d.id === editId);
+
+        const docRef = editId ? db.collection("documents").doc(editId) : db.collection("documents").doc();
+        const docId = docRef.id;
+
+        if (file) {
+          const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(0, 80);
+          storagePath = `documents/${docId}/${Date.now()}_${safeName}`;
+          downloadUrl = await uploadFileToStorage(file, storagePath);
+          fileType = file.type || extToType(safeName);
+          // delete old file if replacing
+          if (existing?.storagePath && existing.storagePath !== storagePath) {
+            try { await storage.ref(existing.storagePath).delete(); } catch (_) {}
+          }
+        } else if (existing) {
+          storagePath = existing.storagePath;
+          downloadUrl = existing.downloadUrl || null;
+          fileType = existing.fileType;
+        }
+
+        if (thumb) {
+          const tName = thumb.name.replace(/[^\w.\-]+/g, "_").slice(0, 60);
+          thumbnailPath = `documents/${docId}/thumb_${Date.now()}_${tName}`;
+          thumbnailUrl = await uploadFileToStorage(thumb, thumbnailPath);
+          if (existing?.thumbnailPath) {
+            try { await storage.ref(existing.thumbnailPath).delete(); } catch (_) {}
+          }
+        } else if (existing) {
+          thumbnailPath = existing.thumbnailPath || null;
+          thumbnailUrl = existing.thumbnailUrl || null;
+        }
+
+        const payload = {
+          title,
+          description,
+          category,
+          subcategory,
+          fileType: fileType || "application/octet-stream",
+          storagePath,
+          downloadUrl,
+          thumbnailPath,
+          thumbnailUrl,
+          uploadDate,
+          expiryDate,
+          visibility,
+          publicationStatus: published ? "published" : "draft",
+          featured,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        if (!editId) {
+          payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+          payload.downloadCount = 0;
+        }
+        await docRef.set(payload, { merge: true });
+
+        if (status) { status.style.color = "var(--success)"; status.textContent = "Document saved."; }
+        document.getElementById("docFormCard").style.display = "none";
+        await initDocumentsAdmin();
+        await refreshPublicDocuments();
+      } catch (err) {
+        console.error(err);
+        if (status) { status.style.color = "var(--danger)"; status.textContent = "Save failed: " + (err.message || "unknown error"); }
+      }
+    });
+
+    function extToType(name) {
+      const e = (name || "").toLowerCase();
+      if (e.endsWith(".pdf")) return "application/pdf";
+      if (e.endsWith(".doc")) return "application/msword";
+      if (e.endsWith(".docx")) return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+      if (e.endsWith(".png")) return "image/png";
+      if (e.endsWith(".jpg") || e.endsWith(".jpeg")) return "image/jpeg";
+      return "application/octet-stream";
+    }
+
+    async function deleteDocument(id) {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      if (!confirm("Delete this document permanently? The file will also be removed from Storage.")) return;
+      try {
+        const d = allDocuments.find(x => x.id === id);
+        if (d?.storagePath) try { await storage.ref(d.storagePath).delete(); } catch (_) {}
+        if (d?.thumbnailPath) try { await storage.ref(d.thumbnailPath).delete(); } catch (_) {}
+        await db.collection("documents").doc(id).delete();
+        await initDocumentsAdmin();
+        await refreshPublicDocuments();
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    }
+
+    async function togglePublishDocument(id) {
+      if (!db || !auth || !isAdminUser(auth.currentUser)) return;
+      const d = allDocuments.find(x => x.id === id);
+      if (!d) return;
+      const isPub = d.visibility === "public" && d.publicationStatus === "published";
+      if (!isPub) {
+        // Publish
+        if (isSensitiveCategory(d.category)) {
+          if (!confirm("This document is in a sensitive category.\nOnly publish redacted copies. Confirm making it Public & Published?")) return;
+        } else if (!confirm("Make this document Public and Published on the Documents page?")) return;
+        await db.collection("documents").doc(id).update({
+          visibility: "public",
+          publicationStatus: "published",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } else {
+        if (!confirm("Unpublish this document? It will become private and disappear from the public page.")) return;
+        await db.collection("documents").doc(id).update({
+          visibility: "private",
+          publicationStatus: "draft",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      await initDocumentsAdmin();
+      await refreshPublicDocuments();
+    }
+
+    document.getElementById("docAdminSearch")?.addEventListener("input", renderAdminDocumentsList);
+    document.getElementById("docAdminFilterVis")?.addEventListener("change", renderAdminDocumentsList);
+    document.getElementById("docAdminFilterCat")?.addEventListener("change", renderAdminDocumentsList);
+
+    async function initDocumentsAdmin() {
+      populateCategorySelects();
+      allDocuments = await loadAllDocuments(true);
+      updateDocStats();
+      renderAdminDocumentsList();
+    }
+
+    // ============================================================
     // INIT — load permanent content from Firestore
     // ============================================================
     // Render the built-in portfolio immediately; Firestore content replaces it when ready.
     // Visitors therefore never see a blank page while the network/database is loading.
     renderAllSite();
     loadPublicProductivity();
+    refreshPublicDocuments();
     (async function init() {
       try {
         data = await loadSiteData();
         renderAllSite();
         loadPublicProductivity();
+        await refreshPublicDocuments();
       } catch (error) {
         console.error("Website initialization error:", error);
         showConnectionNotice("Some saved content could not be loaded. Showing the built-in portfolio content instead.");
         data = cloneData(SITE_DATA);
         renderAllSite();
         loadPublicProductivity();
+        await refreshPublicDocuments();
       }
     })();
   </script>
 </body>
 </html>
+
+
 
 
 
