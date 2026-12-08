@@ -1210,15 +1210,9 @@
           <!-- ABOUT -->
           <div class="panel" id="panel-about">
             <h2>About sections</h2>
-            <p class="desc">Biography paragraphs shown on the About page.</p>
-            <div class="admin-card">
-              <div class="field"><label>Introduction</label><textarea id="a-intro"></textarea></div>
-              <div class="field"><label>Childhood / early life</label><textarea id="a-childhood"></textarea></div>
-              <div class="field"><label>Journey to DHIU</label><textarea id="a-journey"></textarea></div>
-              <div class="field"><label>Academic interests</label><textarea id="a-interests"></textarea></div>
-              <div class="field"><label>Personal philosophy</label><textarea id="a-philosophy"></textarea></div>
-              <div class="field"><label>Vision (short)</label><textarea id="a-vision"></textarea></div>
-            </div>
+            <p class="desc">Biography blocks shown on the About page. Add, remove or reorder. Save with “Save all changes”.</p>
+            <div id="aboutList"></div>
+            <button class="btn btn-sm" id="addAbout" type="button">+ Add about block</button>
           </div>
 
           <!-- JOURNEY -->
@@ -1281,10 +1275,12 @@
           <!-- VISION -->
           <div class="panel" id="panel-vision">
             <h2>Vision</h2>
-            <div class="admin-card">
+            <p class="desc">Headline plus individual paragraphs. Add, remove or reorder paragraphs.</p>
+            <div class="admin-card" style="margin-bottom:1rem">
               <div class="field"><label>Headline</label><input id="v-headline"></div>
-              <div class="field"><label>Paragraphs (one per line)</label><textarea id="v-paragraphs" style="min-height:160px"></textarea></div>
             </div>
+            <div id="visionParagraphList"></div>
+            <button class="btn btn-sm" id="addVisionPara" type="button">+ Add paragraph</button>
           </div>
 
           <!-- GALLERY -->
@@ -1298,12 +1294,9 @@
           <!-- SOCIAL -->
           <div class="panel" id="panel-social">
             <h2>Social links</h2>
-            <div class="admin-card">
-              <div class="field"><label>LinkedIn URL</label><input id="s-linkedin"></div>
-              <div class="field"><label>𝕏 / Twitter URL</label><input id="s-twitter"></div>
-              <div class="field"><label>GitHub URL</label><input id="s-github"></div>
-              <div class="field"><label>Email link (mailto:…)</label><input id="s-email"></div>
-            </div>
+            <p class="desc">Links shown on the Contact page. Add, remove or reorder.</p>
+            <div id="socialList"></div>
+            <button class="btn btn-sm" id="addSocial" type="button">+ Add social link</button>
           </div>
 
           <!-- MESSAGES -->
@@ -1726,6 +1719,19 @@ if (firebaseConfigured) {
         philosophy: `I believe education is not merely the acquisition of information but the formation of character and the capacity to serve. Clarity of thought, integrity in action, and a commitment to continuous improvement form the core of my personal philosophy.`,
         vision: `Looking ahead, I aspire to become a technology-oriented business leader — someone who combines intellectual depth with practical skill, and who can build organisations that create lasting value in education, technology, and community development.`
       },
+      aboutSections: [
+        { title: "Background", text: "I am Muhammad Sibgathullah, an undergraduate student in the Department of Aqidah and Philosophy at Darul Huda Islamic University, Kerala. Born and raised in Bihar, India, my journey from my hometown to one of the region’s distinguished Islamic institutions has shaped both my intellectual outlook and personal character." },
+        { title: "Early Life", text: "Growing up in Bihar, I developed a deep respect for knowledge, discipline, and community. These early years instilled in me the values of perseverance and continuous learning that continue to guide my academic and personal life." },
+        { title: "Journey to DHIU", text: "In 2019 I joined Darul Huda Islamic University. The move to Kerala marked a significant transition — academically rigorous, culturally enriching, and personally transformative. At DHIU I found an environment that encouraged both traditional scholarship and contemporary engagement." },
+        { title: "Interests & Philosophy", text: "My academic interests centre on Aqidah (Islamic creed) and Philosophy, with a growing curiosity about how classical thought intersects with modern questions of technology, ethics, and leadership. Outside the classroom I am drawn to design, digital tools, and organisational work. I believe education is not merely the acquisition of information but the formation of character and the capacity to serve." },
+        { title: "Vision", text: "Looking ahead, I aspire to become a technology-oriented business leader — someone who combines intellectual depth with practical skill, and who can build organisations that create lasting value in education, technology, and community development." }
+      ],
+      socialLinks: [
+        { label: "Email", url: "mailto:sibgathullah@example.com" },
+        { label: "LinkedIn", url: "https://linkedin.com/in/your-profile" },
+        { label: "𝕏 / Twitter", url: "https://x.com/your-handle" },
+        { label: "GitHub", url: "https://github.com/your-username" }
+      ],
       journey: [
         { year: "Early Years", title: "Life in Bihar", description: "Grew up in Bihar, India, where foundational values of learning, discipline, and community were formed." },
         { year: "Pre-2019", title: "Beginning the Educational Journey", description: "Completed foundational education and prepared for higher studies, developing an early interest in knowledge and personal growth." },
@@ -2040,21 +2046,31 @@ if (firebaseConfigured) {
       counters.forEach(c => observer.observe(c));
     }
 
+    function getAboutSections() {
+      if (Array.isArray(data.aboutSections) && data.aboutSections.length > 0) {
+        return data.aboutSections.filter(b => b && (b.title || b.text));
+      }
+      // Backward compatibility with older object-shaped about data
+      const a = data.about || {};
+      const legacy = [
+        { title: "Background", text: a.intro },
+        { title: "Early Life", text: a.childhood },
+        { title: "Journey to DHIU", text: a.journey },
+        { title: "Interests & Philosophy", text: [a.interests, a.philosophy].filter(Boolean).join(" ") },
+        { title: "Vision", text: a.vision }
+      ].filter(b => b.text);
+      return legacy;
+    }
+
     function renderAbout() {
       const grid = document.getElementById("aboutGrid");
-      if (!grid || !data.about) return;
-      const blocks = [
-        { title: "Background", text: data.about.intro },
-        { title: "Early Life", text: data.about.childhood },
-        { title: "Journey to DHIU", text: data.about.journey },
-        { title: "Interests & Philosophy", text: (data.about.interests || "") + " " + (data.about.philosophy || "") },
-        { title: "Vision", text: data.about.vision }
-      ];
+      if (!grid) return;
+      const blocks = getAboutSections();
       grid.innerHTML = "";
       blocks.forEach(b => {
         if (!b.text) return;
         grid.appendChild(el("div", { className: "card about-block fade-in" }, [
-          el("h3", { text: b.title }),
+          el("h3", { text: b.title || "About" }),
           el("p", { text: b.text })
         ]));
       });
@@ -2205,21 +2221,34 @@ if (firebaseConfigured) {
       });
     }
 
+    function getSocialLinks() {
+      if (Array.isArray(data.socialLinks) && data.socialLinks.length > 0) {
+        return data.socialLinks.filter(l => l && l.url);
+      }
+      // Backward compatibility with older fixed social object
+      const s = data.social || {};
+      const p = data.personal || {};
+      return [
+        { label: "Email", url: s.email || (p.email ? "mailto:" + p.email : "") },
+        { label: "LinkedIn", url: s.linkedin || "" },
+        { label: "𝕏 / Twitter", url: s.twitter || "" },
+        { label: "GitHub", url: s.github || "" }
+      ].filter(l => l.url);
+    }
+
     function renderContact() {
       const links = document.getElementById("contactLinks");
       if (!links) return;
-      const s = data.social || {};
-      const p = data.personal || {};
-      const items = [
-        { label: p.email || "Email", href: s.email || ("mailto:" + (p.email || "")), icon: "✉" },
-        { label: "LinkedIn", href: s.linkedin || "#", icon: "in" },
-        { label: "𝕏 / Twitter", href: s.twitter || "#", icon: "𝕏" },
-        { label: "GitHub", href: s.github || "#", icon: "⌥" }
-      ];
+      const items = getSocialLinks();
       links.innerHTML = "";
       items.forEach(i => {
-        if (!i.href || i.href === "#") return;
-        links.appendChild(el("a", { href: i.href, target: i.href.startsWith("mailto") ? undefined : "_blank", rel: "noopener" }, [i.icon + "  " + i.label]));
+        if (!i.url) return;
+        const isMail = String(i.url).startsWith("mailto:");
+        links.appendChild(el("a", {
+          href: i.url,
+          target: isMail ? undefined : "_blank",
+          rel: isMail ? undefined : "noopener"
+        }, [i.label || i.url]));
       });
     }
 
@@ -2925,23 +2954,23 @@ if (firebaseConfigured) {
       renderVideosAdmin();
       renderManualVideosAdmin();
 
-      const a = data.about || {};
-      field("a-intro", a.intro);
-      field("a-childhood", a.childhood);
-      field("a-journey", a.journey);
-      field("a-interests", a.interests);
-      field("a-philosophy", a.philosophy);
-      field("a-vision", a.vision);
+      // About sections (list with add/remove)
+      if (!Array.isArray(data.aboutSections) || data.aboutSections.length === 0) {
+        data.aboutSections = getAboutSections().map(b => ({ title: b.title || "", text: b.text || "" }));
+      }
+      renderAboutAdmin();
 
+      // Vision
       const v = data.vision || {};
       field("v-headline", v.headline);
-      field("v-paragraphs", (v.paragraphs || []).join("\n"));
+      ensureVisionParagraphItems();
+      renderVisionParasAdmin();
 
-      const s = data.social || {};
-      field("s-linkedin", s.linkedin);
-      field("s-twitter", s.twitter);
-      field("s-github", s.github);
-      field("s-email", s.email);
+      // Social links (list with add/remove)
+      if (!Array.isArray(data.socialLinks) || data.socialLinks.length === 0) {
+        data.socialLinks = getSocialLinks().map(l => ({ label: l.label || "", url: l.url || "" }));
+      }
+      renderSocialAdmin();
 
       renderStatsAdmin();
       renderJourneyAdmin();
@@ -2968,6 +2997,56 @@ if (firebaseConfigured) {
       data.stats = data.stats || [];
       data.stats.push({ value: "", label: "", suffix: "" });
       renderStatsAdmin();
+    });
+
+    function renderAboutAdmin() {
+      if (!Array.isArray(data.aboutSections)) data.aboutSections = [];
+      listEditor("aboutList", data.aboutSections, [
+        { key: "title", label: "Section title" },
+        { key: "text", label: "Content", type: "textarea" }
+      ], renderAboutAdmin);
+    }
+    document.getElementById("addAbout")?.addEventListener("click", () => {
+      data.aboutSections = data.aboutSections || [];
+      data.aboutSections.push({ title: "", text: "" });
+      renderAboutAdmin();
+    });
+
+    function ensureVisionParagraphItems() {
+      if (!data.vision) data.vision = { headline: "", paragraphs: [] };
+      if (!Array.isArray(data.vision.paragraphs)) data.vision.paragraphs = [];
+      // listEditor needs objects; convert string paragraphs to { text }
+      data.vision._paraItems = data.vision.paragraphs.map(p =>
+        (typeof p === "string" ? { text: p } : { text: (p && p.text) || "" })
+      );
+    }
+    function renderVisionParasAdmin() {
+      ensureVisionParagraphItems();
+      listEditor("visionParagraphList", data.vision._paraItems, [
+        { key: "text", label: "Paragraph", type: "textarea" }
+      ], () => {
+        data.vision.paragraphs = (data.vision._paraItems || []).map(i => (i.text || "").trim()).filter(Boolean);
+        renderVisionParasAdmin();
+      });
+    }
+    document.getElementById("addVisionPara")?.addEventListener("click", () => {
+      ensureVisionParagraphItems();
+      data.vision._paraItems.push({ text: "" });
+      data.vision.paragraphs = data.vision._paraItems.map(i => i.text || "");
+      renderVisionParasAdmin();
+    });
+
+    function renderSocialAdmin() {
+      if (!Array.isArray(data.socialLinks)) data.socialLinks = [];
+      listEditor("socialList", data.socialLinks, [
+        { key: "label", label: "Label (e.g. LinkedIn)" },
+        { key: "url", label: "URL (https://… or mailto:…)" }
+      ], renderSocialAdmin);
+    }
+    document.getElementById("addSocial")?.addEventListener("click", () => {
+      data.socialLinks = data.socialLinks || [];
+      data.socialLinks.push({ label: "", url: "" });
+      renderSocialAdmin();
     });
 
     function renderJourneyAdmin() {
@@ -3201,6 +3280,9 @@ if (firebaseConfigured) {
         card.innerHTML = `
           <div class="card-header">
             <strong style="font-size:0.9rem;line-height:1.3">${item.title || item.id}</strong>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm btn-danger" data-yt-remove="${item.id}">Remove</button>
+            </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;font-size:0.85rem;color:var(--text-muted)">
             <span>${formatViewCount(item.viewCount)} views</span>
@@ -3222,6 +3304,13 @@ if (firebaseConfigured) {
             if (!data.video.preferences[id]) data.video.preferences[id] = {};
             data.video.preferences[id][key] = cb.checked;
           });
+        });
+        card.querySelector("[data-yt-remove]")?.addEventListener("click", () => {
+          if (!confirm("Remove this video from the list? (You can re-fetch it later with Sync Now.)")) return;
+          data.video.items = data.video.items.filter(v => v.id !== item.id);
+          if (data.video.preferences[item.id]) delete data.video.preferences[item.id];
+          renderVideosAdmin();
+          updateYtStatusUI();
         });
         container.appendChild(card);
       });
@@ -3438,23 +3527,45 @@ if (firebaseConfigured) {
         manualItems: Array.isArray(data.video.manualItems) ? data.video.manualItems : [],
         preferences: data.video.preferences || {}
       };
-      data.about = {
-        intro: val("a-intro"),
-        childhood: val("a-childhood"),
-        journey: val("a-journey"),
-        interests: val("a-interests"),
-        philosophy: val("a-philosophy"),
-        vision: val("a-vision")
-      };
+      // About sections list
+      data.aboutSections = Array.isArray(data.aboutSections) ? data.aboutSections.map(b => ({
+        title: (b.title || "").trim(),
+        text: (b.text || "").trim()
+      })).filter(b => b.title || b.text) : [];
+
+      // Vision headline + paragraphs from list editor items
+      ensureVisionParagraphItems();
       data.vision = {
         headline: val("v-headline"),
-        paragraphs: val("v-paragraphs").split("\n").map(x => x.trim()).filter(Boolean)
+        paragraphs: (data.vision._paraItems || []).map(i => (i.text || "").trim()).filter(Boolean)
       };
+
+      // Social links list
+      data.socialLinks = Array.isArray(data.socialLinks) ? data.socialLinks.map(l => ({
+        label: (l.label || "").trim(),
+        url: (l.url || "").trim()
+      })).filter(l => l.url) : [];
+
+      // Keep legacy keys in sync so older code paths still work
+      if (data.aboutSections.length) {
+        data.about = {
+          intro: data.aboutSections[0]?.text || "",
+          childhood: data.aboutSections[1]?.text || "",
+          journey: data.aboutSections[2]?.text || "",
+          interests: data.aboutSections[3]?.text || "",
+          philosophy: "",
+          vision: data.aboutSections[4]?.text || ""
+        };
+      }
+      const mail = data.socialLinks.find(l => String(l.url).startsWith("mailto:"));
+      const linkedin = data.socialLinks.find(l => /linkedin/i.test(l.label + l.url));
+      const twitter = data.socialLinks.find(l => /twitter|x\.com|𝕏/i.test(l.label + l.url));
+      const github = data.socialLinks.find(l => /github/i.test(l.label + l.url));
       data.social = {
-        linkedin: val("s-linkedin"),
-        twitter: val("s-twitter"),
-        github: val("s-github"),
-        email: val("s-email")
+        email: mail?.url || "",
+        linkedin: linkedin?.url || "",
+        twitter: twitter?.url || "",
+        github: github?.url || ""
       };
     }
 
@@ -4675,6 +4786,28 @@ if (firebaseConfigured) {
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
