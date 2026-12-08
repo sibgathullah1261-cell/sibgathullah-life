@@ -1534,6 +1534,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
   <!-- EmailJS browser SDK: public key is intended for client-side use. -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- Supabase browser SDK. Only the publishable key is used in this page. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     // ============================================================
@@ -1550,6 +1552,22 @@
       messagingSenderId: "262718700600",
       appId: "1:262718700600:web:d4793961c50bb187ed3acd"
     };
+
+    // ============================================================
+    // SUPABASE STORAGE CONFIG — browser-safe values only
+    // Replace the publishable-key placeholder with your sb_publishable_... key.
+    // Never place an sb_secret_ key or Firebase service-account key in this file.
+    // ============================================================
+    const SUPABASE_URL = "https://cfbsxvgnefqlghrjeteq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+    const SUPABASE_BUCKET = "sibgathullah life";
+    const supabaseClient = (
+      window.supabase &&
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
+    ) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+    }) : null;
 
     // Add the exact email address of the Firebase Auth account that should administer this site.
     // ALSO enforce admin-only access in Firestore Security Rules (instructions supplied separately).
@@ -1600,6 +1618,28 @@ if (firebaseConfigured) {
     
     const isAdminUser = user => !!user && !!user.email &&
       ADMIN_EMAILS.some(email => email && !email.startsWith("PASTE_") && email.toLowerCase() === user.email.toLowerCase());
+
+    // Supabase uploads/deletes are authorized by Vercel API routes using the
+    // current Firebase ID token. The Supabase secret key stays server-side.
+    async function callStorageApi(endpoint, payload, requireAdmin = false) {
+      const headers = { "Content-Type": "application/json" };
+      if (requireAdmin) {
+        if (!auth || !auth.currentUser || !isAdminUser(auth.currentUser)) {
+          throw new Error("Admin sign-in required.");
+        }
+        headers.Authorization = "Bearer " + await auth.currentUser.getIdToken();
+      } else if (auth && auth.currentUser && isAdminUser(auth.currentUser)) {
+        headers.Authorization = "Bearer " + await auth.currentUser.getIdToken();
+      }
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Storage request failed.");
+      return result;
+    }
 
     // ============================================================
     // DEFAULT DATA
@@ -3808,14 +3848,28 @@ if (firebaseConfigured) {
     async function loadAllDocuments(forAdmin = false) {
       if (!db) return [];
       try {
-        let query = db.collection("documents").orderBy("createdAt", "desc");
+        // Public visitors receive only published public document metadata.
+        // Admins retain the full document list after the existing admin check.
+        let query = db.collection("documents");
+        if (!forAdmin) {
+          query = query
+            .where("visibility", "==", "public")
+            .where("publicationStatus", "==", "published");
+        }
+        query = query.orderBy("createdAt", "desc");
         const snap = await query.get();
         return snap.docs.map(d => ({ id: d.id, ...d.data() }));
       } catch (e) {
         console.warn("Documents load failed:", e);
         // Fallback without orderBy if index missing
         try {
-          const snap = await db.collection("documents").get();
+          let fallbackQuery = db.collection("documents");
+          if (!forAdmin) {
+            fallbackQuery = fallbackQuery
+              .where("visibility", "==", "public")
+              .where("publicationStatus", "==", "published");
+          }
+          const snap = await fallbackQuery.get();
           return snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt?.toMillis?.()||0) - (a.createdAt?.toMillis?.()||0));
         } catch (e2) {
           console.error(e2);
@@ -3841,13 +3895,16 @@ if (firebaseConfigured) {
       card.className = "doc-card fade-in" + (doc.featured ? " featured" : "");
       const thumbWrap = document.createElement("div");
       thumbWrap.className = "doc-thumb";
-      if (doc.thumbnailUrl) {
+      if (doc.thumbnailUrl || doc.thumbnailPath) {
         const img = document.createElement("img");
-        img.src = doc.thumbnailUrl;
         img.alt = doc.title || "Document";
         img.loading = "lazy";
         img.onerror = function() { this.style.display = "none"; thumbWrap.textContent = (doc.fileType || "FILE").toUpperCase(); };
         thumbWrap.appendChild(img);
+        getDocThumbnailUrl(doc).then(url => { if (url) img.src = url; }).catch(() => {
+          img.style.display = "none";
+          thumbWrap.textContent = (doc.fileType || "FILE").toUpperCase();
+        });
       } else {
         thumbWrap.textContent = (doc.fileType || "FILE").toUpperCase();
       }
@@ -3894,9 +3951,36 @@ if (firebaseConfigured) {
     }
 
     async function getDocDownloadUrl(doc) {
+      // Existing Firebase Storage links remain supported for documents uploaded before migration.
       if (doc.downloadUrl) return doc.downloadUrl;
-      if (!storage || !doc.storagePath) return null;
+      if (!doc.storagePath) return null;
+      const provider = doc.fileStorageProvider || doc.storageProvider || "firebase";
+      if (provider === "supabase") {
+        const result = await callStorageApi("/api/storage/download-url", {
+          documentId: doc.id,
+          path: doc.storagePath,
+          download: true
+        }, false);
+        return result.url;
+      }
+      if (!storage) throw new Error("Legacy Firebase Storage is not initialized.");
       return storage.ref(doc.storagePath).getDownloadURL();
+    }
+
+    async function getDocThumbnailUrl(doc) {
+      if (doc.thumbnailUrl) return doc.thumbnailUrl;
+      if (!doc.thumbnailPath) return null;
+      const provider = doc.thumbnailStorageProvider || doc.storageProvider || "firebase";
+      if (provider === "supabase") {
+        const result = await callStorageApi("/api/storage/download-url", {
+          documentId: doc.id,
+          path: doc.thumbnailPath,
+          download: false
+        }, false);
+        return result.url;
+      }
+      if (!storage) return null;
+      return storage.ref(doc.thumbnailPath).getDownloadURL();
     }
 
     function renderPublicDocuments() {
@@ -4158,12 +4242,38 @@ if (firebaseConfigured) {
       }
     });
 
-    async function uploadFileToStorage(file, path) {
-      if (!storage) throw new Error("Firebase Storage is not initialized.");
-      const ref = storage.ref(path);
-      const task = ref.put(file, { contentType: file.type });
-      await task;
-      return ref.getDownloadURL();
+    async function uploadFileToStorage(file, documentId, kind = "file") {
+      if (!supabaseClient) {
+        throw new Error("Supabase is not configured. Add your sb_publishable_... key in index.html.");
+      }
+      const signed = await callStorageApi("/api/storage/upload-url", {
+        documentId,
+        kind,
+        fileName: file.name,
+        contentType: file.type || "application/octet-stream"
+      }, true);
+
+      const uploaded = await supabaseClient.storage
+        .from(SUPABASE_BUCKET)
+        .uploadToSignedUrl(signed.path, signed.token, file, {
+          contentType: file.type || "application/octet-stream",
+          upsert: false
+        });
+      if (uploaded.error) throw uploaded.error;
+      return signed.path;
+    }
+
+    async function deleteStoredFile(path, provider = "firebase") {
+      if (!path) return;
+      if (provider === "supabase") {
+        await callStorageApi("/api/storage/delete", { paths: [path] }, true);
+        return;
+      }
+      if (storage) {
+        try { await storage.ref(path).delete(); } catch (error) {
+          console.warn("Legacy Firebase Storage cleanup failed:", error);
+        }
+      }
     }
 
     document.getElementById("docSaveBtn")?.addEventListener("click", async () => {
@@ -4228,6 +4338,8 @@ if (firebaseConfigured) {
         let thumbnailPath = null;
         let thumbnailUrl = null;
         let fileType = null;
+        let fileStorageProvider = null;
+        let thumbnailStorageProvider = null;
         let existing = null;
         if (editId) existing = allDocuments.find(d => d.id === editId);
 
@@ -4235,30 +4347,31 @@ if (firebaseConfigured) {
         const docId = docRef.id;
 
         if (file) {
-          const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(0, 80);
-          storagePath = `documents/${docId}/${Date.now()}_${safeName}`;
-          downloadUrl = await uploadFileToStorage(file, storagePath);
-          fileType = file.type || extToType(safeName);
-          // delete old file if replacing
+          storagePath = await uploadFileToStorage(file, docId, "file");
+          downloadUrl = null; // Supabase files use short-lived signed URLs, never permanent public URLs.
+          fileStorageProvider = "supabase";
+          fileType = file.type || extToType(file.name);
           if (existing?.storagePath && existing.storagePath !== storagePath) {
-            try { await storage.ref(existing.storagePath).delete(); } catch (_) {}
+            await deleteStoredFile(existing.storagePath, existing.fileStorageProvider || existing.storageProvider || "firebase");
           }
         } else if (existing) {
           storagePath = existing.storagePath;
           downloadUrl = existing.downloadUrl || null;
           fileType = existing.fileType;
+          fileStorageProvider = existing.fileStorageProvider || existing.storageProvider || "firebase";
         }
 
         if (thumb) {
-          const tName = thumb.name.replace(/[^\w.\-]+/g, "_").slice(0, 60);
-          thumbnailPath = `documents/${docId}/thumb_${Date.now()}_${tName}`;
-          thumbnailUrl = await uploadFileToStorage(thumb, thumbnailPath);
+          thumbnailPath = await uploadFileToStorage(thumb, docId, "thumbnail");
+          thumbnailUrl = null;
+          thumbnailStorageProvider = "supabase";
           if (existing?.thumbnailPath) {
-            try { await storage.ref(existing.thumbnailPath).delete(); } catch (_) {}
+            await deleteStoredFile(existing.thumbnailPath, existing.thumbnailStorageProvider || existing.storageProvider || "firebase");
           }
         } else if (existing) {
           thumbnailPath = existing.thumbnailPath || null;
           thumbnailUrl = existing.thumbnailUrl || null;
+          thumbnailStorageProvider = existing.thumbnailStorageProvider || existing.storageProvider || "firebase";
         }
 
         const payload = {
@@ -4269,8 +4382,11 @@ if (firebaseConfigured) {
           fileType: fileType || "application/octet-stream",
           storagePath,
           downloadUrl,
+          fileStorageProvider: fileStorageProvider || (existing?.fileStorageProvider || existing?.storageProvider || null),
           thumbnailPath,
           thumbnailUrl,
+          thumbnailStorageProvider: thumbnailStorageProvider || (existing?.thumbnailStorageProvider || existing?.storageProvider || null),
+          storageProvider: (fileStorageProvider || thumbnailStorageProvider) ? "supabase" : (existing?.storageProvider || "firebase"),
           uploadDate,
           expiryDate,
           visibility,
@@ -4309,8 +4425,12 @@ if (firebaseConfigured) {
       if (!confirm("Delete this document permanently? The file will also be removed from Storage.")) return;
       try {
         const d = allDocuments.find(x => x.id === id);
-        if (d?.storagePath) try { await storage.ref(d.storagePath).delete(); } catch (_) {}
-        if (d?.thumbnailPath) try { await storage.ref(d.thumbnailPath).delete(); } catch (_) {}
+        if (d?.storagePath) {
+          await deleteStoredFile(d.storagePath, d.fileStorageProvider || d.storageProvider || "firebase");
+        }
+        if (d?.thumbnailPath) {
+          await deleteStoredFile(d.thumbnailPath, d.thumbnailStorageProvider || d.storageProvider || "firebase");
+        }
         await db.collection("documents").doc(id).delete();
         await initDocumentsAdmin();
         await refreshPublicDocuments();
@@ -4383,6 +4503,12 @@ if (firebaseConfigured) {
   </script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 
