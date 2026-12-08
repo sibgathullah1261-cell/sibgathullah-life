@@ -1085,6 +1085,7 @@
       <div class="layout">
         <aside class="sidebar" id="sidebar">
           <button data-panel="personal" class="active">Personal</button>
+          <button data-panel="stats">Stats</button>
           <button data-panel="video">Video</button>
           <button data-panel="about">About</button>
           <button data-panel="journey">Journey</button>
@@ -1144,6 +1145,14 @@
                 <div class="field"><label>Joined year</label><input id="p-joinedYear"></div>
               </div>
             </div>
+          </div>
+
+          <!-- STATS -->
+          <div class="panel" id="panel-stats">
+            <h2>Hero Stats</h2>
+            <p class="desc">Numbers shown on the homepage hero. Add, remove or reorder. Save with “Save all changes”.</p>
+            <div id="statsList"></div>
+            <button class="btn btn-sm" id="addStat" type="button">+ Add stat</button>
           </div>
 
           <!-- VIDEO -->
@@ -2381,13 +2390,21 @@ if (firebaseConfigured) {
         duration: m.duration || ""
       }));
 
-      // Apply preferences: hide / feature
+      // Apply preferences: hide / feature / like
       list = list
-        .filter(v => v.id && (prefs[v.id]?.hidden !== true))
-        .map(v => ({ ...v, featured: !!prefs[v.id]?.featured }));
+        .filter(v => v.id && (prefs[v.id]?.hidden !== true) && (prefs[v.id]?.removed !== true))
+        .map(v => ({
+          ...v,
+          featured: !!prefs[v.id]?.featured,
+          liked: !!prefs[v.id]?.liked
+        }));
 
-      // Featured first
-      list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (new Date(b.publishedAt) - new Date(a.publishedAt)));
+      // Featured & liked first, then newest
+      list.sort((a, b) =>
+        (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+        (b.liked ? 1 : 0) - (a.liked ? 1 : 0) ||
+        (new Date(b.publishedAt) - new Date(a.publishedAt))
+      );
 
       // Search
       if (ytSearchQuery) {
@@ -2812,17 +2829,59 @@ if (firebaseConfigured) {
       const container = document.getElementById(containerId);
       if (!container) return;
       container.innerHTML = "";
+      if (!Array.isArray(items) || items.length === 0) {
+        const empty = document.createElement("p");
+        empty.style.cssText = "color:var(--text-muted);font-size:0.9rem;margin-bottom:0.75rem";
+        empty.textContent = "No items yet. Click + Add below.";
+        container.appendChild(empty);
+        return;
+      }
       items.forEach((item, index) => {
         const card = document.createElement("div");
         card.className = "admin-card";
         const header = document.createElement("div");
         header.className = "card-header";
         header.innerHTML = `<strong>Item ${index + 1}</strong>`;
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:0.35rem;flex-wrap:wrap";
+
+        const up = document.createElement("button");
+        up.type = "button";
+        up.className = "btn btn-sm btn-outline";
+        up.textContent = "↑";
+        up.title = "Move up";
+        up.disabled = index === 0;
+        up.onclick = () => {
+          if (index === 0) return;
+          const tmp = items[index - 1];
+          items[index - 1] = items[index];
+          items[index] = tmp;
+          onChange();
+        };
+
+        const down = document.createElement("button");
+        down.type = "button";
+        down.className = "btn btn-sm btn-outline";
+        down.textContent = "↓";
+        down.title = "Move down";
+        down.disabled = index === items.length - 1;
+        down.onclick = () => {
+          if (index >= items.length - 1) return;
+          const tmp = items[index + 1];
+          items[index + 1] = items[index];
+          items[index] = tmp;
+          onChange();
+        };
+
         const del = document.createElement("button");
+        del.type = "button";
         del.className = "btn btn-sm btn-danger";
         del.textContent = "Remove";
         del.onclick = () => { items.splice(index, 1); onChange(); };
-        header.appendChild(del);
+
+        actions.append(up, down, del);
+        header.appendChild(actions);
         card.appendChild(header);
 
         fields.forEach(f => {
@@ -2884,6 +2943,7 @@ if (firebaseConfigured) {
       field("s-github", s.github);
       field("s-email", s.email);
 
+      renderStatsAdmin();
       renderJourneyAdmin();
       renderEdu();
       renderCourses();
@@ -2895,6 +2955,20 @@ if (firebaseConfigured) {
       renderGalleryAdmin();
       renderMessages();
     }
+
+    function renderStatsAdmin() {
+      if (!data.stats) data.stats = [];
+      listEditor("statsList", data.stats, [
+        { key: "value", label: "Number / value" },
+        { key: "label", label: "Label" },
+        { key: "suffix", label: "Suffix (optional, e.g. +)" }
+      ], renderStatsAdmin);
+    }
+    document.getElementById("addStat")?.addEventListener("click", () => {
+      data.stats = data.stats || [];
+      data.stats.push({ value: "", label: "", suffix: "" });
+      renderStatsAdmin();
+    });
 
     function renderJourneyAdmin() {
       if (!data.journey) data.journey = [];
@@ -2991,15 +3065,57 @@ if (firebaseConfigured) {
       if (!container) return;
       if (!data.skills) data.skills = [];
       container.innerHTML = "";
+      if (data.skills.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:0.75rem">No skill categories yet. Click + Add category below.</p>`;
+        return;
+      }
       data.skills.forEach((s, index) => {
         const card = document.createElement("div");
         card.className = "admin-card";
-        card.innerHTML = `<div class="card-header"><strong>Category ${index + 1}</strong></div>`;
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.innerHTML = `<strong>Category ${index + 1}</strong>`;
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:0.35rem;flex-wrap:wrap";
+
+        const up = document.createElement("button");
+        up.type = "button";
+        up.className = "btn btn-sm btn-outline";
+        up.textContent = "↑";
+        up.title = "Move up";
+        up.disabled = index === 0;
+        up.onclick = () => {
+          if (index === 0) return;
+          const tmp = data.skills[index - 1];
+          data.skills[index - 1] = data.skills[index];
+          data.skills[index] = tmp;
+          renderSkillsAdmin();
+        };
+
+        const down = document.createElement("button");
+        down.type = "button";
+        down.className = "btn btn-sm btn-outline";
+        down.textContent = "↓";
+        down.title = "Move down";
+        down.disabled = index === data.skills.length - 1;
+        down.onclick = () => {
+          if (index >= data.skills.length - 1) return;
+          const tmp = data.skills[index + 1];
+          data.skills[index + 1] = data.skills[index];
+          data.skills[index] = tmp;
+          renderSkillsAdmin();
+        };
+
         const del = document.createElement("button");
+        del.type = "button";
         del.className = "btn btn-sm btn-danger";
         del.textContent = "Remove";
         del.onclick = () => { data.skills.splice(index, 1); renderSkillsAdmin(); };
-        card.querySelector(".card-header").appendChild(del);
+
+        actions.append(up, down, del);
+        header.appendChild(actions);
+        card.appendChild(header);
 
         const catField = document.createElement("div");
         catField.className = "field";
@@ -4559,6 +4675,18 @@ if (firebaseConfigured) {
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
